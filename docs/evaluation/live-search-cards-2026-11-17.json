@@ -1,0 +1,78 @@
+[
+  {
+    "input": "Нужна двушка в Сибирякове до 30000000 рублей, желательно выше пятого.",
+    "reply": "Я нашёл варианты по вашим условиям. Цены и характеристики указаны в карточках. Если какая-то квартира понравится, выберите её, и я проверю наличие. Можете написать: «Покажи ещё».",
+    "error": null,
+    "calls": 2,
+    "status": "ok",
+    "catalog_synced_at": "2026-11-16T16:40:32.855428+00:00",
+    "filters": {
+      "rooms": 2,
+      "budget": 30000000.0,
+      "max_area": null,
+      "min_area": null
+    },
+    "preferred": {
+      "min_floor": 6
+    },
+    "cards": [
+      {
+        "id": 1635,
+        "price_rub": "12923420.00",
+        "rooms": 2,
+        "catalog_floor_number": 6
+      },
+      {
+        "id": 1643,
+        "price_rub": "13011105.00",
+        "rooms": 2,
+        "catalog_floor_number": 7
+      },
+      {
+        "id": 1651,
+        "price_rub": "13065065.00",
+        "rooms": 2,
+        "catalog_floor_number": 8
+      }
+    ],
+    "catalog_cards_verified": true
+  },
+  {
+    "input": "А из того, что уже показали, найдётся что-нибудь ещё гуманнее по цене?",
+    "reply": "Я нашёл варианты по вашим условиям. Цены и характеристики указаны в карточках. Если какая-то квартира понравится, выберите её, и я проверю наличие. Можете написать: «Покажи ещё».",
+    "error": null,
+    "calls": 0,
+    "status": "ok",
+    "catalog_synced_at": "2026-11-16T16:40:32.855428+00:00",
+    "filters": {
+      "rooms": 2,
+      "budget": 30000000.0,
+      "max_area": null,
+      "min_area": null
+    },
+    "preferred": {
+      "min_floor": 6
+    },
+    "cards": [
+      {
+        "id": 1417,
+        "price_rub": "12134474.00",
+        "rooms": 2,
+        "catalog_floor_number": 2
+      },
+      {
+        "id": 1425,
+        "price_rub": "12204154.00",
+        "rooms": 2,
+        "catalog_floor_number": 3
+      },
+      {
+        "id": 1433,
+        "price_rub": "12228722.00",
+        "rooms": 2,
+        "catalog_floor_number": 4
+      }
+    ],
+    "catalog_cards_verified": true
+  }
+]

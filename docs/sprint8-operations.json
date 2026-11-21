@@ -1,0 +1,15 @@
+{
+  "observed_at": "2026-11-13T14:12:29.970991+00:00",
+  "checks": [
+    "Live preview, refusal, explicit consent, two leads, replay, real delivery",
+    "Manager CRM and visitor isolation",
+    "Synthetic B2B materials, registration, replay, conflict, isolation",
+    "Booking replay, apartment conflict, active booking blocks transfer, cancellation",
+    "Explicit manager approval, new owner, old cancellation, decision replay"
+  ],
+  "status": "passed",
+  "live_lead_ids": [
+    13,
+    14
+  ]
+}

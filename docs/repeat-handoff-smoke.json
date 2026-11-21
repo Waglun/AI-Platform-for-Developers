@@ -1,0 +1,13 @@
+{
+  "observed_at": "2026-11-07T15:20:00.338260+00:00",
+  "synthetic": true,
+  "same_conversation_two_leads": true,
+  "first_snapshot_preserved": true,
+  "second_history_extended": true,
+  "fresh_consent_required": true,
+  "replayed_start_preserves_draft": true,
+  "stale_submit_no_new_lead": true,
+  "repeat_keeps_latest_lead": true,
+  "stale_start_cannot_open_third": true,
+  "full_scenario_acceptance": false
+}

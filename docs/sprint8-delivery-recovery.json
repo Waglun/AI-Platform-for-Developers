@@ -1,0 +1,20 @@
+{
+  "observed_at": "2026-11-13T14:12:08.520637+00:00",
+  "database": "ai_sales_demo",
+  "checks": [
+    "Worker stopped: committed lead retained in pending outbox",
+    "Receiver committed once; lost acknowledgement leaves retryable outbox",
+    "Restart/retry delivered with exactly one receiver record"
+  ],
+  "after_lost_ack": {
+    "status": "pending",
+    "attempts": 1,
+    "receipts": 1
+  },
+  "recovered": {
+    "status": "delivered",
+    "attempts": 2,
+    "receipts": 1
+  },
+  "status": "passed"
+}

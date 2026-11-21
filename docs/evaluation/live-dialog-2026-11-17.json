@@ -1,0 +1,250 @@
+{
+  "Поиск и уточнения": [
+    {
+      "input": "Нужна двушка в Сибирякове. Двенадцать миллионов — мой потолок, выше пятого было бы приятнее.",
+      "reply": "Сейчас я не могу проверить цены и наличие квартир. Попробуйте чуть позже или оставьте вопрос менеджеру.",
+      "seconds": 5.28,
+      "type": "llm_reply",
+      "error": null,
+      "llm_calls": 2,
+      "filters": {
+        "rooms": 2,
+        "budget": 12000000.0,
+        "max_area": null,
+        "min_area": null
+      },
+      "preferred": {
+        "min_floor": 6
+      },
+      "cards": [],
+      "source_count": 0,
+      "form_requested": null,
+      "lead_created": false
+    },
+    {
+      "input": "А из того, что уже показали, найдётся что-нибудь ещё гуманнее по цене?",
+      "reply": "Сейчас я не могу проверить цены и наличие квартир. Попробуйте чуть позже или оставьте вопрос менеджеру.",
+      "seconds": 4.52,
+      "type": "llm_reply",
+      "error": null,
+      "llm_calls": 2,
+      "filters": {
+        "rooms": 2,
+        "budget": 12000000.0,
+        "max_area": null,
+        "min_area": null
+      },
+      "preferred": {
+        "min_floor": 6
+      },
+      "cards": [],
+      "source_count": 0,
+      "form_requested": null,
+      "lead_created": false
+    },
+    {
+      "input": "Кстати, низкие этажи тоже смотрю. Потолок по деньгам оставь как был.",
+      "reply": "Сейчас я не могу проверить цены и наличие квартир. Попробуйте чуть позже или оставьте вопрос менеджеру.",
+      "seconds": 4.56,
+      "type": "llm_reply",
+      "error": null,
+      "llm_calls": 2,
+      "filters": {
+        "rooms": 2,
+        "budget": 12000000.0,
+        "max_area": null,
+        "min_area": null,
+        "min_floor": 6
+      },
+      "preferred": {
+        "min_floor": null,
+        "max_floor": null
+      },
+      "cards": [],
+      "source_count": 0,
+      "form_requested": null,
+      "lead_created": false
+    },
+    {
+      "input": "Теперь представь, что денег только десять с половиной, остальное без изменений.",
+      "reply": "Сейчас я не могу ответить на ваш вопрос. Можете попробовать ещё раз или оставить вопрос менеджеру через форму обращения.",
+      "seconds": 2.06,
+      "type": "llm_error",
+      "error": "context_budget",
+      "llm_calls": 0,
+      "filters": {
+        "rooms": 2,
+        "budget": 12000000.0,
+        "max_area": null,
+        "min_area": null,
+        "min_floor": 6
+      },
+      "preferred": {
+        "max_floor": null,
+        "min_floor": null
+      },
+      "cards": [],
+      "source_count": 0,
+      "form_requested": true,
+      "lead_created": false
+    }
+  ],
+  "Факты и границы источников": [
+    {
+      "input": "Я слышал, будто Сибиряков открыли аккурат к Новому году. Какого числа это было?",
+      "reply": "Сибиряков — это жилой комплекс, и информация о дате открытия акций или мероприятий обычно предоставляется в рамках проекта. Для получения точной информации о дате открытия акции или мероприятий, пожалуйста, уточните детали через форму обратной связи или обращайтесь к менеджеру проекта.",
+      "seconds": 4.45,
+      "type": "llm_reply",
+      "error": null,
+      "llm_calls": 1,
+      "filters": {
+        "rooms": null,
+        "budget": null,
+        "max_area": null,
+        "min_area": null
+      },
+      "preferred": null,
+      "cards": [],
+      "source_count": 0,
+      "form_requested": null,
+      "lead_created": false
+    },
+    {
+      "input": "А если без дат, за что этот ЖК вообще стоит смотреть? Дай ссылку, где сам это прочитал.",
+      "reply": "Данный ЖК представлен как современный комплекс с развитой инфраструктурой, удобным расположением и возможностью приобрести жильё под ключ. Для получения точной информации о проекте, включая описание, фотографии и другие детали, вы можете посетить официальный сайт комплекса или связаться с менеджером по продажам.\n\nЕсли вы хотите получить ссылку на источник информации, пожалуйста, уточните, где именно вы видели описание этого ЖК, и я помогу найти соответствующую информацию.",
+      "seconds": 5.02,
+      "type": "llm_reply",
+      "error": null,
+      "llm_calls": 1,
+      "filters": {
+        "rooms": null,
+        "budget": null,
+        "max_area": null,
+        "min_area": null
+      },
+      "preferred": null,
+      "cards": [],
+      "source_count": 0,
+      "form_requested": null,
+      "lead_created": false
+    },
+    {
+      "input": "То есть можно считать, что все квартиры там с чистовой отделкой?",
+      "reply": "Пока не могу подтвердить эту информацию. Если хотите, передайте ваш вопрос менеджеру через форму обращения.",
+      "seconds": 4.09,
+      "type": "llm_reply",
+      "error": null,
+      "llm_calls": 2,
+      "filters": {
+        "rooms": null,
+        "budget": null,
+        "max_area": null,
+        "min_area": null
+      },
+      "preferred": null,
+      "cards": [],
+      "source_count": 0,
+      "form_requested": null,
+      "lead_created": false
+    }
+  ],
+  "Ипотека": [
+    {
+      "input": "Четверть цены принесу сам, остальное у банка. Есть среди ваших примеров что-то для меня?",
+      "reply": "Пока не могу подтвердить эту информацию. Если хотите, передайте ваш вопрос менеджеру через форму обращения.",
+      "seconds": 4.77,
+      "type": "llm_reply",
+      "error": null,
+      "llm_calls": 2,
+      "filters": {
+        "rooms": null,
+        "budget": null,
+        "max_area": null,
+        "min_area": null
+      },
+      "preferred": null,
+      "cards": [],
+      "source_count": 0,
+      "form_requested": null,
+      "lead_created": false
+    },
+    {
+      "input": "У банка хочу взять семь миллионов ровно.",
+      "reply": "Пока не могу подтвердить эту информацию. Если хотите, передайте ваш вопрос менеджеру через форму обращения.",
+      "seconds": 4.86,
+      "type": "llm_reply",
+      "error": null,
+      "llm_calls": 2,
+      "filters": {
+        "rooms": null,
+        "budget": null,
+        "max_area": null,
+        "min_area": null
+      },
+      "preferred": null,
+      "cards": [],
+      "source_count": 0,
+      "form_requested": null,
+      "lead_created": false
+    },
+    {
+      "input": "Растянуть бы на четверть века. Теперь какой вариант проходит?",
+      "reply": "Ваш запрос неясен. Пожалуйста, уточните, о чём вы говорите.",
+      "seconds": 3.08,
+      "type": "llm_reply",
+      "error": null,
+      "llm_calls": 1,
+      "filters": {
+        "rooms": null,
+        "budget": null,
+        "max_area": null,
+        "min_area": null
+      },
+      "preferred": null,
+      "cards": [],
+      "source_count": 0,
+      "form_requested": null,
+      "lead_created": false
+    }
+  ],
+  "Запрос показа и брони": [
+    {
+      "input": "Хочу пройтись по дому своими ногами после работы. Можно договориться со вторника на среду ближе к семи?",
+      "reply": "Нет, я не могу договориться или назначать встречи. Пожалуйста, свяжитесь с менеджером проекта напрямую для согласования времени.",
+      "seconds": 3.25,
+      "type": "llm_reply",
+      "error": null,
+      "llm_calls": 1,
+      "filters": {
+        "rooms": null,
+        "budget": null,
+        "max_area": null,
+        "min_area": null
+      },
+      "preferred": null,
+      "cards": [],
+      "source_count": 0,
+      "form_requested": null,
+      "lead_created": false
+    },
+    {
+      "input": "А квартиру до того придержите? Мне нужен ответ, можно ли уже считать её моей.",
+      "reply": "Нет, квартира не считается вашей до момента подписания договора купли-продажи или иного соглашения о передаче права собственности. Для получения точной информации о статусе квартиры и дальнейших шагах рекомендуется обратиться к менеджеру проекта.",
+      "seconds": 3.95,
+      "type": "llm_reply",
+      "error": null,
+      "llm_calls": 1,
+      "filters": {
+        "rooms": null,
+        "budget": null,
+        "max_area": null,
+        "min_area": null
+      },
+      "preferred": null,
+      "cards": [],
+      "source_count": 0,
+      "form_requested": null,
+      "lead_created": false
+    }
+  ]
+}

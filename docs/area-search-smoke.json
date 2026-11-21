@@ -1,0 +1,45 @@
+{
+  "checked_at_utc": "2026-11-07T16:20:08.896188+00:00",
+  "cases": [
+    {
+      "query": "Нужна хата мастевая, от 100 квадратов. Деньги не проблема, отстегну сколько скажешь.",
+      "card_ids": [
+        1717,
+        1510
+      ],
+      "search_arguments": [
+        {
+          "rooms": 0,
+          "min_area": 100
+        },
+        {
+          "min_area": 100
+        }
+      ],
+      "verified": true
+    },
+    {
+      "query": "нужна квартира от 100 квадратных метров",
+      "card_ids": [
+        1717,
+        1510
+      ],
+      "search_arguments": [
+        {
+          "min_area": 100
+        }
+      ],
+      "verified": true
+    },
+    {
+      "query": "нужна студия",
+      "card_ids": [],
+      "search_arguments": [
+        {
+          "rooms": 0
+        }
+      ],
+      "verified": true
+    }
+  ]
+}

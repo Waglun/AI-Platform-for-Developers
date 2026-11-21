@@ -1,0 +1,9 @@
+{% load static %}<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="{% static 'chat/demo.css' %}"><script src="{% static 'accounts/disputes.js' %}?v=approval-1" defer></script><title>Споры о фиксации</title><body><main><nav class="account-nav" aria-label="Навигация менеджера"><a href="{% url 'crm-lead-list' %}">← В CRM</a></nav><h1>Запросы менеджеру</h1>{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+{% for item in disputes %}<section><h2>Запрос №{{ item.pk }}</h2><p>{{ item.developer }} · {{ item.requester.username }} · {{ item.requester.agency.name }} · {{ item.phone_normalized }} · {{ item.get_reason_display }}</p>
+<form method="post" data-dispute-form>{% csrf_token %}<input type="hidden" name="dispute" value="{{ item.pk }}"><label>Комментарий (необязательно) <textarea name="reason" maxlength="2000"></textarea></label>
+<fieldset><legend>Выберите один вариант решения</legend>
+<p><label><input type="checkbox" name="approve" value="yes">Подтвердить фиксацию за {{ item.requester.username }}</label></p>
+<p><label><input type="checkbox" name="reject" value="yes">Отклонить запрос, сохранить прежнего владельца</label></p>
+</fieldset><p>При подтверждении прежняя фиксация, если она есть, будет отменена, новая — создана за подавшим запрос риелтором на тестовые 14 суток. Клиент с действующей учебной бронью не передаётся.</p>
+<label>Имя клиента для подтверждения <input name="client_name" maxlength="150" value="{{ item.requested_name }}"></label><p>Для старых запросов укажите имя вручную. При отклонении имя не требуется.</p>
+<button>Применить решение</button></form></section>{% empty %}<p>Открытых споров нет.</p>{% endfor %}<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Выйти</button></form></main></body></html>

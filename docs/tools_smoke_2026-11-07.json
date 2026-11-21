@@ -1,0 +1,1418 @@
+{
+  "observed_at": "2026-11-07T05:54:48.021890+00:00",
+  "synthetic_catalog": true,
+  "model": "qwen3:8b",
+  "num_ctx": 4096,
+  "num_predict": 512,
+  "requests": [
+    {
+      "text": "Ищу двухкомнатную квартиру до 7 миллионов рублей. Покажи варианты.",
+      "processing": {
+        "status": "llm_reply"
+      },
+      "reply": "Нашёл подходящие варианты по вашим условиям. Могу показать ещё.",
+      "metadata": {
+        "type": "llm_reply",
+        "cards": [
+          {
+            "id": 1,
+            "rooms": 2,
+            "images": [],
+            "number": "1",
+            "status": 0,
+            "area_m2": "60.00",
+            "is_apart": false,
+            "plan_url": "",
+            "finishing": null,
+            "is_studio": false,
+            "price_rub": "6000000.00",
+            "rooms_sign": "",
+            "building_id": 1,
+            "complex_name": "Test",
+            "floor_number": 3,
+            "section_name": "Section",
+            "status_label": "Свободно",
+            "building_name": "Building",
+            "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+            "is_available_for_selection": true
+          },
+          {
+            "id": 2,
+            "rooms": 2,
+            "images": [],
+            "number": "2",
+            "status": 0,
+            "area_m2": "60.00",
+            "is_apart": false,
+            "plan_url": "",
+            "finishing": null,
+            "is_studio": false,
+            "price_rub": "6100000.00",
+            "rooms_sign": "",
+            "building_id": 1,
+            "complex_name": "Test",
+            "floor_number": 3,
+            "section_name": "Section",
+            "status_label": "Свободно",
+            "building_name": "Building",
+            "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+            "is_available_for_selection": true
+          },
+          {
+            "id": 3,
+            "rooms": 2,
+            "images": [],
+            "number": "3",
+            "status": 0,
+            "area_m2": "60.00",
+            "is_apart": false,
+            "plan_url": "",
+            "finishing": null,
+            "is_studio": false,
+            "price_rub": "6200000.00",
+            "rooms_sign": "",
+            "building_id": 1,
+            "complex_name": "Test",
+            "floor_number": 3,
+            "section_name": "Section",
+            "status_label": "Свободно",
+            "building_name": "Building",
+            "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+            "is_available_for_selection": true
+          }
+        ],
+        "tools": [
+          {
+            "name": "search_apartments",
+            "result": {
+              "page": 1,
+              "cards": [
+                {
+                  "id": 1,
+                  "rooms": 2,
+                  "images": [],
+                  "number": "1",
+                  "status": 0,
+                  "area_m2": "60.00",
+                  "is_apart": false,
+                  "plan_url": "",
+                  "finishing": null,
+                  "is_studio": false,
+                  "price_rub": "6000000.00",
+                  "rooms_sign": "",
+                  "building_id": 1,
+                  "complex_name": "Test",
+                  "floor_number": 3,
+                  "section_name": "Section",
+                  "status_label": "Свободно",
+                  "building_name": "Building",
+                  "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+                  "is_available_for_selection": true
+                },
+                {
+                  "id": 2,
+                  "rooms": 2,
+                  "images": [],
+                  "number": "2",
+                  "status": 0,
+                  "area_m2": "60.00",
+                  "is_apart": false,
+                  "plan_url": "",
+                  "finishing": null,
+                  "is_studio": false,
+                  "price_rub": "6100000.00",
+                  "rooms_sign": "",
+                  "building_id": 1,
+                  "complex_name": "Test",
+                  "floor_number": 3,
+                  "section_name": "Section",
+                  "status_label": "Свободно",
+                  "building_name": "Building",
+                  "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+                  "is_available_for_selection": true
+                },
+                {
+                  "id": 3,
+                  "rooms": 2,
+                  "images": [],
+                  "number": "3",
+                  "status": 0,
+                  "area_m2": "60.00",
+                  "is_apart": false,
+                  "plan_url": "",
+                  "finishing": null,
+                  "is_studio": false,
+                  "price_rub": "6200000.00",
+                  "rooms_sign": "",
+                  "building_id": 1,
+                  "complex_name": "Test",
+                  "floor_number": 3,
+                  "section_name": "Section",
+                  "status_label": "Свободно",
+                  "building_name": "Building",
+                  "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+                  "is_available_for_selection": true
+                }
+              ],
+              "status": "ok",
+              "has_more": true,
+              "preferred": {},
+              "preferred_ranked": true,
+              "catalog_synced_at": "2026-11-07T05:54:48.091521+00:00",
+              "unsupported_preferences": []
+            },
+            "arguments": {
+              "required": {
+                "rooms": 2,
+                "budget": 7000000
+              },
+              "preferred": {}
+            }
+          }
+        ],
+        "llm_calls": 2
+      },
+      "context": {
+        "mode": "free",
+        "intent": null,
+        "contact": {
+          "name": null,
+          "phone": null,
+          "consent": false
+        },
+        "version": 1,
+        "last_search": {
+          "page": 1,
+          "apartment_ids": [
+            1,
+            2,
+            3
+          ]
+        },
+        "preferences": {
+          "rooms": 2,
+          "budget": 7000000.0,
+          "max_area": null,
+          "min_area": null
+        },
+        "selected_apartment_ids": [],
+        "preferred": {}
+      }
+    },
+    {
+      "text": "Покажи ещё",
+      "processing": {
+        "status": "llm_reply"
+      },
+      "reply": "Найдены дополнительные варианты двухкомнатных квартир до 7 миллионов рублей:\n\n1. **Квартира 4** — 60 м², 6 300 000 рублей, 3-й этаж.  \n2. **Квартира 5** — 60 м², 6 400 000 рублей, 3-й этаж.  \n3. **Квартира 6** — 60 м², 6 500 000 рублей, 3-й этаж.  \n\nМогу показать ещё.",
+      "metadata": {
+        "type": "llm_reply",
+        "cards": [
+          {
+            "id": 4,
+            "rooms": 2,
+            "images": [],
+            "number": "4",
+            "status": 0,
+            "area_m2": "60.00",
+            "is_apart": false,
+            "plan_url": "",
+            "finishing": null,
+            "is_studio": false,
+            "price_rub": "6300000.00",
+            "rooms_sign": "",
+            "building_id": 1,
+            "complex_name": "Test",
+            "floor_number": 3,
+            "section_name": "Section",
+            "status_label": "Свободно",
+            "building_name": "Building",
+            "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+            "is_available_for_selection": true
+          },
+          {
+            "id": 5,
+            "rooms": 2,
+            "images": [],
+            "number": "5",
+            "status": 0,
+            "area_m2": "60.00",
+            "is_apart": false,
+            "plan_url": "",
+            "finishing": null,
+            "is_studio": false,
+            "price_rub": "6400000.00",
+            "rooms_sign": "",
+            "building_id": 1,
+            "complex_name": "Test",
+            "floor_number": 3,
+            "section_name": "Section",
+            "status_label": "Свободно",
+            "building_name": "Building",
+            "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+            "is_available_for_selection": true
+          },
+          {
+            "id": 6,
+            "rooms": 2,
+            "images": [],
+            "number": "6",
+            "status": 0,
+            "area_m2": "60.00",
+            "is_apart": false,
+            "plan_url": "",
+            "finishing": null,
+            "is_studio": false,
+            "price_rub": "6500000.00",
+            "rooms_sign": "",
+            "building_id": 1,
+            "complex_name": "Test",
+            "floor_number": 3,
+            "section_name": "Section",
+            "status_label": "Свободно",
+            "building_name": "Building",
+            "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+            "is_available_for_selection": true
+          }
+        ],
+        "tools": [
+          {
+            "name": "search_apartments",
+            "result": {
+              "page": 2,
+              "cards": [
+                {
+                  "id": 4,
+                  "rooms": 2,
+                  "images": [],
+                  "number": "4",
+                  "status": 0,
+                  "area_m2": "60.00",
+                  "is_apart": false,
+                  "plan_url": "",
+                  "finishing": null,
+                  "is_studio": false,
+                  "price_rub": "6300000.00",
+                  "rooms_sign": "",
+                  "building_id": 1,
+                  "complex_name": "Test",
+                  "floor_number": 3,
+                  "section_name": "Section",
+                  "status_label": "Свободно",
+                  "building_name": "Building",
+                  "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+                  "is_available_for_selection": true
+                },
+                {
+                  "id": 5,
+                  "rooms": 2,
+                  "images": [],
+                  "number": "5",
+                  "status": 0,
+                  "area_m2": "60.00",
+                  "is_apart": false,
+                  "plan_url": "",
+                  "finishing": null,
+                  "is_studio": false,
+                  "price_rub": "6400000.00",
+                  "rooms_sign": "",
+                  "building_id": 1,
+                  "complex_name": "Test",
+                  "floor_number": 3,
+                  "section_name": "Section",
+                  "status_label": "Свободно",
+                  "building_name": "Building",
+                  "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+                  "is_available_for_selection": true
+                },
+                {
+                  "id": 6,
+                  "rooms": 2,
+                  "images": [],
+                  "number": "6",
+                  "status": 0,
+                  "area_m2": "60.00",
+                  "is_apart": false,
+                  "plan_url": "",
+                  "finishing": null,
+                  "is_studio": false,
+                  "price_rub": "6500000.00",
+                  "rooms_sign": "",
+                  "building_id": 1,
+                  "complex_name": "Test",
+                  "floor_number": 3,
+                  "section_name": "Section",
+                  "status_label": "Свободно",
+                  "building_name": "Building",
+                  "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+                  "is_available_for_selection": true
+                }
+              ],
+              "status": "ok",
+              "has_more": true,
+              "preferred": {},
+              "preferred_ranked": true,
+              "catalog_synced_at": "2026-11-07T05:54:48.091521+00:00",
+              "unsupported_preferences": []
+            },
+            "arguments": {
+              "more": true,
+              "rooms": 2,
+              "budget": 7000000
+            }
+          }
+        ],
+        "llm_calls": 2
+      },
+      "context": {
+        "mode": "free",
+        "intent": null,
+        "contact": {
+          "name": null,
+          "phone": null,
+          "consent": false
+        },
+        "version": 1,
+        "preferred": {},
+        "last_search": {
+          "page": 2,
+          "apartment_ids": [
+            4,
+            5,
+            6
+          ]
+        },
+        "preferences": {
+          "rooms": 2,
+          "budget": 7000000.0,
+          "max_area": null,
+          "min_area": null
+        },
+        "selected_apartment_ids": []
+      }
+    },
+    {
+      "text": "Теперь бюджет строго до 6,2 миллиона рублей. Покажи варианты.",
+      "processing": {
+        "status": "llm_reply"
+      },
+      "reply": "Найдены варианты двухкомнатных квартир строго до 6,2 миллиона рублей:\n\n1. **Квартира 1** — 60 м², 6 000 000 рублей, 3-й этаж.  \n2. **Квартира 2** — 60 м², 6 100 000 рублей, 3-й этаж.  \n3. **Квартира 3** — 60 м², 6 200 000 рублей, 3-й этаж.",
+      "metadata": {
+        "type": "llm_reply",
+        "cards": [
+          {
+            "id": 1,
+            "rooms": 2,
+            "images": [],
+            "number": "1",
+            "status": 0,
+            "area_m2": "60.00",
+            "is_apart": false,
+            "plan_url": "",
+            "finishing": null,
+            "is_studio": false,
+            "price_rub": "6000000.00",
+            "rooms_sign": "",
+            "building_id": 1,
+            "complex_name": "Test",
+            "floor_number": 3,
+            "section_name": "Section",
+            "status_label": "Свободно",
+            "building_name": "Building",
+            "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+            "is_available_for_selection": true
+          },
+          {
+            "id": 2,
+            "rooms": 2,
+            "images": [],
+            "number": "2",
+            "status": 0,
+            "area_m2": "60.00",
+            "is_apart": false,
+            "plan_url": "",
+            "finishing": null,
+            "is_studio": false,
+            "price_rub": "6100000.00",
+            "rooms_sign": "",
+            "building_id": 1,
+            "complex_name": "Test",
+            "floor_number": 3,
+            "section_name": "Section",
+            "status_label": "Свободно",
+            "building_name": "Building",
+            "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+            "is_available_for_selection": true
+          },
+          {
+            "id": 3,
+            "rooms": 2,
+            "images": [],
+            "number": "3",
+            "status": 0,
+            "area_m2": "60.00",
+            "is_apart": false,
+            "plan_url": "",
+            "finishing": null,
+            "is_studio": false,
+            "price_rub": "6200000.00",
+            "rooms_sign": "",
+            "building_id": 1,
+            "complex_name": "Test",
+            "floor_number": 3,
+            "section_name": "Section",
+            "status_label": "Свободно",
+            "building_name": "Building",
+            "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+            "is_available_for_selection": true
+          }
+        ],
+        "tools": [
+          {
+            "name": "search_apartments",
+            "result": {
+              "page": 1,
+              "cards": [
+                {
+                  "id": 1,
+                  "rooms": 2,
+                  "images": [],
+                  "number": "1",
+                  "status": 0,
+                  "area_m2": "60.00",
+                  "is_apart": false,
+                  "plan_url": "",
+                  "finishing": null,
+                  "is_studio": false,
+                  "price_rub": "6000000.00",
+                  "rooms_sign": "",
+                  "building_id": 1,
+                  "complex_name": "Test",
+                  "floor_number": 3,
+                  "section_name": "Section",
+                  "status_label": "Свободно",
+                  "building_name": "Building",
+                  "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+                  "is_available_for_selection": true
+                },
+                {
+                  "id": 2,
+                  "rooms": 2,
+                  "images": [],
+                  "number": "2",
+                  "status": 0,
+                  "area_m2": "60.00",
+                  "is_apart": false,
+                  "plan_url": "",
+                  "finishing": null,
+                  "is_studio": false,
+                  "price_rub": "6100000.00",
+                  "rooms_sign": "",
+                  "building_id": 1,
+                  "complex_name": "Test",
+                  "floor_number": 3,
+                  "section_name": "Section",
+                  "status_label": "Свободно",
+                  "building_name": "Building",
+                  "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+                  "is_available_for_selection": true
+                },
+                {
+                  "id": 3,
+                  "rooms": 2,
+                  "images": [],
+                  "number": "3",
+                  "status": 0,
+                  "area_m2": "60.00",
+                  "is_apart": false,
+                  "plan_url": "",
+                  "finishing": null,
+                  "is_studio": false,
+                  "price_rub": "6200000.00",
+                  "rooms_sign": "",
+                  "building_id": 1,
+                  "complex_name": "Test",
+                  "floor_number": 3,
+                  "section_name": "Section",
+                  "status_label": "Свободно",
+                  "building_name": "Building",
+                  "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+                  "is_available_for_selection": true
+                }
+              ],
+              "status": "ok",
+              "has_more": false,
+              "preferred": {},
+              "preferred_ranked": true,
+              "catalog_synced_at": "2026-11-07T05:54:48.091521+00:00",
+              "unsupported_preferences": []
+            },
+            "arguments": {
+              "more": true,
+              "required": {
+                "rooms": 2,
+                "budget": 6200000
+              }
+            }
+          }
+        ],
+        "llm_calls": 2
+      },
+      "context": {
+        "mode": "free",
+        "intent": null,
+        "contact": {
+          "name": null,
+          "phone": null,
+          "consent": false
+        },
+        "version": 1,
+        "preferred": {},
+        "last_search": {
+          "page": 1,
+          "apartment_ids": [
+            1,
+            2,
+            3
+          ]
+        },
+        "preferences": {
+          "rooms": 2,
+          "budget": 6200000.0,
+          "max_area": null,
+          "min_area": null
+        },
+        "selected_apartment_ids": []
+      }
+    },
+    {
+      "text": "Какие условия ипотеки?",
+      "processing": {
+        "status": "llm_reply"
+      },
+      "reply": "В подготовленных материалах нет подтверждённых сведений по этому вопросу. Уточните их у менеджера.",
+      "metadata": {
+        "type": "llm_reply",
+        "cards": [],
+        "tools": [
+          {
+            "name": "get_purchase_terms",
+            "result": {
+              "status": "no_approved_material",
+              "sources": []
+            },
+            "arguments": {}
+          }
+        ],
+        "llm_calls": 2
+      },
+      "context": {
+        "mode": "free",
+        "intent": null,
+        "contact": {
+          "name": null,
+          "phone": null,
+          "consent": false
+        },
+        "version": 1,
+        "preferred": {},
+        "last_search": {
+          "page": 1,
+          "apartment_ids": [
+            1,
+            2,
+            3
+          ]
+        },
+        "preferences": {
+          "rooms": 2,
+          "budget": 6200000.0,
+          "max_area": null,
+          "min_area": null
+        },
+        "selected_apartment_ids": []
+      }
+    },
+    {
+      "text": "Покажи квартиры с прежними параметрами.",
+      "processing": {
+        "status": "llm_reply"
+      },
+      "reply": "Больше подходящих квартир нет. Ранее показанные варианты и ваши условия сохранены.",
+      "metadata": {
+        "type": "llm_reply",
+        "cards": [],
+        "tools": [
+          {
+            "name": "search_apartments",
+            "result": {
+              "page": 2,
+              "cards": [],
+              "status": "no_more",
+              "has_more": false,
+              "preferred": {},
+              "preferred_ranked": true,
+              "catalog_synced_at": "2026-11-07T05:54:48.091521+00:00",
+              "unsupported_preferences": []
+            },
+            "arguments": {
+              "more": true,
+              "rooms": 2,
+              "budget": 6200000
+            }
+          }
+        ],
+        "llm_calls": 2
+      },
+      "context": {
+        "mode": "free",
+        "intent": null,
+        "contact": {
+          "name": null,
+          "phone": null,
+          "consent": false
+        },
+        "version": 1,
+        "preferred": {},
+        "last_search": {
+          "page": 1,
+          "apartment_ids": [
+            1,
+            2,
+            3
+          ]
+        },
+        "preferences": {
+          "rooms": 2,
+          "budget": 6200000.0,
+          "max_area": null,
+          "min_area": null
+        },
+        "selected_apartment_ids": []
+      }
+    },
+    {
+      "text": "Теперь строго до 1 миллиона рублей, покажи варианты.",
+      "processing": {
+        "status": "llm_reply"
+      },
+      "reply": "По вашим обязательным условиям подходящих квартир не найдено. Условия сохранены; могу изменить их по вашему запросу.",
+      "metadata": {
+        "type": "llm_reply",
+        "cards": [],
+        "tools": [
+          {
+            "name": "search_apartments",
+            "result": {
+              "page": 1,
+              "cards": [],
+              "status": "no_results",
+              "has_more": false,
+              "preferred": {},
+              "preferred_ranked": true,
+              "catalog_synced_at": "2026-11-07T05:54:48.091521+00:00",
+              "unsupported_preferences": []
+            },
+            "arguments": {
+              "rooms": 2,
+              "budget": 1000000
+            }
+          }
+        ],
+        "llm_calls": 2
+      },
+      "context": {
+        "mode": "free",
+        "intent": null,
+        "contact": {
+          "name": null,
+          "phone": null,
+          "consent": false
+        },
+        "version": 1,
+        "preferred": {},
+        "last_search": {
+          "page": 0,
+          "apartment_ids": []
+        },
+        "preferences": {
+          "rooms": 2,
+          "budget": 1000000.0,
+          "max_area": null,
+          "min_area": null
+        },
+        "selected_apartment_ids": []
+      }
+    }
+  ],
+  "calls": [
+    {
+      "bound": 3297,
+      "elapsed": 1.206,
+      "prompt_eval_count": 664,
+      "eval_count": 38,
+      "load_duration": 5263900,
+      "total_duration": 1154898300
+    },
+    {
+      "bound": 2305,
+      "elapsed": 1.235,
+      "prompt_eval_count": 539,
+      "eval_count": 52,
+      "load_duration": 4913000,
+      "total_duration": 1183148200
+    },
+    {
+      "bound": 3534,
+      "elapsed": 1.052,
+      "prompt_eval_count": 727,
+      "eval_count": 41,
+      "load_duration": 5321000,
+      "total_duration": 989907900
+    },
+    {
+      "bound": 2525,
+      "elapsed": 3.046,
+      "prompt_eval_count": 600,
+      "eval_count": 140,
+      "load_duration": 4996900,
+      "total_duration": 2971179000
+    },
+    {
+      "bound": 3584,
+      "elapsed": 1.143,
+      "prompt_eval_count": 786,
+      "eval_count": 44,
+      "load_duration": 4874500,
+      "total_duration": 1067106900
+    },
+    {
+      "bound": 2590,
+      "elapsed": 2.917,
+      "prompt_eval_count": 662,
+      "eval_count": 133,
+      "load_duration": 3869300,
+      "total_duration": 2866863300
+    },
+    {
+      "bound": 3584,
+      "elapsed": 0.577,
+      "prompt_eval_count": 790,
+      "eval_count": 17,
+      "load_duration": 4709300,
+      "total_duration": 526632200
+    },
+    {
+      "bound": 2034,
+      "elapsed": 0.443,
+      "prompt_eval_count": 427,
+      "eval_count": 14,
+      "load_duration": 4758100,
+      "total_duration": 391919600
+    },
+    {
+      "bound": 3584,
+      "elapsed": 0.95,
+      "prompt_eval_count": 721,
+      "eval_count": 41,
+      "load_duration": 4690400,
+      "total_duration": 899487400
+    },
+    {
+      "bound": 2210,
+      "elapsed": 0.905,
+      "prompt_eval_count": 436,
+      "eval_count": 37,
+      "load_duration": 4433900,
+      "total_duration": 854661900
+    },
+    {
+      "bound": 3583,
+      "elapsed": 0.849,
+      "prompt_eval_count": 716,
+      "eval_count": 36,
+      "load_duration": 4669200,
+      "total_duration": 797665700
+    },
+    {
+      "bound": 2198,
+      "elapsed": 0.86,
+      "prompt_eval_count": 427,
+      "eval_count": 35,
+      "load_duration": 4394900,
+      "total_duration": 808130700
+    },
+    {
+      "bound": 3201,
+      "elapsed": 0.546,
+      "prompt_eval_count": 646,
+      "eval_count": 22,
+      "load_duration": 2674000,
+      "total_duration": 494980700
+    },
+    {
+      "bound": 1912,
+      "elapsed": 1.346,
+      "prompt_eval_count": 399,
+      "eval_count": 60,
+      "load_duration": 4880300,
+      "total_duration": 1294289700
+    },
+    {
+      "bound": 3232,
+      "elapsed": 0.55,
+      "prompt_eval_count": 653,
+      "eval_count": 22,
+      "load_duration": 5218300,
+      "total_duration": 498154900
+    },
+    {
+      "bound": 1944,
+      "elapsed": 1.506,
+      "prompt_eval_count": 406,
+      "eval_count": 68,
+      "load_duration": 4522000,
+      "total_duration": 1455092100
+    },
+    {
+      "bound": 3260,
+      "elapsed": 0.569,
+      "prompt_eval_count": 656,
+      "eval_count": 22,
+      "load_duration": 4358100,
+      "total_duration": 500069600
+    },
+    {
+      "bound": 1972,
+      "elapsed": 1.364,
+      "prompt_eval_count": 409,
+      "eval_count": 61,
+      "load_duration": 4863000,
+      "total_duration": 1313678000
+    },
+    {
+      "bound": 3267,
+      "elapsed": 0.951,
+      "prompt_eval_count": 666,
+      "eval_count": 42,
+      "load_duration": 4766300,
+      "total_duration": 898410200
+    },
+    {
+      "bound": 2304,
+      "elapsed": 1.367,
+      "prompt_eval_count": 551,
+      "eval_count": 59,
+      "load_duration": 5059200,
+      "total_duration": 1316971600
+    }
+  ],
+  "passed": true,
+  "ollama_version": "0.40.14",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "details": {
+    "parent_model": "",
+    "format": "gguf",
+    "family": "qwen3",
+    "families": [
+      "qwen3"
+    ],
+    "parameter_size": "8.2B",
+    "quantization_level": "Q4_K_M",
+    "context_length": 40960,
+    "embedding_length": 4096,
+    "runner": "ggml"
+  },
+  "temperature": 0.2,
+  "database": "test_ai_sales_tools_smoke",
+  "room_cases": [
+    {
+      "text": "Покажи студии",
+      "metadata": {
+        "type": "llm_reply",
+        "cards": [
+          {
+            "id": 10,
+            "rooms": 1,
+            "images": [],
+            "number": "10",
+            "status": 0,
+            "area_m2": "60.00",
+            "is_apart": false,
+            "plan_url": "",
+            "finishing": null,
+            "is_studio": true,
+            "price_rub": "6500000.00",
+            "rooms_sign": "",
+            "building_id": 1,
+            "complex_name": "Test",
+            "floor_number": 3,
+            "section_name": "Section",
+            "status_label": "Свободно",
+            "building_name": "Building",
+            "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+            "is_available_for_selection": true
+          }
+        ],
+        "tools": [
+          {
+            "name": "search_apartments",
+            "result": {
+              "page": 1,
+              "cards": [
+                {
+                  "id": 10,
+                  "rooms": 1,
+                  "images": [],
+                  "number": "10",
+                  "status": 0,
+                  "area_m2": "60.00",
+                  "is_apart": false,
+                  "plan_url": "",
+                  "finishing": null,
+                  "is_studio": true,
+                  "price_rub": "6500000.00",
+                  "rooms_sign": "",
+                  "building_id": 1,
+                  "complex_name": "Test",
+                  "floor_number": 3,
+                  "section_name": "Section",
+                  "status_label": "Свободно",
+                  "building_name": "Building",
+                  "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+                  "is_available_for_selection": true
+                }
+              ],
+              "status": "ok",
+              "has_more": false,
+              "preferred": {},
+              "preferred_ranked": true,
+              "catalog_synced_at": "2026-11-07T05:54:48.091521+00:00",
+              "unsupported_preferences": []
+            },
+            "arguments": {
+              "rooms": 0
+            }
+          }
+        ],
+        "llm_calls": 2
+      },
+      "reply": "Найдены студии в ЖК «Сибиряков». Например, студия на 3 этаже с площадью 60 м² и ценой 6 500 000 руб. Другие варианты отсутствуют.",
+      "context": {
+        "mode": "free",
+        "intent": null,
+        "contact": {
+          "name": null,
+          "phone": null,
+          "consent": false
+        },
+        "version": 1,
+        "last_search": {
+          "page": 1,
+          "apartment_ids": [
+            10
+          ]
+        },
+        "preferences": {
+          "rooms": 0,
+          "budget": null,
+          "max_area": null,
+          "min_area": null
+        },
+        "selected_apartment_ids": [],
+        "preferred": {}
+      }
+    },
+    {
+      "text": "Покажи однокомнатные квартиры",
+      "metadata": {
+        "type": "llm_reply",
+        "cards": [
+          {
+            "id": 11,
+            "rooms": 1,
+            "images": [],
+            "number": "11",
+            "status": 0,
+            "area_m2": "60.00",
+            "is_apart": false,
+            "plan_url": "",
+            "finishing": null,
+            "is_studio": false,
+            "price_rub": "6500000.00",
+            "rooms_sign": "",
+            "building_id": 1,
+            "complex_name": "Test",
+            "floor_number": 3,
+            "section_name": "Section",
+            "status_label": "Свободно",
+            "building_name": "Building",
+            "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+            "is_available_for_selection": true
+          }
+        ],
+        "tools": [
+          {
+            "name": "search_apartments",
+            "result": {
+              "page": 1,
+              "cards": [
+                {
+                  "id": 11,
+                  "rooms": 1,
+                  "images": [],
+                  "number": "11",
+                  "status": 0,
+                  "area_m2": "60.00",
+                  "is_apart": false,
+                  "plan_url": "",
+                  "finishing": null,
+                  "is_studio": false,
+                  "price_rub": "6500000.00",
+                  "rooms_sign": "",
+                  "building_id": 1,
+                  "complex_name": "Test",
+                  "floor_number": 3,
+                  "section_name": "Section",
+                  "status_label": "Свободно",
+                  "building_name": "Building",
+                  "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+                  "is_available_for_selection": true
+                }
+              ],
+              "status": "ok",
+              "has_more": false,
+              "preferred": {},
+              "preferred_ranked": true,
+              "catalog_synced_at": "2026-11-07T05:54:48.091521+00:00",
+              "unsupported_preferences": []
+            },
+            "arguments": {
+              "rooms": 1
+            }
+          }
+        ],
+        "llm_calls": 2
+      },
+      "reply": "Найдены однокомнатные квартиры в ЖК «Сибиряков». Пример: квартира площадью 60 м² на 3 этаже с ценой 6 500 000 рублей. Другие варианты отсутствуют.",
+      "context": {
+        "mode": "free",
+        "intent": null,
+        "contact": {
+          "name": null,
+          "phone": null,
+          "consent": false
+        },
+        "version": 1,
+        "last_search": {
+          "page": 1,
+          "apartment_ids": [
+            11
+          ]
+        },
+        "preferences": {
+          "rooms": 1,
+          "budget": null,
+          "max_area": null,
+          "min_area": null
+        },
+        "selected_apartment_ids": [],
+        "preferred": {}
+      }
+    },
+    {
+      "text": "Покажи квартиры с четырьмя комнатами и больше",
+      "metadata": {
+        "type": "llm_reply",
+        "cards": [
+          {
+            "id": 12,
+            "rooms": 4,
+            "images": [],
+            "number": "12",
+            "status": 0,
+            "area_m2": "60.00",
+            "is_apart": false,
+            "plan_url": "",
+            "finishing": null,
+            "is_studio": false,
+            "price_rub": "6500000.00",
+            "rooms_sign": "",
+            "building_id": 1,
+            "complex_name": "Test",
+            "floor_number": 3,
+            "section_name": "Section",
+            "status_label": "Свободно",
+            "building_name": "Building",
+            "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+            "is_available_for_selection": true
+          }
+        ],
+        "tools": [
+          {
+            "name": "search_apartments",
+            "result": {
+              "page": 1,
+              "cards": [
+                {
+                  "id": 12,
+                  "rooms": 4,
+                  "images": [],
+                  "number": "12",
+                  "status": 0,
+                  "area_m2": "60.00",
+                  "is_apart": false,
+                  "plan_url": "",
+                  "finishing": null,
+                  "is_studio": false,
+                  "price_rub": "6500000.00",
+                  "rooms_sign": "",
+                  "building_id": 1,
+                  "complex_name": "Test",
+                  "floor_number": 3,
+                  "section_name": "Section",
+                  "status_label": "Свободно",
+                  "building_name": "Building",
+                  "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+                  "is_available_for_selection": true
+                }
+              ],
+              "status": "ok",
+              "has_more": false,
+              "preferred": {},
+              "preferred_ranked": true,
+              "catalog_synced_at": "2026-11-07T05:54:48.091521+00:00",
+              "unsupported_preferences": []
+            },
+            "arguments": {
+              "rooms": 4
+            }
+          }
+        ],
+        "llm_calls": 2
+      },
+      "reply": "Найдены квартиры с четырьмя комнатами и больше. Пример: квартира площадью 60 м² на 3 этаже, цена 6 500 000 руб. Другие варианты отсутствуют.",
+      "context": {
+        "mode": "free",
+        "intent": null,
+        "contact": {
+          "name": null,
+          "phone": null,
+          "consent": false
+        },
+        "version": 1,
+        "last_search": {
+          "page": 1,
+          "apartment_ids": [
+            12
+          ]
+        },
+        "preferences": {
+          "rooms": 4,
+          "budget": null,
+          "max_area": null,
+          "min_area": null
+        },
+        "selected_apartment_ids": [],
+        "preferred": {}
+      }
+    }
+  ],
+  "optional_case": {
+    "text": "Двухкомнатную до 7 млн. Площадь желательно от 70 м².",
+    "reply": "Нашёл подходящие варианты по вашим условиям. Могу показать ещё.",
+    "metadata": {
+      "type": "llm_reply",
+      "cards": [
+        {
+          "id": 1,
+          "rooms": 2,
+          "images": [],
+          "number": "1",
+          "status": 0,
+          "area_m2": "60.00",
+          "is_apart": false,
+          "plan_url": "",
+          "finishing": null,
+          "is_studio": false,
+          "price_rub": "6000000.00",
+          "rooms_sign": "",
+          "building_id": 1,
+          "complex_name": "Test",
+          "floor_number": 3,
+          "section_name": "Section",
+          "status_label": "Свободно",
+          "building_name": "Building",
+          "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+          "is_available_for_selection": true
+        },
+        {
+          "id": 2,
+          "rooms": 2,
+          "images": [],
+          "number": "2",
+          "status": 0,
+          "area_m2": "60.00",
+          "is_apart": false,
+          "plan_url": "",
+          "finishing": null,
+          "is_studio": false,
+          "price_rub": "6100000.00",
+          "rooms_sign": "",
+          "building_id": 1,
+          "complex_name": "Test",
+          "floor_number": 3,
+          "section_name": "Section",
+          "status_label": "Свободно",
+          "building_name": "Building",
+          "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+          "is_available_for_selection": true
+        },
+        {
+          "id": 3,
+          "rooms": 2,
+          "images": [],
+          "number": "3",
+          "status": 0,
+          "area_m2": "60.00",
+          "is_apart": false,
+          "plan_url": "",
+          "finishing": null,
+          "is_studio": false,
+          "price_rub": "6200000.00",
+          "rooms_sign": "",
+          "building_id": 1,
+          "complex_name": "Test",
+          "floor_number": 3,
+          "section_name": "Section",
+          "status_label": "Свободно",
+          "building_name": "Building",
+          "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+          "is_available_for_selection": true
+        }
+      ],
+      "tools": [
+        {
+          "name": "search_apartments",
+          "result": {
+            "page": 1,
+            "cards": [
+              {
+                "id": 1,
+                "rooms": 2,
+                "images": [],
+                "number": "1",
+                "status": 0,
+                "area_m2": "60.00",
+                "is_apart": false,
+                "plan_url": "",
+                "finishing": null,
+                "is_studio": false,
+                "price_rub": "6000000.00",
+                "rooms_sign": "",
+                "building_id": 1,
+                "complex_name": "Test",
+                "floor_number": 3,
+                "section_name": "Section",
+                "status_label": "Свободно",
+                "building_name": "Building",
+                "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+                "is_available_for_selection": true
+              },
+              {
+                "id": 2,
+                "rooms": 2,
+                "images": [],
+                "number": "2",
+                "status": 0,
+                "area_m2": "60.00",
+                "is_apart": false,
+                "plan_url": "",
+                "finishing": null,
+                "is_studio": false,
+                "price_rub": "6100000.00",
+                "rooms_sign": "",
+                "building_id": 1,
+                "complex_name": "Test",
+                "floor_number": 3,
+                "section_name": "Section",
+                "status_label": "Свободно",
+                "building_name": "Building",
+                "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+                "is_available_for_selection": true
+              },
+              {
+                "id": 3,
+                "rooms": 2,
+                "images": [],
+                "number": "3",
+                "status": 0,
+                "area_m2": "60.00",
+                "is_apart": false,
+                "plan_url": "",
+                "finishing": null,
+                "is_studio": false,
+                "price_rub": "6200000.00",
+                "rooms_sign": "",
+                "building_id": 1,
+                "complex_name": "Test",
+                "floor_number": 3,
+                "section_name": "Section",
+                "status_label": "Свободно",
+                "building_name": "Building",
+                "catalog_synced_at": "2026-11-07T13:54:48.091521+08:00",
+                "is_available_for_selection": true
+              }
+            ],
+            "status": "ok",
+            "has_more": true,
+            "preferred": {
+              "min_area": 70.0
+            },
+            "preferred_ranked": true,
+            "catalog_synced_at": "2026-11-07T05:54:48.091521+00:00",
+            "unsupported_preferences": []
+          },
+          "arguments": {
+            "required": {
+              "rooms": 2,
+              "budget": 7000000
+            },
+            "preferred": {
+              "min_area": 70
+            }
+          }
+        }
+      ],
+      "llm_calls": 2
+    },
+    "context": {
+      "mode": "free",
+      "intent": null,
+      "contact": {
+        "name": null,
+        "phone": null,
+        "consent": false
+      },
+      "version": 1,
+      "last_search": {
+        "page": 1,
+        "apartment_ids": [
+          1,
+          2,
+          3
+        ]
+      },
+      "preferences": {
+        "rooms": 2,
+        "budget": 7000000.0,
+        "max_area": null,
+        "min_area": null
+      },
+      "selected_apartment_ids": [],
+      "preferred": {
+        "min_area": 70.0
+      }
+    }
+  }
+}

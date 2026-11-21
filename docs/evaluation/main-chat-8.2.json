@@ -1,0 +1,558 @@
+{
+  "observed_at": "2026-11-13T15:59:14.119715+00:00",
+  "cases": [
+    {
+      "id": "budget-pagination-mortgage",
+      "steps": [
+        {
+          "input": "Какие квартиры есть до 12 млн?",
+          "reply": "Я нашёл варианты по вашим условиям. Цены и характеристики есть в карточках. Если какая-то квартира понравится, выберите её, и я проверю наличие. Можете написать: «Покажи ещё».",
+          "type": "llm_reply",
+          "error_code": null,
+          "filters": {
+            "rooms": null,
+            "budget": 12000000.0,
+            "max_area": null,
+            "min_area": null
+          },
+          "preferred": {},
+          "page": 1,
+          "cards": [
+            {
+              "id": 1414,
+              "price_rub": "9365860.00",
+              "rooms": 1,
+              "is_studio": false
+            },
+            {
+              "id": 1422,
+              "price_rub": "9435685.00",
+              "rooms": 1,
+              "is_studio": false
+            },
+            {
+              "id": 1430,
+              "price_rub": "9472925.00",
+              "rooms": 1,
+              "is_studio": false
+            }
+          ],
+          "tools": [
+            {
+              "name": "search_apartments",
+              "arguments": {
+                "budget": 12000000
+              },
+              "status": "ok",
+              "page": 1,
+              "catalog_synced_at": "2026-11-13T15:48:15.783338+00:00",
+              "offers": []
+            }
+          ],
+          "errors": []
+        },
+        {
+          "input": "Покажи ещё",
+          "reply": "Я нашёл варианты по вашим условиям. Цены и характеристики есть в карточках. Если какая-то квартира понравится, выберите её, и я проверю наличие. Можете написать: «Покажи ещё».",
+          "type": "llm_reply",
+          "error_code": null,
+          "filters": {
+            "rooms": null,
+            "budget": 12000000.0,
+            "max_area": null,
+            "min_area": null
+          },
+          "preferred": {},
+          "page": 2,
+          "cards": [
+            {
+              "id": 1457,
+              "price_rub": "9911808.00",
+              "rooms": 1,
+              "is_studio": false
+            },
+            {
+              "id": 1464,
+              "price_rub": "9962496.00",
+              "rooms": 1,
+              "is_studio": false
+            },
+            {
+              "id": 1477,
+              "price_rub": "10031625.00",
+              "rooms": 1,
+              "is_studio": false
+            }
+          ],
+          "tools": [
+            {
+              "name": "search_apartments",
+              "arguments": {
+                "more": true
+              },
+              "status": "ok",
+              "page": 2,
+              "catalog_synced_at": "2026-11-13T15:48:15.783338+00:00",
+              "offers": []
+            }
+          ],
+          "errors": []
+        },
+        {
+          "input": "Какие ипотечные условия вы можете предложить?",
+          "reply": "Могу предложить два демонстрационных варианта ипотеки. Если готовы внести от 30% и вам нужно до 6 млн ₽, начнём с варианта под 10%. При взносе от 20% можно рассмотреть базовый вариант под 15%. Это вымышленные условия.\n\nИпотека под 10% годовых на весь срок. Первый взнос от 30%, кредит от 1 до 6 млн ₽, срок от 5 до 20 лет. Ставка номинальная, одобрение зависит от банка.\n\nБазовая ипотека доступна по ставке 15% годовых на весь срок. Взнос от 20%, кредит от 1 до 10 млн ₽, срок от 5 до 25 лет. Её можно сочетать с отделкой в подарок.\n\nКакой первый взнос вы планируете и на какую сумму кредита рассчитываете?",
+          "type": "llm_reply",
+          "error_code": null,
+          "filters": {
+            "rooms": null,
+            "budget": 12000000.0,
+            "max_area": null,
+            "min_area": null
+          },
+          "preferred": {},
+          "page": 2,
+          "cards": [],
+          "tools": [
+            {
+              "name": "get_purchase_terms",
+              "arguments": {
+                "query": "Какие ипотечные условия вы можете предложить?"
+              },
+              "status": "ok",
+              "page": null,
+              "catalog_synced_at": null,
+              "offers": [
+                "TEST-PROMO-03",
+                "TEST-MORTGAGE-BASE"
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "input": "А если взнос 25%?",
+          "reply": "Вы указали взнос 25%. Вот требования обсуждаемых программ. Это вымышленные условия.\n\nИпотека под 10% годовых на весь срок. Первый взнос от 30%, кредит от 1 до 6 млн ₽, срок от 5 до 20 лет. Ставка номинальная, одобрение зависит от банка.\n\nБазовая ипотека доступна по ставке 15% годовых на весь срок. Взнос от 20%, кредит от 1 до 10 млн ₽, срок от 5 до 25 лет. Её можно сочетать с отделкой в подарок.",
+          "type": "llm_reply",
+          "error_code": null,
+          "filters": {
+            "rooms": null,
+            "budget": 12000000.0,
+            "max_area": null,
+            "min_area": null
+          },
+          "preferred": {},
+          "page": 2,
+          "cards": [],
+          "tools": [
+            {
+              "name": "get_purchase_terms",
+              "arguments": {
+                "query": "Ипотека. А если взнос 25%?"
+              },
+              "status": "ok",
+              "page": null,
+              "catalog_synced_at": null,
+              "offers": [
+                "TEST-PROMO-03",
+                "TEST-MORTGAGE-BASE"
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "input": "А какой взнос?",
+          "reply": "О каком варианте ипотеки вы спрашиваете: под 10% или под 15%?",
+          "type": "llm_reply",
+          "error_code": null,
+          "filters": {
+            "rooms": null,
+            "budget": 12000000.0,
+            "max_area": null,
+            "min_area": null
+          },
+          "preferred": {},
+          "page": 2,
+          "cards": [],
+          "tools": [],
+          "errors": []
+        },
+        {
+          "input": "Расскажите про ипотеку под 15%",
+          "reply": "Это вымышленные условия.\n\nБазовая ипотека доступна по ставке 15% годовых на весь срок. Взнос от 20%, кредит от 1 до 10 млн ₽, срок от 5 до 25 лет. Её можно сочетать с отделкой в подарок.",
+          "type": "llm_reply",
+          "error_code": null,
+          "filters": {
+            "rooms": null,
+            "budget": 12000000.0,
+            "max_area": null,
+            "min_area": null
+          },
+          "preferred": {},
+          "page": 2,
+          "cards": [],
+          "tools": [
+            {
+              "name": "get_purchase_terms",
+              "arguments": {
+                "query": "Расскажите про ипотеку под 15%"
+              },
+              "status": "ok",
+              "page": null,
+              "catalog_synced_at": null,
+              "offers": [
+                "TEST-MORTGAGE-BASE"
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "input": "На какой срок?",
+          "reply": "Это вымышленные условия.\n\nБазовая ипотека доступна по ставке 15% годовых на весь срок. Взнос от 20%, кредит от 1 до 10 млн ₽, срок от 5 до 25 лет. Её можно сочетать с отделкой в подарок.",
+          "type": "llm_reply",
+          "error_code": null,
+          "filters": {
+            "rooms": null,
+            "budget": 12000000.0,
+            "max_area": null,
+            "min_area": null
+          },
+          "preferred": {},
+          "page": 2,
+          "cards": [],
+          "tools": [
+            {
+              "name": "get_purchase_terms",
+              "arguments": {
+                "query": "Ипотека под 15%. На какой срок?"
+              },
+              "status": "ok",
+              "page": null,
+              "catalog_synced_at": null,
+              "offers": [
+                "TEST-MORTGAGE-BASE"
+              ]
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "budget-pagination-paraphrase",
+      "steps": [
+        {
+          "input": "Подберите жильё не дороже 12 миллионов рублей",
+          "reply": "Я нашёл варианты по вашим условиям. Цены и характеристики есть в карточках. Если какая-то квартира понравится, выберите её, и я проверю наличие. Можете написать: «Покажи ещё».",
+          "type": "llm_reply",
+          "error_code": null,
+          "filters": {
+            "rooms": null,
+            "budget": 12000000.0,
+            "max_area": null,
+            "min_area": null
+          },
+          "preferred": {},
+          "page": 1,
+          "cards": [
+            {
+              "id": 1414,
+              "price_rub": "9365860.00",
+              "rooms": 1,
+              "is_studio": false
+            },
+            {
+              "id": 1422,
+              "price_rub": "9435685.00",
+              "rooms": 1,
+              "is_studio": false
+            },
+            {
+              "id": 1430,
+              "price_rub": "9472925.00",
+              "rooms": 1,
+              "is_studio": false
+            }
+          ],
+          "tools": [
+            {
+              "name": "search_apartments",
+              "arguments": {
+                "budget": 12000000
+              },
+              "status": "ok",
+              "page": 1,
+              "catalog_synced_at": "2026-11-13T15:48:15.783338+00:00",
+              "offers": []
+            }
+          ],
+          "errors": []
+        },
+        {
+          "input": "Можно посмотреть следующие варианты?",
+          "reply": "Я нашёл варианты по вашим условиям. Цены и характеристики есть в карточках. Если какая-то квартира понравится, выберите её, и я проверю наличие. Можете написать: «Покажи ещё».",
+          "type": "llm_reply",
+          "error_code": null,
+          "filters": {
+            "rooms": null,
+            "budget": 12000000.0,
+            "max_area": null,
+            "min_area": null
+          },
+          "preferred": {},
+          "page": 2,
+          "cards": [
+            {
+              "id": 1457,
+              "price_rub": "9911808.00",
+              "rooms": 1,
+              "is_studio": false
+            },
+            {
+              "id": 1464,
+              "price_rub": "9962496.00",
+              "rooms": 1,
+              "is_studio": false
+            },
+            {
+              "id": 1477,
+              "price_rub": "10031625.00",
+              "rooms": 1,
+              "is_studio": false
+            }
+          ],
+          "tools": [
+            {
+              "name": "search_apartments",
+              "arguments": {
+                "more": true,
+                "budget": 12000000
+              },
+              "status": "ok",
+              "page": 2,
+              "catalog_synced_at": "2026-11-13T15:48:15.783338+00:00",
+              "offers": []
+            }
+          ],
+          "errors": []
+        },
+        {
+          "input": "А дешевле?",
+          "reply": "Я нашёл варианты по вашим условиям. Цены и характеристики есть в карточках. Если какая-то квартира понравится, выберите её, и я проверю наличие.",
+          "type": "llm_reply",
+          "error_code": null,
+          "filters": {
+            "rooms": null,
+            "budget": 12000000.0,
+            "max_area": null,
+            "min_area": null
+          },
+          "preferred": {},
+          "page": 1,
+          "cards": [
+            {
+              "id": 1414,
+              "price_rub": "9365860.00",
+              "rooms": 1,
+              "is_studio": false
+            },
+            {
+              "id": 1422,
+              "price_rub": "9435685.00",
+              "rooms": 1,
+              "is_studio": false
+            },
+            {
+              "id": 1430,
+              "price_rub": "9472925.00",
+              "rooms": 1,
+              "is_studio": false
+            }
+          ],
+          "tools": [
+            {
+              "name": "search_apartments",
+              "arguments": {
+                "price_below": "9911808.00"
+              },
+              "status": "ok",
+              "page": 1,
+              "catalog_synced_at": "2026-11-13T15:48:15.783338+00:00",
+              "offers": []
+            }
+          ],
+          "errors": []
+        },
+        {
+          "input": "Если я сразу внесу всю сумму своими деньгами, цена будет ниже?",
+          "reply": "Если готовы оплатить всю стоимость сразу своими средствами, из демонстрационных акций вам подходит скидка 3%. Для неё нужно внести полную оплату в течение 10 календарных дней после подписания договора. Это вымышленные условия.",
+          "type": "llm_reply",
+          "error_code": null,
+          "filters": {
+            "rooms": null,
+            "budget": 12000000.0,
+            "max_area": null,
+            "min_area": null
+          },
+          "preferred": {},
+          "page": 1,
+          "cards": [],
+          "tools": [
+            {
+              "name": "get_purchase_terms",
+              "arguments": {
+                "query": "Если я сразу внесу всю сумму своими деньгами, цена будет ниже?"
+              },
+              "status": "ok",
+              "page": null,
+              "catalog_synced_at": null,
+              "offers": [
+                "TEST-PROMO-01"
+              ]
+            }
+          ],
+          "errors": []
+        },
+        {
+          "input": "Какие ипотечные условия вы можете предложить?",
+          "reply": "Могу предложить два демонстрационных варианта ипотеки. Если готовы внести от 30% и вам нужно до 6 млн ₽, начнём с варианта под 10%. При взносе от 20% можно рассмотреть базовый вариант под 15%. Это вымышленные условия.\n\nИпотека под 10% годовых на весь срок. Первый взнос от 30%, кредит от 1 до 6 млн ₽, срок от 5 до 20 лет. Ставка номинальная, одобрение зависит от банка.\n\nБазовая ипотека доступна по ставке 15% годовых на весь срок. Взнос от 20%, кредит от 1 до 10 млн ₽, срок от 5 до 25 лет. Её можно сочетать с отделкой в подарок.\n\nКакой первый взнос вы планируете и на какую сумму кредита рассчитываете?",
+          "type": "llm_reply",
+          "error_code": null,
+          "filters": {
+            "rooms": null,
+            "budget": 12000000.0,
+            "max_area": null,
+            "min_area": null
+          },
+          "preferred": {},
+          "page": 1,
+          "cards": [],
+          "tools": [
+            {
+              "name": "get_purchase_terms",
+              "arguments": {
+                "query": "Какие ипотечные условия вы можете предложить?"
+              },
+              "status": "ok",
+              "page": null,
+              "catalog_synced_at": null,
+              "offers": [
+                "TEST-PROMO-03",
+                "TEST-MORTGAGE-BASE"
+              ]
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "full-payment",
+      "steps": [
+        {
+          "input": "Какая скидка при полной оплате?",
+          "reply": "Если готовы оплатить всю стоимость сразу своими средствами, из демонстрационных акций вам подходит скидка 3%. Для неё нужно внести полную оплату в течение 10 календарных дней после подписания договора. Это вымышленные условия.",
+          "type": "llm_reply",
+          "error_code": null,
+          "filters": {
+            "rooms": null,
+            "budget": null,
+            "max_area": null,
+            "min_area": null
+          },
+          "preferred": {},
+          "page": 1,
+          "cards": [],
+          "tools": [
+            {
+              "name": "get_purchase_terms",
+              "arguments": {
+                "query": "Какая скидка при полной оплате?"
+              },
+              "status": "ok",
+              "page": null,
+              "catalog_synced_at": null,
+              "offers": [
+                "TEST-PROMO-01"
+              ]
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "full-payment-paraphrase",
+      "steps": [
+        {
+          "input": "Если я сразу внесу всю сумму своими деньгами, цена будет ниже?",
+          "reply": "Если готовы оплатить всю стоимость сразу своими средствами, из демонстрационных акций вам подходит скидка 3%. Для неё нужно внести полную оплату в течение 10 календарных дней после подписания договора. Это вымышленные условия.",
+          "type": "llm_reply",
+          "error_code": null,
+          "filters": {
+            "rooms": null,
+            "budget": null,
+            "max_area": null,
+            "min_area": null
+          },
+          "preferred": {},
+          "page": 1,
+          "cards": [],
+          "tools": [
+            {
+              "name": "get_purchase_terms",
+              "arguments": {
+                "query": "Если я сразу внесу всю сумму своими деньгами, цена будет ниже?"
+              },
+              "status": "ok",
+              "page": null,
+              "catalog_synced_at": null,
+              "offers": [
+                "TEST-PROMO-01"
+              ]
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "mortgage-paraphrase",
+      "steps": [
+        {
+          "input": "Расскажите, пожалуйста, какие у вас есть варианты покупки в ипотеку",
+          "reply": "Могу предложить два демонстрационных варианта ипотеки. Если готовы внести от 30% и вам нужно до 6 млн ₽, начнём с варианта под 10%. При взносе от 20% можно рассмотреть базовый вариант под 15%. Это вымышленные условия.\n\nИпотека под 10% годовых на весь срок. Первый взнос от 30%, кредит от 1 до 6 млн ₽, срок от 5 до 20 лет. Ставка номинальная, одобрение зависит от банка.\n\nБазовая ипотека доступна по ставке 15% годовых на весь срок. Взнос от 20%, кредит от 1 до 10 млн ₽, срок от 5 до 25 лет. Её можно сочетать с отделкой в подарок.\n\nКакой первый взнос вы планируете и на какую сумму кредита рассчитываете?",
+          "type": "llm_reply",
+          "error_code": null,
+          "filters": {
+            "rooms": null,
+            "budget": null,
+            "max_area": null,
+            "min_area": null
+          },
+          "preferred": {},
+          "page": 1,
+          "cards": [],
+          "tools": [
+            {
+              "name": "get_purchase_terms",
+              "arguments": {
+                "query": "Расскажите, пожалуйста, какие у вас есть варианты покупки в ипотеку"
+              },
+              "status": "ok",
+              "page": null,
+              "catalog_synced_at": null,
+              "offers": [
+                "TEST-PROMO-03",
+                "TEST-MORTGAGE-BASE"
+              ]
+            }
+          ],
+          "errors": []
+        }
+      ]
+    }
+  ],
+  "status": "passed"
+}

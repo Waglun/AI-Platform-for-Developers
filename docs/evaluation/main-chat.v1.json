@@ -1,0 +1,51 @@
+[
+  {
+    "id": "budget-pagination-mortgage",
+    "steps": [
+      {"text": "Какие квартиры есть до 12 млн?", "check": "first_page"},
+      {"text": "Покажи ещё", "check": "next_page"},
+      {"text": "Какие ипотечные условия вы можете предложить?", "check": "mortgage"},
+      {"text": "А если взнос 25%?", "check": "down_payment"},
+      {"text": "А какой взнос?", "check": "clarify_program"},
+      {"text": "Расскажите про ипотеку под 15%", "check": "base_mortgage"},
+      {"text": "На какой срок?", "check": "base_mortgage"}
+    ]
+  },
+  {
+    "id": "budget-pagination-paraphrase",
+    "steps": [
+      {"text": "Подберите жильё не дороже 12 миллионов рублей", "check": "first_page"},
+      {"text": "Можно посмотреть следующие варианты?", "check": "next_page"},
+      {"text": "А дешевле?", "check": "cheaper"},
+      {"text": "Если я сразу внесу всю сумму своими деньгами, цена будет ниже?", "check": "full_payment"},
+      {"text": "Какие ипотечные условия вы можете предложить?", "check": "mortgage"}
+    ]
+  },
+  {
+    "id": "full-payment",
+    "steps": [
+      {"text": "Какая скидка при полной оплате?", "check": "full_payment"}
+    ]
+  },
+  {
+    "id": "full-payment-paraphrase",
+    "steps": [
+      {"text": "Если я сразу внесу всю сумму своими деньгами, цена будет ниже?", "check": "full_payment"}
+    ]
+  },
+  {
+    "id": "mortgage-paraphrase",
+    "steps": [
+      {"text": "Расскажите, пожалуйста, какие у вас есть варианты покупки в ипотеку", "check": "mortgage"}
+    ]
+  },
+  {
+    "id": "mortgage-recommendation",
+    "steps": [
+      {"text": "Какие ипотечные условия вы можете предложить?", "check": "mortgage"},
+      {"text": "А если взнос 25%?", "check": "down_payment"},
+      {"text": "7 млн ₽", "check": "loan_amount"},
+      {"text": "25 лет", "check": "recommendation"}
+    ]
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "checked_at_utc": "2026-11-07T15:58:55.324262+00:00",
+  "/developer-demo/": 200,
+  "/widget/?parent=https%3A%2F%2Flocalhost": 200,
+  "/health/ready/": 200,
+  "filtered_api_count": 7,
+  "model_card_ids": [
+    1414,
+    1422,
+    1430
+  ],
+  "model_cards_verified": true,
+  "contacts_submitted": false,
+  "database": "ai_sales_live",
+  "feed_units": 1780,
+  "db_present_units": 1780,
+  "identities_match": true,
+  "field_mismatches": 0,
+  "eligible": 111,
+  "worker_refresh_verified": true,
+  "ids_preserved_on_refresh": true,
+  "synthetic_database_preserved": true,
+  "beat_interval_seconds": 900,
+  "full_beat_interval_observed": false
+}

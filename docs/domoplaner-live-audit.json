@@ -1,0 +1,73 @@
+{
+  "checked_at_utc": "2026-11-07T15:53:00.927495+00:00",
+  "source": "Domoplaner live response (URL withheld)",
+  "sha256": "fdae5e7c075d9644374d2c0ef9480d2e57bc500fd6c1c3217ec17ed5399e5e14",
+  "feed_version": 2,
+  "top_level_fields": [
+    "configurations",
+    "decorations",
+    "discounts",
+    "discounts_custom_fields",
+    "flats_custom_fields",
+    "houses_custom_fields",
+    "projects",
+    "projects_custom_fields",
+    "stages_custom_fields",
+    "tags",
+    "v"
+  ],
+  "projects": [
+    {
+      "id": 1368,
+      "name": "ЖК Сибиряков",
+      "buildings": 20,
+      "units": 1780,
+      "types": {
+        "0": 1189,
+        "1": 303,
+        "2": 288
+      },
+      "statuses": {
+        "3": 1562,
+        "0": 193,
+        "-1": 18,
+        "1": 5,
+        "2": 2
+      },
+      "eligible": 111,
+      "studios": 0,
+      "eligible_studios": 0,
+      "eligible_rooms": {
+        "3": 14,
+        "1": 61,
+        "2": 34,
+        "4": 2
+      },
+      "missing_area_eligible": 0,
+      "plan_images_eligible": 111,
+      "unit_fields": [
+        "area",
+        "assign",
+        "flat_code",
+        "flat_marketing_code",
+        "id",
+        "images",
+        "is_apart",
+        "is_studio",
+        "number",
+        "path_on_floor_plan",
+        "path_on_floor_plan_svg_format",
+        "plan_id",
+        "position_on_floor",
+        "price",
+        "rooms",
+        "rooms_sign",
+        "sid",
+        "status",
+        "tags",
+        "type"
+      ],
+      "duplicate_ids_within_floor": 0
+    }
+  ]
+}

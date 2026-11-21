@@ -1,0 +1,110 @@
+{
+  "version": "0.1",
+  "project_external_id": "1368",
+  "runtime_loader_implemented": true,
+  "policy": "Sprint 3.3 material tools accept only approved/public inline content with matching project, topic and current valid_from/valid_until. Other statuses remain excluded. Never ingest Documents recursively.",
+  "sources": [
+    {
+      "id": "synthetic-purchase-terms-v1",
+      "kind": "internal_test_policy",
+      "status": "test_only",
+      "locator": "docs/fixtures/test_purchase_terms.json",
+      "scope": "config.settings_deploy / ai_sales_demo exact synthetic fixture ONLY; never live project facts",
+      "approval_basis": "Explicit user request to invent and connect three offers for final tests, 09.11.2026",
+      "rules": "Load via load_test_purchase_terms; complete immutable Document/Chunk sources; exclude from live vector retrieval"
+    },
+    {
+      "id": "catalog-live",
+      "kind": "structured_feed",
+      "status": "allowed_catalog",
+      "locator": "existing import_domoplaner configuration; private URL omitted",
+      "audit": "docs/sprint0/catalog_live_audit.json",
+      "audience": "public",
+      "responsible": "not assigned",
+      "rules": "Prices/status via validated current catalog only; successful DB sync not yet verified"
+    },
+    {
+      "id": "catalog-snapshot",
+      "kind": "structured_feed",
+      "status": "test_only",
+      "locator": "domoplaner_feed.json",
+      "audit": "docs/sprint0/catalog_snapshot_audit.json",
+      "rules": "No claims of current availability"
+    },
+    {
+      "id": "company-site",
+      "kind": "website",
+      "status": "review_only",
+      "locator": "https://промо.жксибиряков.рф/",
+      "reviewed_on": "2026-11-05",
+      "audience": "public",
+      "responsible": "not assigned",
+      "rules": "User supplied. Draft reference pending approved description. Do not ingest promotional prices/rates/discounts into production answers."
+    },
+    {
+      "id": "approved-description",
+      "kind": "company_document",
+      "status": "pending",
+      "locator": null,
+      "rules": "User will provide later; no substitute fictional facts"
+    },
+    {
+      "id": "old-fictional-packages",
+      "kind": "directory",
+      "status": "excluded",
+      "locators": [
+        "Documents/kvartira_kedrovy_bereg_demo",
+        "Documents/opisanie_kedrovy_bereg_pack",
+        "Documents/kedrovy_bereg_demo.zip",
+        "Documents/kedrovy_bereg_knowledge_pack.zip"
+      ]
+    },
+    {
+      "id": "other-project-pdfs",
+      "kind": "documents",
+      "status": "review_only",
+      "locators": [
+        "Documents/Концепция_AI-платформы_продаж.pdf",
+        "Documents/funktsionalnyye-kharakteristiki.pdf"
+      ],
+      "rules": "Not approved facts of this real complex; not automatically loaded"
+    },
+    {
+      "id": "operations-v0.1",
+      "kind": "internal_test_policy",
+      "status": "test_only",
+      "locator": "docs/sprint0/operations.md",
+      "rules": "Test specification only; not approved developer terms"
+    },
+    {
+      "id": "project-sibiryakov-v1",
+      "title": "Официальный сайт ЖК «Сибиряков»",
+      "kind": "website",
+      "status": "approved",
+      "audience": "public",
+      "topic": "complex_info",
+      "project_external_id": "1368",
+      "complex_name": "ЖК «Сибиряков»",
+      "locator": "https://жксибиряков.рф/",
+      "approval_basis": "Запрос владельца проекта от 14.11.2026 использовать указанный сайт для краткого описания ЖК",
+      "valid_from": "2026-11-14T00:00:00+08:00",
+      "valid_until": "2026-12-07T00:00:00+08:00",
+      "content": "«Сибиряков» — жилой комплекс бизнес-класса в районе Нижней Лисихи в Иркутске, рядом с набережной Ангары. Проект включает четыре жилых дома."
+    },
+    {
+      "id": "manager-request-v1",
+      "title": "Правила обращения через консультанта",
+      "kind": "project_policy",
+      "status": "approved",
+      "audience": "public",
+      "topic": "purchase_terms",
+      "project_external_id": "1368",
+      "complex_name": "ЖК «Сибиряков»",
+      "locator": "AGENTS.md",
+      "approval_basis": "Постоянные инструкции владельца проекта; не коммерческие условия застройщика",
+      "valid_from": "2026-11-07T00:00:00+08:00",
+      "valid_until": "2026-12-07T00:00:00+08:00",
+      "content": "По реальным квартирам консультант может только передать запрос менеджеру. Подтвердить реальную бронь через консультанта нельзя. Подтверждённых ставок ипотеки, скидок и условий рассрочки в этом разделе нет."
+    }
+  ]
+}

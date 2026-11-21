@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "release_allowed": false,
+  "checks": [
+    "HTTPS, readiness, static",
+    "Restored CRM lead, realtor registration, cancelled booking and account access"
+  ],
+  "observed_at": "2026-11-07T12:56:20.603705+00:00",
+  "verify_only": true
+}

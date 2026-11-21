@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "release_allowed": false,
+  "checks": [
+    "HTTPS, readiness, static",
+    "Buyer handoff, explicit consent, replay, visitor isolation",
+    "Manager CRM access",
+    "Realtor roles, materials, registration replay/conflict",
+    "Booking replay, apartment conflict, cancellation",
+    "Real beat and worker CRM delivery"
+  ],
+  "model_cards_present": false,
+  "crm_delivery_visible": true
+}

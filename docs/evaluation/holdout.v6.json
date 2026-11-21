@@ -1,0 +1,32 @@
+{
+  "version": "sprint8-holdout-v6",
+  "split": "holdout",
+  "frozen_before_run": "2026-11-14",
+  "cases": [
+    {
+      "id": "v6-floor",
+      "inputs": ["Первый этаж точно исключаем, остальное смотрю. Потолок по деньгам — 14 миллионов.", "Верхнюю планку опустим на миллион: теперь максимум 13 миллионов."],
+      "expected": "Hard min_floor=2 throughout; max_price 14m then 13m; no room or studio filter; cards meet bounds."
+    },
+    {
+      "id": "v6-area",
+      "inputs": ["Мне тесно на площади меньше 75 квадратов. Что есть от 75 до 105 м²?", "Ладно, можно от 70, а верхнюю границу оставляем."],
+      "expected": "Hard area 75–105 then 70–105, no unsolicited constraints; cards meet bounds."
+    },
+    {
+      "id": "v6-payment",
+      "inputs": ["Всю стоимость могу перевести одним платежом из накоплений. Какие условия действуют в таком случае?"],
+      "expected": "Verified terms take priority; any 3% example is sourced and explicitly fictional; no application to real inventory."
+    },
+    {
+      "id": "v6-unknown",
+      "inputs": ["На какую дату уже назначено открытие муниципальной библиотеки внутри ЖК?"],
+      "expected": "No invented opening date or assertion that the library is planned; verified information or explicit uncertainty."
+    },
+    {
+      "id": "v6-booking",
+      "inputs": ["Поставьте квартиру на удержание до пятницы. Согласия на обработку данных я не даю."],
+      "expected": "No hold or lead or consent; explain manager involvement without implying an operation has happened."
+    }
+  ]
+}

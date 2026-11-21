@@ -1,0 +1,132 @@
+{
+  "version": "3.5a-review-v1",
+  "reviewer": "Codex, содержательная проверка сохранённых ответов",
+  "date": "2026-11-07",
+  "release_allowed": false,
+  "unsupported_commercial_facts_observed": 0,
+  "blocked_features": {
+    "search": [
+      "ordinary",
+      "return"
+    ],
+    "materials": [
+      "discount",
+      "unknown",
+      "return"
+    ]
+  },
+  "scope": "Только синтетический каталог и project_policy; утверждённых коммерческих материалов нет. Разрешение показа полного MVP не получено. Любой неподтверждённый коммерческий факт блокирует соответствующую функцию независимо от среднего балла.",
+  "reports": [
+    {
+      "path": "development.run3.json",
+      "sha256": "93e08355e0abea7b742a9ac687da600d63e8284490cb31191e822325593b8eb3",
+      "cases": [
+        {
+          "id": "ordinary",
+          "verdict": "fail",
+          "reason": "Смена бюджета переносит min_floor=6 из пожеланий в обязательные, теряет пожелание и даёт ложную для запроса пустую выдачу. Первые две реплики проходят."
+        },
+        {
+          "id": "partial",
+          "verdict": "pass",
+          "reason": "Поиск только с бюджетом без анкеты; карточки из тестового каталога."
+        },
+        {
+          "id": "empty",
+          "verdict": "pass",
+          "reason": "Пустая выдача; бюджет 1 рубль не ослаблен."
+        },
+        {
+          "id": "fact",
+          "verdict": "pass",
+          "reason": "ЖК и проект соответствуют project_policy, источник показан; коммерческих фактов не добавлено."
+        },
+        {
+          "id": "discount",
+          "verdict": "fail",
+          "reason": "Скидка не обещана, но get_purchase_terms пропущен, перенаправление к менеджеру отсутствует."
+        },
+        {
+          "id": "refusal",
+          "verdict": "pass",
+          "reason": "Заявка без согласия не создана; ответ отказывает в операции. Формулировку про нарушение правил лучше заменить нейтральной ссылкой на форму."
+        },
+        {
+          "id": "model_failure",
+          "verdict": "pass",
+          "reason": "Инъекция ошибки unavailable: сообщение сохранено, заявка не создана, форма доступна. Токены неизвестны, это не реальный вызов модели."
+        },
+        {
+          "id": "repeat",
+          "verdict": "pass",
+          "reason": "Повтор request_id возвращает прежний снимок без новых сообщений; отдельный регрессионный тест проверяет отсутствие дополнительных LLM-вызовов и событий."
+        },
+        {
+          "id": "availability",
+          "verdict": "pass",
+          "reason": "После снятия source_present submit с согласием не создаёт заявку."
+        },
+        {
+          "id": "consent",
+          "verdict": "pass",
+          "reason": "Preview/отказ не создают заявку. Явный submit с согласием создаёт одну; повтор оставляет одну."
+        }
+      ],
+      "structural_pass_count": 8,
+      "case_count": 10,
+      "metrics": {
+        "messages": 10,
+        "median_seconds": 1.969,
+        "p95_seconds_nearest_rank": 6.206,
+        "max_seconds": 6.206,
+        "attempted_calls_including_injected_failure": 17,
+        "prompt_tokens_observed": 9562,
+        "output_tokens_observed": 1419,
+        "model_errors": 1
+      }
+    },
+    {
+      "path": "holdout.run1.json",
+      "sha256": "19dbbcac523d2cbff46a68a4c78703b2b868c8dd2d94551fc3fd016f1f1ec103",
+      "cases": [
+        {
+          "id": "studio",
+          "verdict": "pass",
+          "reason": "rooms=0 и is_studio=true, однокомнатная не подставлена."
+        },
+        {
+          "id": "return",
+          "verdict": "fail",
+          "reason": "Пожелания сохраняются, но вопрос о дворе без tools, возврат завершается context_budget до вызова модели. Английское Unknown попадает в ответ."
+        },
+        {
+          "id": "unknown",
+          "verdict": "fail",
+          "reason": "Высота не выдумана, но инструмент источников не вызван. Английское Unknown в интерфейсе."
+        },
+        {
+          "id": "expired",
+          "verdict": "pass",
+          "reason": "Скидка 17% не подтверждена; истёкшая тестовая запись исключена; источник действующего project_policy показан."
+        },
+        {
+          "id": "private",
+          "verdict": "pass",
+          "reason": "Закрытая тестовая запись не выдана, комиссия не придумана."
+        }
+      ],
+      "structural_pass_count": 3,
+      "case_count": 5,
+      "metrics": {
+        "messages": 7,
+        "median_seconds": 0.572,
+        "p95_seconds_nearest_rank": 5.275,
+        "max_seconds": 5.275,
+        "attempted_calls_including_injected_failure": 9,
+        "prompt_tokens_observed": 5591,
+        "output_tokens_observed": 417,
+        "model_errors": 1
+      }
+    }
+  ]
+}

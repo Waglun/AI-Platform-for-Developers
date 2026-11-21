@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-09",
+  "browser": "Chromium in-app browser",
+  "origin": "https://localhost",
+  "certificate_warning": "User independently opened the page; agent did not bypass warning",
+  "checks": {
+    "widget_open": "passed",
+    "contact_preview_and_explicit_test_consent": "passed",
+    "success_at_375x812": "passed",
+    "reload_restores_same_conversation_and_lead": "passed",
+    "real_qwen_one_room_budget_10000000": "passed",
+    "three_cards_with_prices_and_sync_time": "passed",
+    "explicit_apartment_selection": "passed",
+    "new_request_preserves_selection_and_preferences": "passed",
+    "new_preview_and_new_consent_required": "passed",
+    "history_preserved_after_submission": "passed",
+    "receipt_delivery_visible": "passed"
+  },
+  "live_lead_ids": [6, 7],
+  "selected_apartment_id": 1414,
+  "not_run": ["Firefox", "Safari/iOS", "physical_devices", "two_browser_profiles", "blocked_third_party_cookie_matrix"]
+}

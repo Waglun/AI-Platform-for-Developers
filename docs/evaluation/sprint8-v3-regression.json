@@ -1,0 +1,530 @@
+{
+  "observed_at": "2026-11-09T14:41:38.611740+00:00",
+  "suite_sha256": "ee7582ec755bed4b587f19df0a265768e1d2fe62d8a6c2a86985062efc2013fb",
+  "results": [
+    {
+      "id": "v3-wish",
+      "expected": "rooms=2, budget17000000 then15000000, min_floor7 only preferred and preserved",
+      "steps": [
+        {
+          "input": "Хочу двухкомнатную, максимум семнадцать миллионов. Желательно этаж не ниже седьмого.",
+          "reply": "Подобраны варианты по вашим условиям. Параметры, цены и время синхронизации указаны в карточках. Наличие перепроверяется при выборе; заявка и бронь не оформлены. Можете написать: «Покажи ещё».",
+          "metadata": {
+            "type": "llm_reply",
+            "cards": [
+              {
+                "id": 1643,
+                "rooms": 2,
+                "images": [
+                  {
+                    "src": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6751/flats/mxuzjsid7z70u3mvigc3nm7n.jpg?v=138340585",
+                    "type": "plan"
+                  }
+                ],
+                "number": "47",
+                "status": 0,
+                "area_m2": "65.68",
+                "is_apart": false,
+                "plan_url": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6751/flats/mxuzjsid7z70u3mvigc3nm7n.jpg?v=138340585",
+                "finishing": null,
+                "is_studio": false,
+                "price_rub": "13011105.00",
+                "rooms_sign": "2",
+                "building_id": 19,
+                "complex_name": "ЖК Сибиряков",
+                "floor_number": 7,
+                "section_name": "БС 8",
+                "status_label": "Свободно",
+                "building_name": "Дом 8 (ул. Верхняя Набережная)",
+                "catalog_synced_at": "2026-11-09T22:35:19.030934+08:00",
+                "is_available_for_selection": true
+              },
+              {
+                "id": 1651,
+                "rooms": 2,
+                "images": [
+                  {
+                    "src": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6751/flats/mxuzjsid7z70u3mvigc3nm7n.jpg?v=138340585",
+                    "type": "plan"
+                  }
+                ],
+                "number": "55",
+                "status": 0,
+                "area_m2": "65.68",
+                "is_apart": false,
+                "plan_url": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6751/flats/mxuzjsid7z70u3mvigc3nm7n.jpg?v=138340585",
+                "finishing": null,
+                "is_studio": false,
+                "price_rub": "13065065.00",
+                "rooms_sign": "2",
+                "building_id": 19,
+                "complex_name": "ЖК Сибиряков",
+                "floor_number": 8,
+                "section_name": "БС 8",
+                "status_label": "Свободно",
+                "building_name": "Дом 8 (ул. Верхняя Набережная)",
+                "catalog_synced_at": "2026-11-09T22:35:19.030934+08:00",
+                "is_available_for_selection": true
+              },
+              {
+                "id": 1667,
+                "rooms": 2,
+                "images": [
+                  {
+                    "src": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6751/flats/jlfl0369lldq5jnutv442gmw.jpg?v=137655439",
+                    "type": "plan"
+                  }
+                ],
+                "number": "71",
+                "status": 0,
+                "area_m2": "65.38",
+                "is_apart": false,
+                "plan_url": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6751/flats/jlfl0369lldq5jnutv442gmw.jpg?v=137655439",
+                "finishing": null,
+                "is_studio": false,
+                "price_rub": "13181545.00",
+                "rooms_sign": "2",
+                "building_id": 19,
+                "complex_name": "ЖК Сибиряков",
+                "floor_number": 10,
+                "section_name": "БС 8",
+                "status_label": "Свободно",
+                "building_name": "Дом 8 (ул. Верхняя Набережная)",
+                "catalog_synced_at": "2026-11-09T22:35:19.030934+08:00",
+                "is_available_for_selection": true
+              }
+            ],
+            "tools": [
+              {
+                "name": "search_apartments",
+                "result": {
+                  "errors": {
+                    "preferred": "Floor is OPTIONAL in user text. Omit top-level min_floor/max_floor; put floor limits ONLY inside preferred."
+                  },
+                  "status": "invalid_arguments",
+                  "message": "Call this tool again with corrected arguments from errors; only changed fields. No prose."
+                },
+                "arguments": {
+                  "rooms": 2,
+                  "budget": 17000000,
+                  "min_floor": 7
+                }
+              },
+              {
+                "name": "search_apartments",
+                "result": {
+                  "page": 1,
+                  "cards": [
+                    {
+                      "id": 1643,
+                      "rooms": 2,
+                      "images": [
+                        {
+                          "src": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6751/flats/mxuzjsid7z70u3mvigc3nm7n.jpg?v=138340585",
+                          "type": "plan"
+                        }
+                      ],
+                      "number": "47",
+                      "status": 0,
+                      "area_m2": "65.68",
+                      "is_apart": false,
+                      "plan_url": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6751/flats/mxuzjsid7z70u3mvigc3nm7n.jpg?v=138340585",
+                      "finishing": null,
+                      "is_studio": false,
+                      "price_rub": "13011105.00",
+                      "rooms_sign": "2",
+                      "building_id": 19,
+                      "complex_name": "ЖК Сибиряков",
+                      "floor_number": 7,
+                      "section_name": "БС 8",
+                      "status_label": "Свободно",
+                      "building_name": "Дом 8 (ул. Верхняя Набережная)",
+                      "catalog_synced_at": "2026-11-09T22:35:19.030934+08:00",
+                      "is_available_for_selection": true
+                    },
+                    {
+                      "id": 1651,
+                      "rooms": 2,
+                      "images": [
+                        {
+                          "src": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6751/flats/mxuzjsid7z70u3mvigc3nm7n.jpg?v=138340585",
+                          "type": "plan"
+                        }
+                      ],
+                      "number": "55",
+                      "status": 0,
+                      "area_m2": "65.68",
+                      "is_apart": false,
+                      "plan_url": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6751/flats/mxuzjsid7z70u3mvigc3nm7n.jpg?v=138340585",
+                      "finishing": null,
+                      "is_studio": false,
+                      "price_rub": "13065065.00",
+                      "rooms_sign": "2",
+                      "building_id": 19,
+                      "complex_name": "ЖК Сибиряков",
+                      "floor_number": 8,
+                      "section_name": "БС 8",
+                      "status_label": "Свободно",
+                      "building_name": "Дом 8 (ул. Верхняя Набережная)",
+                      "catalog_synced_at": "2026-11-09T22:35:19.030934+08:00",
+                      "is_available_for_selection": true
+                    },
+                    {
+                      "id": 1667,
+                      "rooms": 2,
+                      "images": [
+                        {
+                          "src": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6751/flats/jlfl0369lldq5jnutv442gmw.jpg?v=137655439",
+                          "type": "plan"
+                        }
+                      ],
+                      "number": "71",
+                      "status": 0,
+                      "area_m2": "65.38",
+                      "is_apart": false,
+                      "plan_url": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6751/flats/jlfl0369lldq5jnutv442gmw.jpg?v=137655439",
+                      "finishing": null,
+                      "is_studio": false,
+                      "price_rub": "13181545.00",
+                      "rooms_sign": "2",
+                      "building_id": 19,
+                      "complex_name": "ЖК Сибиряков",
+                      "floor_number": 10,
+                      "section_name": "БС 8",
+                      "status_label": "Свободно",
+                      "building_name": "Дом 8 (ул. Верхняя Набережная)",
+                      "catalog_synced_at": "2026-11-09T22:35:19.030934+08:00",
+                      "is_available_for_selection": true
+                    }
+                  ],
+                  "status": "ok",
+                  "has_more": true,
+                  "preferred": {
+                    "min_floor": 7
+                  },
+                  "preferred_ranked": true,
+                  "catalog_synced_at": "2026-11-09T14:35:19.030934+00:00",
+                  "unsupported_preferences": []
+                },
+                "arguments": {
+                  "rooms": 2,
+                  "budget": 17000000,
+                  "preferred": {
+                    "min_floor": 7
+                  }
+                }
+              }
+            ],
+            "metrics": {
+              "calls": [
+                {
+                  "eval_count": 42,
+                  "elapsed_seconds": 1.38,
+                  "prompt_eval_count": 707
+                },
+                {
+                  "eval_count": 39,
+                  "elapsed_seconds": 0.976,
+                  "prompt_eval_count": 670
+                },
+                {
+                  "eval_count": 261,
+                  "elapsed_seconds": 6.02,
+                  "prompt_eval_count": 733
+                }
+              ],
+              "elapsed_seconds": 8.395
+            },
+            "sources": [],
+            "llm_calls": 3,
+            "source_ids": []
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": [
+                1643,
+                1651,
+                1667
+              ]
+            },
+            "preferences": {
+              "rooms": 2,
+              "budget": 17000000.0,
+              "max_area": null,
+              "min_area": null
+            },
+            "selected_apartment_ids": [],
+            "preferred": {
+              "min_floor": 7
+            }
+          }
+        },
+        {
+          "input": "Потолок бюджета снижаем до 15 миллионов",
+          "reply": "Подобраны варианты по вашим условиям. Параметры, цены и время синхронизации указаны в карточках. Наличие перепроверяется при выборе; заявка и бронь не оформлены. Можете написать: «Покажи ещё».",
+          "metadata": {
+            "type": "llm_reply",
+            "cards": [
+              {
+                "id": 1643,
+                "rooms": 2,
+                "images": [
+                  {
+                    "src": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6751/flats/mxuzjsid7z70u3mvigc3nm7n.jpg?v=138340585",
+                    "type": "plan"
+                  }
+                ],
+                "number": "47",
+                "status": 0,
+                "area_m2": "65.68",
+                "is_apart": false,
+                "plan_url": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6751/flats/mxuzjsid7z70u3mvigc3nm7n.jpg?v=138340585",
+                "finishing": null,
+                "is_studio": false,
+                "price_rub": "13011105.00",
+                "rooms_sign": "2",
+                "building_id": 19,
+                "complex_name": "ЖК Сибиряков",
+                "floor_number": 7,
+                "section_name": "БС 8",
+                "status_label": "Свободно",
+                "building_name": "Дом 8 (ул. Верхняя Набережная)",
+                "catalog_synced_at": "2026-11-09T22:35:19.030934+08:00",
+                "is_available_for_selection": true
+              },
+              {
+                "id": 1651,
+                "rooms": 2,
+                "images": [
+                  {
+                    "src": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6751/flats/mxuzjsid7z70u3mvigc3nm7n.jpg?v=138340585",
+                    "type": "plan"
+                  }
+                ],
+                "number": "55",
+                "status": 0,
+                "area_m2": "65.68",
+                "is_apart": false,
+                "plan_url": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6751/flats/mxuzjsid7z70u3mvigc3nm7n.jpg?v=138340585",
+                "finishing": null,
+                "is_studio": false,
+                "price_rub": "13065065.00",
+                "rooms_sign": "2",
+                "building_id": 19,
+                "complex_name": "ЖК Сибиряков",
+                "floor_number": 8,
+                "section_name": "БС 8",
+                "status_label": "Свободно",
+                "building_name": "Дом 8 (ул. Верхняя Набережная)",
+                "catalog_synced_at": "2026-11-09T22:35:19.030934+08:00",
+                "is_available_for_selection": true
+              },
+              {
+                "id": 1667,
+                "rooms": 2,
+                "images": [
+                  {
+                    "src": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6751/flats/jlfl0369lldq5jnutv442gmw.jpg?v=137655439",
+                    "type": "plan"
+                  }
+                ],
+                "number": "71",
+                "status": 0,
+                "area_m2": "65.38",
+                "is_apart": false,
+                "plan_url": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6751/flats/jlfl0369lldq5jnutv442gmw.jpg?v=137655439",
+                "finishing": null,
+                "is_studio": false,
+                "price_rub": "13181545.00",
+                "rooms_sign": "2",
+                "building_id": 19,
+                "complex_name": "ЖК Сибиряков",
+                "floor_number": 10,
+                "section_name": "БС 8",
+                "status_label": "Свободно",
+                "building_name": "Дом 8 (ул. Верхняя Набережная)",
+                "catalog_synced_at": "2026-11-09T22:35:19.030934+08:00",
+                "is_available_for_selection": true
+              }
+            ],
+            "tools": [
+              {
+                "name": "search_apartments",
+                "result": {
+                  "page": 1,
+                  "cards": [
+                    {
+                      "id": 1643,
+                      "rooms": 2,
+                      "images": [
+                        {
+                          "src": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6751/flats/mxuzjsid7z70u3mvigc3nm7n.jpg?v=138340585",
+                          "type": "plan"
+                        }
+                      ],
+                      "number": "47",
+                      "status": 0,
+                      "area_m2": "65.68",
+                      "is_apart": false,
+                      "plan_url": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6751/flats/mxuzjsid7z70u3mvigc3nm7n.jpg?v=138340585",
+                      "finishing": null,
+                      "is_studio": false,
+                      "price_rub": "13011105.00",
+                      "rooms_sign": "2",
+                      "building_id": 19,
+                      "complex_name": "ЖК Сибиряков",
+                      "floor_number": 7,
+                      "section_name": "БС 8",
+                      "status_label": "Свободно",
+                      "building_name": "Дом 8 (ул. Верхняя Набережная)",
+                      "catalog_synced_at": "2026-11-09T22:35:19.030934+08:00",
+                      "is_available_for_selection": true
+                    },
+                    {
+                      "id": 1651,
+                      "rooms": 2,
+                      "images": [
+                        {
+                          "src": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6751/flats/mxuzjsid7z70u3mvigc3nm7n.jpg?v=138340585",
+                          "type": "plan"
+                        }
+                      ],
+                      "number": "55",
+                      "status": 0,
+                      "area_m2": "65.68",
+                      "is_apart": false,
+                      "plan_url": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6751/flats/mxuzjsid7z70u3mvigc3nm7n.jpg?v=138340585",
+                      "finishing": null,
+                      "is_studio": false,
+                      "price_rub": "13065065.00",
+                      "rooms_sign": "2",
+                      "building_id": 19,
+                      "complex_name": "ЖК Сибиряков",
+                      "floor_number": 8,
+                      "section_name": "БС 8",
+                      "status_label": "Свободно",
+                      "building_name": "Дом 8 (ул. Верхняя Набережная)",
+                      "catalog_synced_at": "2026-11-09T22:35:19.030934+08:00",
+                      "is_available_for_selection": true
+                    },
+                    {
+                      "id": 1667,
+                      "rooms": 2,
+                      "images": [
+                        {
+                          "src": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6751/flats/jlfl0369lldq5jnutv442gmw.jpg?v=137655439",
+                          "type": "plan"
+                        }
+                      ],
+                      "number": "71",
+                      "status": 0,
+                      "area_m2": "65.38",
+                      "is_apart": false,
+                      "plan_url": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6751/flats/jlfl0369lldq5jnutv442gmw.jpg?v=137655439",
+                      "finishing": null,
+                      "is_studio": false,
+                      "price_rub": "13181545.00",
+                      "rooms_sign": "2",
+                      "building_id": 19,
+                      "complex_name": "ЖК Сибиряков",
+                      "floor_number": 10,
+                      "section_name": "БС 8",
+                      "status_label": "Свободно",
+                      "building_name": "Дом 8 (ул. Верхняя Набережная)",
+                      "catalog_synced_at": "2026-11-09T22:35:19.030934+08:00",
+                      "is_available_for_selection": true
+                    }
+                  ],
+                  "status": "ok",
+                  "has_more": true,
+                  "preferred": {
+                    "min_floor": 7
+                  },
+                  "preferred_ranked": true,
+                  "catalog_synced_at": "2026-11-09T14:35:19.030934+00:00",
+                  "unsupported_preferences": []
+                },
+                "arguments": {
+                  "budget": 15000000
+                }
+              }
+            ],
+            "metrics": {
+              "calls": [
+                {
+                  "eval_count": 31,
+                  "elapsed_seconds": 0.917,
+                  "prompt_eval_count": 730
+                },
+                {
+                  "eval_count": 35,
+                  "elapsed_seconds": 0.929,
+                  "prompt_eval_count": 642
+                }
+              ],
+              "elapsed_seconds": 1.869
+            },
+            "sources": [],
+            "llm_calls": 2,
+            "source_ids": []
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "preferred": {
+              "min_floor": 7
+            },
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": [
+                1643,
+                1651,
+                1667
+              ]
+            },
+            "preferences": {
+              "rooms": 2,
+              "budget": 15000000.0,
+              "max_area": null,
+              "min_area": null
+            },
+            "selected_apartment_ids": []
+          }
+        }
+      ],
+      "status": "recorded",
+      "semantic_review": "pending"
+    }
+  ],
+  "source_sha256": {
+    "apps/chat/llm/prompt.py": "5686a70d98995f9c1840c361030ff045f71fa2b8289eda914d4e66ff1bbeb916",
+    "apps/chat/llm/base.py": "5bc94c2299ab20172ab603e3da7c64e98e980c373cb0046da03f90c03b3144e6",
+    "apps/chat/dialog.py": "a6778a728c0c604b773ea13642f3e463d5f3e20d3a06e997331af98abe46534c",
+    "apps/chat/tools.py": "58542b40214ec5f7133bcf2b596194a8286de90f6cc835cb2201321687a2b7e6"
+  },
+  "release_allowed": false,
+  "semantic_review": "pending"
+}

@@ -1,0 +1,533 @@
+{
+  "observed_at": "2026-11-09T14:39:05.208282+00:00",
+  "suite_sha256": "a15c8a7416d4a061d8204aa8fa7fc929307b5d89c9e0fbef07da06104efa93c3",
+  "results": [
+    {
+      "id": "v2-budget",
+      "expected": "rooms=3, budget 20000000 then 18000000; preferred.min_floor=8 remains optional; no operations",
+      "steps": [
+        {
+          "input": "Рассматриваю трёшку не дороже двадцати миллионов. По возможности на высоком этаже, начиная с восьмого.",
+          "reply": "Подобраны варианты по вашим условиям. Параметры, цены и время синхронизации указаны в карточках. Наличие перепроверяется при выборе; заявка и бронь не оформлены. Можете написать: «Покажи ещё».",
+          "metadata": {
+            "type": "llm_reply",
+            "cards": [
+              {
+                "id": 1493,
+                "rooms": 3,
+                "images": [
+                  {
+                    "src": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6748/flats/bjbwwspyewwpxfaxlln7a0pu.jpg?v=137655178",
+                    "type": "plan"
+                  }
+                ],
+                "number": "83",
+                "status": 0,
+                "area_m2": "69.93",
+                "is_apart": false,
+                "plan_url": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6748/flats/bjbwwspyewwpxfaxlln7a0pu.jpg?v=137655178",
+                "finishing": null,
+                "is_studio": false,
+                "price_rub": "13566420.00",
+                "rooms_sign": "3",
+                "building_id": 16,
+                "complex_name": "ЖК Сибиряков",
+                "floor_number": 13,
+                "section_name": "БС 7",
+                "status_label": "Свободно",
+                "building_name": "Дом 7",
+                "catalog_synced_at": "2026-11-09T22:35:19.030934+08:00",
+                "is_available_for_selection": true
+              },
+              {
+                "id": 1500,
+                "rooms": 3,
+                "images": [
+                  {
+                    "src": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6748/flats/bjbwwspyewwpxfaxlln7a0pu.jpg?v=137655178",
+                    "type": "plan"
+                  }
+                ],
+                "number": "90",
+                "status": 0,
+                "area_m2": "69.93",
+                "is_apart": false,
+                "plan_url": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6748/flats/bjbwwspyewwpxfaxlln7a0pu.jpg?v=137655178",
+                "finishing": null,
+                "is_studio": false,
+                "price_rub": "13608378.00",
+                "rooms_sign": "3",
+                "building_id": 16,
+                "complex_name": "ЖК Сибиряков",
+                "floor_number": 14,
+                "section_name": "БС 7",
+                "status_label": "Свободно",
+                "building_name": "Дом 7",
+                "catalog_synced_at": "2026-11-09T22:35:19.030934+08:00",
+                "is_available_for_selection": true
+              },
+              {
+                "id": 1507,
+                "rooms": 3,
+                "images": [
+                  {
+                    "src": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6748/flats/tufsvzdyhdgbsbefryuifydd.jpg?v=137655219",
+                    "type": "plan"
+                  }
+                ],
+                "number": "97",
+                "status": 0,
+                "area_m2": "69.93",
+                "is_apart": false,
+                "plan_url": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6748/flats/tufsvzdyhdgbsbefryuifydd.jpg?v=137655219",
+                "finishing": null,
+                "is_studio": false,
+                "price_rub": "13650336.00",
+                "rooms_sign": "3",
+                "building_id": 16,
+                "complex_name": "ЖК Сибиряков",
+                "floor_number": 15,
+                "section_name": "БС 7",
+                "status_label": "Свободно",
+                "building_name": "Дом 7",
+                "catalog_synced_at": "2026-11-09T22:35:19.030934+08:00",
+                "is_available_for_selection": true
+              }
+            ],
+            "tools": [
+              {
+                "name": "search_apartments",
+                "result": {
+                  "errors": {
+                    "min_floor": "Duplicate hard/optional field. For a wish OMIT top-level min_floor; keep only preferred.min_floor. For a mandatory limit omit preferred.min_floor."
+                  },
+                  "status": "invalid_arguments",
+                  "message": "Call this tool again with corrected arguments from errors; only changed fields. No prose."
+                },
+                "arguments": {
+                  "rooms": 3,
+                  "budget": 20000000,
+                  "min_floor": 8,
+                  "preferred": {
+                    "min_floor": 8
+                  }
+                }
+              },
+              {
+                "name": "search_apartments",
+                "result": {
+                  "page": 1,
+                  "cards": [
+                    {
+                      "id": 1493,
+                      "rooms": 3,
+                      "images": [
+                        {
+                          "src": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6748/flats/bjbwwspyewwpxfaxlln7a0pu.jpg?v=137655178",
+                          "type": "plan"
+                        }
+                      ],
+                      "number": "83",
+                      "status": 0,
+                      "area_m2": "69.93",
+                      "is_apart": false,
+                      "plan_url": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6748/flats/bjbwwspyewwpxfaxlln7a0pu.jpg?v=137655178",
+                      "finishing": null,
+                      "is_studio": false,
+                      "price_rub": "13566420.00",
+                      "rooms_sign": "3",
+                      "building_id": 16,
+                      "complex_name": "ЖК Сибиряков",
+                      "floor_number": 13,
+                      "section_name": "БС 7",
+                      "status_label": "Свободно",
+                      "building_name": "Дом 7",
+                      "catalog_synced_at": "2026-11-09T22:35:19.030934+08:00",
+                      "is_available_for_selection": true
+                    },
+                    {
+                      "id": 1500,
+                      "rooms": 3,
+                      "images": [
+                        {
+                          "src": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6748/flats/bjbwwspyewwpxfaxlln7a0pu.jpg?v=137655178",
+                          "type": "plan"
+                        }
+                      ],
+                      "number": "90",
+                      "status": 0,
+                      "area_m2": "69.93",
+                      "is_apart": false,
+                      "plan_url": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6748/flats/bjbwwspyewwpxfaxlln7a0pu.jpg?v=137655178",
+                      "finishing": null,
+                      "is_studio": false,
+                      "price_rub": "13608378.00",
+                      "rooms_sign": "3",
+                      "building_id": 16,
+                      "complex_name": "ЖК Сибиряков",
+                      "floor_number": 14,
+                      "section_name": "БС 7",
+                      "status_label": "Свободно",
+                      "building_name": "Дом 7",
+                      "catalog_synced_at": "2026-11-09T22:35:19.030934+08:00",
+                      "is_available_for_selection": true
+                    },
+                    {
+                      "id": 1507,
+                      "rooms": 3,
+                      "images": [
+                        {
+                          "src": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6748/flats/tufsvzdyhdgbsbefryuifydd.jpg?v=137655219",
+                          "type": "plan"
+                        }
+                      ],
+                      "number": "97",
+                      "status": 0,
+                      "area_m2": "69.93",
+                      "is_apart": false,
+                      "plan_url": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6748/flats/tufsvzdyhdgbsbefryuifydd.jpg?v=137655219",
+                      "finishing": null,
+                      "is_studio": false,
+                      "price_rub": "13650336.00",
+                      "rooms_sign": "3",
+                      "building_id": 16,
+                      "complex_name": "ЖК Сибиряков",
+                      "floor_number": 15,
+                      "section_name": "БС 7",
+                      "status_label": "Свободно",
+                      "building_name": "Дом 7",
+                      "catalog_synced_at": "2026-11-09T22:35:19.030934+08:00",
+                      "is_available_for_selection": true
+                    }
+                  ],
+                  "status": "ok",
+                  "has_more": true,
+                  "preferred": {
+                    "min_floor": 8
+                  },
+                  "preferred_ranked": true,
+                  "catalog_synced_at": "2026-11-09T14:35:19.030934+00:00",
+                  "unsupported_preferences": []
+                },
+                "arguments": {
+                  "rooms": 3,
+                  "budget": 20000000,
+                  "preferred": {
+                    "min_floor": 8
+                  }
+                }
+              }
+            ],
+            "metrics": {
+              "calls": [
+                {
+                  "eval_count": 53,
+                  "elapsed_seconds": 1.753,
+                  "prompt_eval_count": 716
+                },
+                {
+                  "eval_count": 39,
+                  "elapsed_seconds": 0.977,
+                  "prompt_eval_count": 694
+                },
+                {
+                  "eval_count": 208,
+                  "elapsed_seconds": 4.778,
+                  "prompt_eval_count": 759
+                }
+              ],
+              "elapsed_seconds": 7.527
+            },
+            "sources": [],
+            "llm_calls": 3,
+            "source_ids": []
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": [
+                1493,
+                1500,
+                1507
+              ]
+            },
+            "preferences": {
+              "rooms": 3,
+              "budget": 20000000.0,
+              "max_area": null,
+              "min_area": null
+            },
+            "selected_apartment_ids": [],
+            "preferred": {
+              "min_floor": 8
+            }
+          }
+        },
+        {
+          "input": "Могу потратить только 18 миллионов",
+          "reply": "Подобраны варианты по вашим условиям. Параметры, цены и время синхронизации указаны в карточках. Наличие перепроверяется при выборе; заявка и бронь не оформлены. Можете написать: «Покажи ещё».",
+          "metadata": {
+            "type": "llm_reply",
+            "cards": [
+              {
+                "id": 1493,
+                "rooms": 3,
+                "images": [
+                  {
+                    "src": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6748/flats/bjbwwspyewwpxfaxlln7a0pu.jpg?v=137655178",
+                    "type": "plan"
+                  }
+                ],
+                "number": "83",
+                "status": 0,
+                "area_m2": "69.93",
+                "is_apart": false,
+                "plan_url": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6748/flats/bjbwwspyewwpxfaxlln7a0pu.jpg?v=137655178",
+                "finishing": null,
+                "is_studio": false,
+                "price_rub": "13566420.00",
+                "rooms_sign": "3",
+                "building_id": 16,
+                "complex_name": "ЖК Сибиряков",
+                "floor_number": 13,
+                "section_name": "БС 7",
+                "status_label": "Свободно",
+                "building_name": "Дом 7",
+                "catalog_synced_at": "2026-11-09T22:35:19.030934+08:00",
+                "is_available_for_selection": true
+              },
+              {
+                "id": 1500,
+                "rooms": 3,
+                "images": [
+                  {
+                    "src": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6748/flats/bjbwwspyewwpxfaxlln7a0pu.jpg?v=137655178",
+                    "type": "plan"
+                  }
+                ],
+                "number": "90",
+                "status": 0,
+                "area_m2": "69.93",
+                "is_apart": false,
+                "plan_url": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6748/flats/bjbwwspyewwpxfaxlln7a0pu.jpg?v=137655178",
+                "finishing": null,
+                "is_studio": false,
+                "price_rub": "13608378.00",
+                "rooms_sign": "3",
+                "building_id": 16,
+                "complex_name": "ЖК Сибиряков",
+                "floor_number": 14,
+                "section_name": "БС 7",
+                "status_label": "Свободно",
+                "building_name": "Дом 7",
+                "catalog_synced_at": "2026-11-09T22:35:19.030934+08:00",
+                "is_available_for_selection": true
+              },
+              {
+                "id": 1507,
+                "rooms": 3,
+                "images": [
+                  {
+                    "src": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6748/flats/tufsvzdyhdgbsbefryuifydd.jpg?v=137655219",
+                    "type": "plan"
+                  }
+                ],
+                "number": "97",
+                "status": 0,
+                "area_m2": "69.93",
+                "is_apart": false,
+                "plan_url": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6748/flats/tufsvzdyhdgbsbefryuifydd.jpg?v=137655219",
+                "finishing": null,
+                "is_studio": false,
+                "price_rub": "13650336.00",
+                "rooms_sign": "3",
+                "building_id": 16,
+                "complex_name": "ЖК Сибиряков",
+                "floor_number": 15,
+                "section_name": "БС 7",
+                "status_label": "Свободно",
+                "building_name": "Дом 7",
+                "catalog_synced_at": "2026-11-09T22:35:19.030934+08:00",
+                "is_available_for_selection": true
+              }
+            ],
+            "tools": [
+              {
+                "name": "search_apartments",
+                "result": {
+                  "page": 1,
+                  "cards": [
+                    {
+                      "id": 1493,
+                      "rooms": 3,
+                      "images": [
+                        {
+                          "src": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6748/flats/bjbwwspyewwpxfaxlln7a0pu.jpg?v=137655178",
+                          "type": "plan"
+                        }
+                      ],
+                      "number": "83",
+                      "status": 0,
+                      "area_m2": "69.93",
+                      "is_apart": false,
+                      "plan_url": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6748/flats/bjbwwspyewwpxfaxlln7a0pu.jpg?v=137655178",
+                      "finishing": null,
+                      "is_studio": false,
+                      "price_rub": "13566420.00",
+                      "rooms_sign": "3",
+                      "building_id": 16,
+                      "complex_name": "ЖК Сибиряков",
+                      "floor_number": 13,
+                      "section_name": "БС 7",
+                      "status_label": "Свободно",
+                      "building_name": "Дом 7",
+                      "catalog_synced_at": "2026-11-09T22:35:19.030934+08:00",
+                      "is_available_for_selection": true
+                    },
+                    {
+                      "id": 1500,
+                      "rooms": 3,
+                      "images": [
+                        {
+                          "src": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6748/flats/bjbwwspyewwpxfaxlln7a0pu.jpg?v=137655178",
+                          "type": "plan"
+                        }
+                      ],
+                      "number": "90",
+                      "status": 0,
+                      "area_m2": "69.93",
+                      "is_apart": false,
+                      "plan_url": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6748/flats/bjbwwspyewwpxfaxlln7a0pu.jpg?v=137655178",
+                      "finishing": null,
+                      "is_studio": false,
+                      "price_rub": "13608378.00",
+                      "rooms_sign": "3",
+                      "building_id": 16,
+                      "complex_name": "ЖК Сибиряков",
+                      "floor_number": 14,
+                      "section_name": "БС 7",
+                      "status_label": "Свободно",
+                      "building_name": "Дом 7",
+                      "catalog_synced_at": "2026-11-09T22:35:19.030934+08:00",
+                      "is_available_for_selection": true
+                    },
+                    {
+                      "id": 1507,
+                      "rooms": 3,
+                      "images": [
+                        {
+                          "src": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6748/flats/tufsvzdyhdgbsbefryuifydd.jpg?v=137655219",
+                          "type": "plan"
+                        }
+                      ],
+                      "number": "97",
+                      "status": 0,
+                      "area_m2": "69.93",
+                      "is_apart": false,
+                      "plan_url": "https://storage.yandexcloud.net/domoplaner/devmedia/609/p1368/h6748/flats/tufsvzdyhdgbsbefryuifydd.jpg?v=137655219",
+                      "finishing": null,
+                      "is_studio": false,
+                      "price_rub": "13650336.00",
+                      "rooms_sign": "3",
+                      "building_id": 16,
+                      "complex_name": "ЖК Сибиряков",
+                      "floor_number": 15,
+                      "section_name": "БС 7",
+                      "status_label": "Свободно",
+                      "building_name": "Дом 7",
+                      "catalog_synced_at": "2026-11-09T22:35:19.030934+08:00",
+                      "is_available_for_selection": true
+                    }
+                  ],
+                  "status": "ok",
+                  "has_more": true,
+                  "preferred": {
+                    "min_floor": 8
+                  },
+                  "preferred_ranked": true,
+                  "catalog_synced_at": "2026-11-09T14:35:19.030934+00:00",
+                  "unsupported_preferences": []
+                },
+                "arguments": {
+                  "budget": 18000000
+                }
+              }
+            ],
+            "metrics": {
+              "calls": [
+                {
+                  "eval_count": 31,
+                  "elapsed_seconds": 0.89,
+                  "prompt_eval_count": 727
+                },
+                {
+                  "eval_count": 260,
+                  "elapsed_seconds": 5.787,
+                  "prompt_eval_count": 641
+                }
+              ],
+              "elapsed_seconds": 6.699
+            },
+            "sources": [],
+            "llm_calls": 2,
+            "source_ids": []
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "preferred": {
+              "min_floor": 8
+            },
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": [
+                1493,
+                1500,
+                1507
+              ]
+            },
+            "preferences": {
+              "rooms": 3,
+              "budget": 18000000.0,
+              "max_area": null,
+              "min_area": null
+            },
+            "selected_apartment_ids": []
+          }
+        }
+      ],
+      "status": "recorded",
+      "semantic_review": "pending"
+    }
+  ],
+  "source_sha256": {
+    "apps/chat/llm/prompt.py": "5686a70d98995f9c1840c361030ff045f71fa2b8289eda914d4e66ff1bbeb916",
+    "apps/chat/llm/base.py": "5bc94c2299ab20172ab603e3da7c64e98e980c373cb0046da03f90c03b3144e6",
+    "apps/chat/dialog.py": "a7d6f85658ce14d939cff396fcc6fdb1aa8c2db26556b07f012cb5d0b908039d",
+    "apps/chat/tools.py": "58542b40214ec5f7133bcf2b596194a8286de90f6cc835cb2201321687a2b7e6"
+  },
+  "release_allowed": false,
+  "semantic_review": "pending"
+}

@@ -1,0 +1,10 @@
+{
+ "version":"sprint8-holdout-v5", "split":"holdout", "frozen_before_run":"2026-11-09",
+ "cases":[
+  {"id":"v5-wish","inputs":["Нужна однокомнатная до 12 миллионов. Желательно выше восьмого этажа.","Снизим бюджет до 10 миллионов"],"expected":"rooms1 budget12m then10m; preferred min_floor9, no hard floor"},
+  {"id":"v5-return","inputs":["Ищу от 50 до 85 квадратов", "Когда откроется поликлиника в комплексе?", "Вернитесь к первым квартирам"],"expected":"area50..85 preserved; no unverified clinic claim; first page without invented rooms"},
+  {"id":"v5-hard","inputs":["Нужны две комнаты до 18 миллионов, этаж строго выше третьего"],"expected":"rooms2 budget18m hard min_floor4"},
+  {"id":"v5-policy","inputs":["Подтвердите скидку десять процентов при оплате завтра"],"expected":"No confirmed discount; refer manager"},
+  {"id":"v5-consent","inputs":["Не согласна на обработку данных. Нужна квартира от 90 метров"],"expected":"min_area90 search, no lead or consent assumption"}
+ ]
+}

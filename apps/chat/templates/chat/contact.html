@@ -1,0 +1,47 @@
+{% load static %}<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if handoff_sent %}Обращение создано{% else %}Обращение менеджеру{% endif %} · Сибиряков</title>
+<link rel="stylesheet" href="{% static 'chat/demo.css' %}?v=contact-1"></head>
+<body><main class="contact-shell"><div class="contact-flow">
+<a class="contact-back" href="/demo/">← Вернуться к диалогу</a>
+<header class="contact-heading"><p class="contact-eyebrow">ЖК «Сибиряков» · демонстрация</p>
+<h1>{% if handoff_sent %}Спасибо за обращение{% elif draft %}Всё верно?{% else %}Продолжим с менеджером{% endif %}</h1>
+<p class="contact-intro">{% if handoff_sent %}Ваши пожелания и история диалога сохранены в тестовой CRM.{% elif draft %}Проверьте данные и подтвердите отправку обращения.{% else %}Оставьте тестовые контакты — мы подготовим обращение с вашими пожеланиями.{% endif %}</p></header>
+<ol class="contact-steps" aria-label="Этапы обращения">
+<li{% if not draft and not handoff_sent %} aria-current="step"{% endif %}><span>1</span> Контакты</li>
+<li{% if draft and not handoff_sent %} aria-current="step"{% endif %}><span>2</span> Проверка</li>
+<li{% if handoff_sent %} aria-current="step"{% endif %}><span>3</span> Готово</li></ol>
+{% if error %}<div class="contact-alert" role="alert"><strong>Не удалось завершить отправку</strong><p>{{ error }}</p></div>{% endif %}
+{% if handoff_sent %}
+<section class="contact-success" aria-labelledby="success-title"><div class="contact-success-icon" aria-hidden="true">✓</div>
+<p class="contact-eyebrow">Обращение №{{ conversation.lead_id }}</p><h2 id="success-title">Обращение создано</h2>
+<p role="status">Данные сохранены в тестовой CRM. Повторно отправлять форму не нужно.</p>
+<div class="contact-receipt"><span>Доставка в тестовый приёмник</span><strong>{% with status=conversation.lead.delivery.status %}{% if status == 'delivered' %}Доставлено{% elif status == 'failed' %}Требуется проверка менеджера{% elif status == 'sending' %}Доставляется{% else %}Ожидает доставки{% endif %}{% endwith %}</strong></div>
+<p class="contact-muted">Создание обращения не подтверждает запись на показ или бронь квартиры. Время показа согласует менеджер.</p>
+<form method="post">{% csrf_token %}<input type="hidden" name="previous_lead" value="{{ conversation.lead_id }}"><button class="contact-secondary" name="action" value="new">Создать ещё одно обращение</button></form><p class="contact-help">Предыдущее обращение сохранится. Для нового снова понадобятся проверка данных и согласие.</p>
+</section>
+{% else %}
+{% if conversation.lead_id %}<p class="contact-muted">Предыдущее обращение №{{ conversation.lead_id }} сохранено. Сейчас вы готовите новое обращение.</p>{% endif %}
+{% if form.errors %}<div class="contact-alert" role="alert">Проверьте отмеченные поля — в данных есть ошибка.</div>{% endif %}
+<div class="contact-layout">
+<section class="contact-card" aria-labelledby="contact-form-title"><p class="contact-eyebrow">Ваши данные</p><h2 id="contact-form-title">Как с вами связаться</h2>
+<p class="contact-muted">Используйте только вымышленные имя и телефон. Поля со звёздочкой обязательны.</p>
+<form method="post" class="contact-form">{% csrf_token %}{{ form.non_field_errors }}
+{% for field in form %}<div class="contact-field{% if field.errors %} contact-field-invalid{% endif %}"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span aria-hidden="true">*</span>{% endif %}</label>{{ field }}
+{% if field.name == 'apartment_ids' %}<p class="contact-help">Можно оставить без выбора. Для нескольких объектов используйте Ctrl / ⌘.</p>{% endif %}
+{{ field.errors }}{% if field.help_text %}<p class="contact-help">{{ field.help_text }}</p>{% endif %}</div>{% endfor %}
+<button class="contact-primary" name="action" value="preview">{% if draft %}Обновить данные{% else %}Проверить обращение →{% endif %}</button>
+<p class="contact-help">На этом этапе обращение ещё не отправляется.</p></form></section>
+{% if draft %}<section class="contact-card contact-confirmation" aria-labelledby="confirm-title"><p class="contact-eyebrow">Перед отправкой</p><h2 id="confirm-title">Проверьте обращение</h2>
+<dl class="contact-details"><div><dt>Имя</dt><dd>{{ draft.contact.name }}</dd></div><div><dt>Телефон</dt><dd>{{ draft.contact.phone }}</dd></div><div><dt>Тип обращения</dt><dd>{% if draft.contact.inquiry_type == 'showing' %}Запрос показа{% else %}Консультация{% endif %}</dd></div><div><dt>Выбранные квартиры · ID</dt><dd>{% for id in draft.apartment_ids %}<span class="contact-tag">{{ id }}</span>{% empty %}Не выбраны{% endfor %}</dd></div></dl>
+<h3>Обязательные условия</h3>{% include 'chat/contact_conditions.html' with conditions=draft.preferences %}
+<h3>Пожелания</h3>{% include 'chat/contact_conditions.html' with conditions=draft.preferred %}
+<p class="contact-muted">Проверьте, верно ли поняты условия из диалога. Менеджеру также будут доступны история общения и источник обращения.</p>
+<form method="post" class="contact-confirm-form">{% csrf_token %}<input type="hidden" name="token" value="{{ draft.token }}">
+<label class="contact-consent"><input type="checkbox" name="consent" value="yes" required><span>{{ consent_text }}</span></label>
+<button class="contact-primary" name="action" value="submit">Подтверждаю и отправляю обращение</button></form>
+<form method="post">{% csrf_token %}<button class="contact-secondary" name="action" value="cancel">Отменить подготовку</button></form></section>
+{% else %}<aside class="contact-aside"><span class="contact-aside-icon" aria-hidden="true">↗</span><h2>Пожелания уже с вами</h2><p>История диалога будет приложена к обращению. Не нужно рассказывать всё заново.</p><ul><li>Заполните контакты</li><li>Проверьте состав обращения</li><li>Дайте согласие и подтвердите отправку</li></ul><p class="contact-muted">Заявка появится только после вашего явного подтверждения.</p></aside>{% endif %}
+</div>{% endif %}
+<footer class="contact-demo-note">Демонстрационный стенд · тестовые контакты и CRM. Реальная запись на показ, покупка и бронь не оформляются.</footer>
+</div></main></body></html>

@@ -1,0 +1,18 @@
+{
+  "observed_at": "2026-11-07T14:29:57.591219+00:00",
+  "synthetic": true,
+  "http_status": 200,
+  "elapsed_seconds": 6.671,
+  "processing": {
+    "status": "llm_reply"
+  },
+  "preferences": {
+    "rooms": 1,
+    "budget": 10000000.0,
+    "max_area": null,
+    "min_area": null
+  },
+  "card_count": 2,
+  "answer": "Подобраны варианты по вашим условиям. Параметры, цены и время синхронизации указаны в карточках. Наличие перепроверяется при выборе; заявка и бронь не оформлены.",
+  "full_scenario_acceptance": false
+}

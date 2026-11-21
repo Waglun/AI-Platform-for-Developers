@@ -1,0 +1,74 @@
+[
+  {
+    "input": "Нужна двушка в Сибирякове. Двенадцать миллионов — мой потолок, выше пятого было бы приятнее.",
+    "reply": "По вашим обязательным условиям я не нашёл подходящих квартир. Если захотите изменить одно из условий, скажите какое. Сейчас ищу: комнат: 2; бюджет до 1.2e+07 ₽.",
+    "error": null,
+    "calls": 2,
+    "status": "no_results",
+    "catalog_synced_at": "2026-11-16T16:40:32.855428+00:00",
+    "filters": {
+      "rooms": 2,
+      "budget": 12000000.0,
+      "max_area": null,
+      "min_area": null
+    },
+    "preferred": {
+      "min_floor": 6
+    },
+    "cards": []
+  },
+  {
+    "input": "А из того, что уже показали, найдётся что-нибудь ещё гуманнее по цене?",
+    "reply": "До какой суммы подобрать квартиру?",
+    "error": null,
+    "calls": 0,
+    "status": null,
+    "catalog_synced_at": null,
+    "filters": {
+      "rooms": 2,
+      "budget": 12000000.0,
+      "max_area": null,
+      "min_area": null
+    },
+    "preferred": {
+      "min_floor": 6
+    },
+    "cards": []
+  },
+  {
+    "input": "Кстати, низкие этажи тоже смотрю. Потолок по деньгам оставь как был.",
+    "reply": "По обновлённым условиям подходящих квартир не нашёл.",
+    "error": null,
+    "calls": 0,
+    "status": "no_results",
+    "catalog_synced_at": "2026-11-16T16:40:32.855428+00:00",
+    "filters": {
+      "rooms": 2,
+      "budget": 12000000.0,
+      "max_area": null,
+      "min_area": null
+    },
+    "preferred": {
+      "min_floor": null
+    },
+    "cards": []
+  },
+  {
+    "input": "Теперь представь, что денег только десять с половиной, остальное без изменений.",
+    "reply": "По обновлённым условиям подходящих квартир не нашёл.",
+    "error": null,
+    "calls": 0,
+    "status": "no_results",
+    "catalog_synced_at": "2026-11-16T16:40:32.855428+00:00",
+    "filters": {
+      "rooms": 2,
+      "budget": 10500000,
+      "max_area": null,
+      "min_area": null
+    },
+    "preferred": {
+      "min_floor": null
+    },
+    "cards": []
+  }
+]

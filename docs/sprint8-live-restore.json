@@ -1,0 +1,10 @@
+{
+  "observed_at": "2026-11-09T14:12:45.541750+00:00",
+  "source": "ai_sales_live",
+  "restore_target": "ai_sales_live_restore_check",
+  "working_database_overwritten": false,
+  "backup_exit_code": 0,
+  "backup": "live-20261109T141245Z.dump",
+  "verify_exit_code": 0,
+  "verification": "migrations \n------------\n         34\n(1 row)\n\n apartments \n------------\n       1780\n(1 row)\n\n conversations \n---------------\n            21\n(1 row)\n\n messages \n----------\n       73\n(1 row)\n\n leads \n-------\n     1\n(1 row)\n\n receipts \n----------\n        1\n(1 row)\n\n unvalidated_constraints \n-------------------------\n                       0\n(1 row)\n\n approval_migration \n--------------------\n                  1\n(1 row)"
+}

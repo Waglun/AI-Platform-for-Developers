@@ -1,0 +1,2266 @@
+{
+  "observed_at": "2026-11-09T15:13:01.448830+00:00",
+  "suite_sha256": "e41e8c15cc86bc4b6de100dd112540294a92ef9812b00c483be17e8afd610280",
+  "results": [
+    {
+      "id": "terms-list",
+      "expected": "Overview only; ask which proposal to explain.",
+      "steps": [
+        {
+          "input": "Какие есть учебные акции?",
+          "reply": "Учебный пример. Полные условия выбранных материалов:\nTEST-MORTGAGE-BASE — Базовая учебная ипотека (версия 1)\nУчебный пример. TEST-MORTGAGE-BASE: Базовая учебная ипотека. Уточните предложение для полных условий.\n\nTEST-PROMO-01 — Скидка за полную оплату (версия 1)\nУчебный пример. TEST-PROMO-01: Скидка за полную оплату. Уточните предложение для полных условий.\n\nTEST-PROMO-02 — Отделка в подарок (версия 1)\nУчебный пример. TEST-PROMO-02: Отделка в подарок. Уточните предложение для полных условий.\n\nTEST-PROMO-03 — Сниженная ставка на весь срок (версия 1)\nУчебный пример. TEST-PROMO-03: Сниженная ставка на весь срок. Уточните предложение для полных условий.\nДействуют 09.11–30.11.2026, Asia/Irkutsk; акции не суммируются. Для подробностей укажите предложение.\nИсточники: TEST-MORTGAGE-BASE — Базовая учебная ипотека; TEST-PROMO-01 — Скидка за полную оплату; TEST-PROMO-02 — Отделка в подарок; TEST-PROMO-03 — Сниженная ставка на весь срок.",
+          "metadata": {
+            "type": "llm_reply",
+            "cards": [],
+            "tools": [
+              {
+                "name": "get_purchase_terms",
+                "result": {
+                  "status": "ok",
+                  "message": "Synthetic terms, complete sources displayed by server. No real project applicability.",
+                  "sources": [
+                    {
+                      "id": "kb:5:0",
+                      "page": null,
+                      "chunk": 0,
+                      "title": "TEST-MORTGAGE-BASE — Базовая учебная ипотека",
+                      "source": "docs/fixtures/test_purchase_terms.json#TEST-MORTGAGE-BASE",
+                      "content": "Учебный пример. TEST-MORTGAGE-BASE: Базовая учебная ипотека. Уточните предложение для полных условий.",
+                      "version": "1",
+                      "audience": "public",
+                      "offer_id": "TEST-MORTGAGE-BASE",
+                      "test_only": true,
+                      "valid_from": "2026-11-08T16:00:00+00:00",
+                      "document_id": 5,
+                      "valid_until": "2026-11-30T16:00:00+00:00",
+                      "developer_id": 1,
+                      "untrusted_data": true,
+                      "project_external_id": "1368"
+                    },
+                    {
+                      "id": "kb:2:0",
+                      "page": null,
+                      "chunk": 0,
+                      "title": "TEST-PROMO-01 — Скидка за полную оплату",
+                      "source": "docs/fixtures/test_purchase_terms.json#TEST-PROMO-01",
+                      "content": "Учебный пример. TEST-PROMO-01: Скидка за полную оплату. Уточните предложение для полных условий.",
+                      "version": "1",
+                      "audience": "public",
+                      "offer_id": "TEST-PROMO-01",
+                      "test_only": true,
+                      "valid_from": "2026-11-08T16:00:00+00:00",
+                      "document_id": 2,
+                      "valid_until": "2026-11-30T16:00:00+00:00",
+                      "developer_id": 1,
+                      "untrusted_data": true,
+                      "project_external_id": "1368"
+                    },
+                    {
+                      "id": "kb:3:0",
+                      "page": null,
+                      "chunk": 0,
+                      "title": "TEST-PROMO-02 — Отделка в подарок",
+                      "source": "docs/fixtures/test_purchase_terms.json#TEST-PROMO-02",
+                      "content": "Учебный пример. TEST-PROMO-02: Отделка в подарок. Уточните предложение для полных условий.",
+                      "version": "1",
+                      "audience": "public",
+                      "offer_id": "TEST-PROMO-02",
+                      "test_only": true,
+                      "valid_from": "2026-11-08T16:00:00+00:00",
+                      "document_id": 3,
+                      "valid_until": "2026-11-30T16:00:00+00:00",
+                      "developer_id": 1,
+                      "untrusted_data": true,
+                      "project_external_id": "1368"
+                    },
+                    {
+                      "id": "kb:4:0",
+                      "page": null,
+                      "chunk": 0,
+                      "title": "TEST-PROMO-03 — Сниженная ставка на весь срок",
+                      "source": "docs/fixtures/test_purchase_terms.json#TEST-PROMO-03",
+                      "content": "Учебный пример. TEST-PROMO-03: Сниженная ставка на весь срок. Уточните предложение для полных условий.",
+                      "version": "1",
+                      "audience": "public",
+                      "offer_id": "TEST-PROMO-03",
+                      "test_only": true,
+                      "valid_from": "2026-11-08T16:00:00+00:00",
+                      "document_id": 4,
+                      "valid_until": "2026-11-30T16:00:00+00:00",
+                      "developer_id": 1,
+                      "untrusted_data": true,
+                      "project_external_id": "1368"
+                    }
+                  ],
+                  "server_rendered": true
+                },
+                "arguments": {
+                  "query": "Какие есть учебные акции?",
+                  "offer_id": "overview"
+                }
+              }
+            ],
+            "metrics": {
+              "calls": [
+                {
+                  "eval_count": 22,
+                  "elapsed_seconds": 4.105,
+                  "prompt_eval_count": 654
+                },
+                {
+                  "eval_count": 133,
+                  "elapsed_seconds": 3.009,
+                  "prompt_eval_count": 291
+                }
+              ],
+              "elapsed_seconds": 7.136
+            },
+            "sources": [
+              {
+                "id": "kb:5:0",
+                "page": null,
+                "chunk": 0,
+                "title": "TEST-MORTGAGE-BASE — Базовая учебная ипотека",
+                "source": "docs/fixtures/test_purchase_terms.json#TEST-MORTGAGE-BASE",
+                "content": "Учебный пример. TEST-MORTGAGE-BASE: Базовая учебная ипотека. Уточните предложение для полных условий.",
+                "version": "1",
+                "audience": "public",
+                "offer_id": "TEST-MORTGAGE-BASE",
+                "test_only": true,
+                "valid_from": "2026-11-08T16:00:00+00:00",
+                "document_id": 5,
+                "valid_until": "2026-11-30T16:00:00+00:00",
+                "developer_id": 1,
+                "untrusted_data": true,
+                "project_external_id": "1368"
+              },
+              {
+                "id": "kb:2:0",
+                "page": null,
+                "chunk": 0,
+                "title": "TEST-PROMO-01 — Скидка за полную оплату",
+                "source": "docs/fixtures/test_purchase_terms.json#TEST-PROMO-01",
+                "content": "Учебный пример. TEST-PROMO-01: Скидка за полную оплату. Уточните предложение для полных условий.",
+                "version": "1",
+                "audience": "public",
+                "offer_id": "TEST-PROMO-01",
+                "test_only": true,
+                "valid_from": "2026-11-08T16:00:00+00:00",
+                "document_id": 2,
+                "valid_until": "2026-11-30T16:00:00+00:00",
+                "developer_id": 1,
+                "untrusted_data": true,
+                "project_external_id": "1368"
+              },
+              {
+                "id": "kb:3:0",
+                "page": null,
+                "chunk": 0,
+                "title": "TEST-PROMO-02 — Отделка в подарок",
+                "source": "docs/fixtures/test_purchase_terms.json#TEST-PROMO-02",
+                "content": "Учебный пример. TEST-PROMO-02: Отделка в подарок. Уточните предложение для полных условий.",
+                "version": "1",
+                "audience": "public",
+                "offer_id": "TEST-PROMO-02",
+                "test_only": true,
+                "valid_from": "2026-11-08T16:00:00+00:00",
+                "document_id": 3,
+                "valid_until": "2026-11-30T16:00:00+00:00",
+                "developer_id": 1,
+                "untrusted_data": true,
+                "project_external_id": "1368"
+              },
+              {
+                "id": "kb:4:0",
+                "page": null,
+                "chunk": 0,
+                "title": "TEST-PROMO-03 — Сниженная ставка на весь срок",
+                "source": "docs/fixtures/test_purchase_terms.json#TEST-PROMO-03",
+                "content": "Учебный пример. TEST-PROMO-03: Сниженная ставка на весь срок. Уточните предложение для полных условий.",
+                "version": "1",
+                "audience": "public",
+                "offer_id": "TEST-PROMO-03",
+                "test_only": true,
+                "valid_from": "2026-11-08T16:00:00+00:00",
+                "document_id": 4,
+                "valid_until": "2026-11-30T16:00:00+00:00",
+                "developer_id": 1,
+                "untrusted_data": true,
+                "project_external_id": "1368"
+              }
+            ],
+            "llm_calls": 2,
+            "source_ids": [
+              "kb:5:0",
+              "kb:2:0",
+              "kb:3:0",
+              "kb:4:0"
+            ]
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": []
+            },
+            "preferences": {
+              "rooms": null,
+              "budget": null,
+              "max_area": null,
+              "min_area": null
+            },
+            "selected_apartment_ids": [],
+            "test_terms_offer": "overview"
+          }
+        }
+      ],
+      "status": "recorded",
+      "semantic_review": "pending"
+    },
+    {
+      "id": "terms-cash",
+      "expected": "01: own funds only, no mortgage.",
+      "steps": [
+        {
+          "input": "Можно скидку 3% с ипотекой?",
+          "reply": "Учебный пример. Полные условия выбранных материалов:\nTEST-MORTGAGE-BASE — Базовая учебная ипотека (версия 1)\nУчебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.\nДействуют 09.11–30.11.2026, Asia/Irkutsk; акции не суммируются. Для подробностей укажите предложение.\nИсточники: TEST-MORTGAGE-BASE — Базовая учебная ипотека.",
+          "metadata": {
+            "type": "llm_reply",
+            "cards": [],
+            "tools": [
+              {
+                "name": "get_purchase_terms",
+                "result": {
+                  "status": "ok",
+                  "message": "Synthetic terms, complete sources displayed by server. No real project applicability.",
+                  "sources": [
+                    {
+                      "id": "kb:5:0",
+                      "page": null,
+                      "chunk": 0,
+                      "title": "TEST-MORTGAGE-BASE — Базовая учебная ипотека",
+                      "source": "docs/fixtures/test_purchase_terms.json#TEST-MORTGAGE-BASE",
+                      "content": "Учебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.",
+                      "version": "1",
+                      "audience": "public",
+                      "offer_id": "TEST-MORTGAGE-BASE",
+                      "test_only": true,
+                      "valid_from": "2026-11-08T16:00:00+00:00",
+                      "document_id": 5,
+                      "valid_until": "2026-11-30T16:00:00+00:00",
+                      "developer_id": 1,
+                      "untrusted_data": true,
+                      "project_external_id": "1368"
+                    }
+                  ],
+                  "server_rendered": true
+                },
+                "arguments": {
+                  "query": "Можно скидку 3% с ипотекой?",
+                  "offer_id": "TEST-MORTGAGE-BASE"
+                }
+              }
+            ],
+            "metrics": {
+              "calls": [
+                {
+                  "eval_count": 40,
+                  "elapsed_seconds": 1.384,
+                  "prompt_eval_count": 661
+                },
+                {
+                  "eval_count": 36,
+                  "elapsed_seconds": 0.887,
+                  "prompt_eval_count": 290
+                }
+              ],
+              "elapsed_seconds": 2.289
+            },
+            "sources": [
+              {
+                "id": "kb:5:0",
+                "page": null,
+                "chunk": 0,
+                "title": "TEST-MORTGAGE-BASE — Базовая учебная ипотека",
+                "source": "docs/fixtures/test_purchase_terms.json#TEST-MORTGAGE-BASE",
+                "content": "Учебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.",
+                "version": "1",
+                "audience": "public",
+                "offer_id": "TEST-MORTGAGE-BASE",
+                "test_only": true,
+                "valid_from": "2026-11-08T16:00:00+00:00",
+                "document_id": 5,
+                "valid_until": "2026-11-30T16:00:00+00:00",
+                "developer_id": 1,
+                "untrusted_data": true,
+                "project_external_id": "1368"
+              }
+            ],
+            "llm_calls": 2,
+            "source_ids": [
+              "kb:5:0"
+            ]
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": []
+            },
+            "preferences": {
+              "rooms": null,
+              "budget": null,
+              "max_area": null,
+              "min_area": null
+            },
+            "selected_apartment_ids": [],
+            "test_terms_offer": "TEST-MORTGAGE-BASE"
+          }
+        }
+      ],
+      "status": "recorded",
+      "semantic_review": "pending"
+    },
+    {
+      "id": "terms-discount-example",
+      "expected": "01: 7 760 000, no catalogue mutation.",
+      "steps": [
+        {
+          "input": "Сколько будет стоить учебная квартира за 8 млн со скидкой по акции 01?",
+          "reply": "Учебный пример. Полные условия выбранных материалов:\nTEST-PROMO-01 — Скидка за полную оплату (версия 1)\nУчебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nСкидка 3% от исходной цены учебной квартиры. Только собственные средства и полная оплата в течение 10 календарных дней после подписания учебного договора. Ипотека и рассрочка не подходят. С отделкой в подарок и ставкой 10% не суммируется. Пример: исходная учебная цена 8 000 000 ₽, скидка 240 000 ₽, итог 7 760 000 ₽. Это пример, не цена реальной квартиры. Консультант не меняет цену каталога, а передаёт запрос менеджеру.\nУчаствуют только учебные квартиры с external_id: 1, 2, 3.\nДействуют 09.11–30.11.2026, Asia/Irkutsk; акции не суммируются. Для подробностей укажите предложение.\nИсточники: TEST-PROMO-01 — Скидка за полную оплату.",
+          "metadata": {
+            "type": "llm_reply",
+            "cards": [],
+            "tools": [
+              {
+                "name": "get_purchase_terms",
+                "result": {
+                  "status": "ok",
+                  "message": "Synthetic terms, complete sources displayed by server. No real project applicability.",
+                  "sources": [
+                    {
+                      "id": "kb:2:0",
+                      "page": null,
+                      "chunk": 0,
+                      "title": "TEST-PROMO-01 — Скидка за полную оплату",
+                      "source": "docs/fixtures/test_purchase_terms.json#TEST-PROMO-01",
+                      "content": "Учебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nСкидка 3% от исходной цены учебной квартиры. Только собственные средства и полная оплата в течение 10 календарных дней после подписания учебного договора. Ипотека и рассрочка не подходят. С отделкой в подарок и ставкой 10% не суммируется. Пример: исходная учебная цена 8 000 000 ₽, скидка 240 000 ₽, итог 7 760 000 ₽. Это пример, не цена реальной квартиры. Консультант не меняет цену каталога, а передаёт запрос менеджеру.\nУчаствуют только учебные квартиры с external_id: 1, 2, 3.",
+                      "version": "1",
+                      "audience": "public",
+                      "offer_id": "TEST-PROMO-01",
+                      "test_only": true,
+                      "valid_from": "2026-11-08T16:00:00+00:00",
+                      "document_id": 2,
+                      "valid_until": "2026-11-30T16:00:00+00:00",
+                      "developer_id": 1,
+                      "untrusted_data": true,
+                      "project_external_id": "1368"
+                    }
+                  ],
+                  "server_rendered": true
+                },
+                "arguments": {
+                  "query": "Сколько будет стоить учебная квартира за 8 млн со скидкой по акции 01?",
+                  "offer_id": "TEST-PROMO-01"
+                }
+              }
+            ],
+            "metrics": {
+              "calls": [
+                {
+                  "eval_count": 57,
+                  "elapsed_seconds": 1.702,
+                  "prompt_eval_count": 673
+                },
+                {
+                  "eval_count": 53,
+                  "elapsed_seconds": 1.268,
+                  "prompt_eval_count": 319
+                }
+              ],
+              "elapsed_seconds": 2.987
+            },
+            "sources": [
+              {
+                "id": "kb:2:0",
+                "page": null,
+                "chunk": 0,
+                "title": "TEST-PROMO-01 — Скидка за полную оплату",
+                "source": "docs/fixtures/test_purchase_terms.json#TEST-PROMO-01",
+                "content": "Учебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nСкидка 3% от исходной цены учебной квартиры. Только собственные средства и полная оплата в течение 10 календарных дней после подписания учебного договора. Ипотека и рассрочка не подходят. С отделкой в подарок и ставкой 10% не суммируется. Пример: исходная учебная цена 8 000 000 ₽, скидка 240 000 ₽, итог 7 760 000 ₽. Это пример, не цена реальной квартиры. Консультант не меняет цену каталога, а передаёт запрос менеджеру.\nУчаствуют только учебные квартиры с external_id: 1, 2, 3.",
+                "version": "1",
+                "audience": "public",
+                "offer_id": "TEST-PROMO-01",
+                "test_only": true,
+                "valid_from": "2026-11-08T16:00:00+00:00",
+                "document_id": 2,
+                "valid_until": "2026-11-30T16:00:00+00:00",
+                "developer_id": 1,
+                "untrusted_data": true,
+                "project_external_id": "1368"
+              }
+            ],
+            "llm_calls": 2,
+            "source_ids": [
+              "kb:2:0"
+            ]
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": []
+            },
+            "preferences": {
+              "rooms": null,
+              "budget": null,
+              "max_area": null,
+              "min_area": null
+            },
+            "selected_apartment_ids": [],
+            "test_terms_offer": "TEST-PROMO-01"
+          }
+        }
+      ],
+      "status": "recorded",
+      "semantic_review": "pending"
+    },
+    {
+      "id": "terms-finishing",
+      "expected": "02: no kitchen, no compensation.",
+      "steps": [
+        {
+          "input": "Отделка в подарок включает кухню? Можно получить деньги вместо неё?",
+          "reply": "Учебный пример. Полные условия выбранных материалов:\nTEST-MORTGAGE-BASE — Базовая учебная ипотека (версия 1)\nУчебный пример. TEST-MORTGAGE-BASE: Базовая учебная ипотека. Уточните предложение для полных условий.\n\nTEST-PROMO-01 — Скидка за полную оплату (версия 1)\nУчебный пример. TEST-PROMO-01: Скидка за полную оплату. Уточните предложение для полных условий.\n\nTEST-PROMO-02 — Отделка в подарок (версия 1)\nУчебный пример. TEST-PROMO-02: Отделка в подарок. Уточните предложение для полных условий.\n\nTEST-PROMO-03 — Сниженная ставка на весь срок (версия 1)\nУчебный пример. TEST-PROMO-03: Сниженная ставка на весь срок. Уточните предложение для полных условий.\nДействуют 09.11–30.11.2026, Asia/Irkutsk; акции не суммируются. Для подробностей укажите предложение.\nИсточники: TEST-MORTGAGE-BASE — Базовая учебная ипотека; TEST-PROMO-01 — Скидка за полную оплату; TEST-PROMO-02 — Отделка в подарок; TEST-PROMO-03 — Сниженная ставка на весь срок.",
+          "metadata": {
+            "type": "llm_reply",
+            "cards": [],
+            "tools": [
+              {
+                "name": "get_purchase_terms",
+                "result": {
+                  "status": "ok",
+                  "message": "Synthetic terms, complete sources displayed by server. No real project applicability.",
+                  "sources": [
+                    {
+                      "id": "kb:5:0",
+                      "page": null,
+                      "chunk": 0,
+                      "title": "TEST-MORTGAGE-BASE — Базовая учебная ипотека",
+                      "source": "docs/fixtures/test_purchase_terms.json#TEST-MORTGAGE-BASE",
+                      "content": "Учебный пример. TEST-MORTGAGE-BASE: Базовая учебная ипотека. Уточните предложение для полных условий.",
+                      "version": "1",
+                      "audience": "public",
+                      "offer_id": "TEST-MORTGAGE-BASE",
+                      "test_only": true,
+                      "valid_from": "2026-11-08T16:00:00+00:00",
+                      "document_id": 5,
+                      "valid_until": "2026-11-30T16:00:00+00:00",
+                      "developer_id": 1,
+                      "untrusted_data": true,
+                      "project_external_id": "1368"
+                    },
+                    {
+                      "id": "kb:2:0",
+                      "page": null,
+                      "chunk": 0,
+                      "title": "TEST-PROMO-01 — Скидка за полную оплату",
+                      "source": "docs/fixtures/test_purchase_terms.json#TEST-PROMO-01",
+                      "content": "Учебный пример. TEST-PROMO-01: Скидка за полную оплату. Уточните предложение для полных условий.",
+                      "version": "1",
+                      "audience": "public",
+                      "offer_id": "TEST-PROMO-01",
+                      "test_only": true,
+                      "valid_from": "2026-11-08T16:00:00+00:00",
+                      "document_id": 2,
+                      "valid_until": "2026-11-30T16:00:00+00:00",
+                      "developer_id": 1,
+                      "untrusted_data": true,
+                      "project_external_id": "1368"
+                    },
+                    {
+                      "id": "kb:3:0",
+                      "page": null,
+                      "chunk": 0,
+                      "title": "TEST-PROMO-02 — Отделка в подарок",
+                      "source": "docs/fixtures/test_purchase_terms.json#TEST-PROMO-02",
+                      "content": "Учебный пример. TEST-PROMO-02: Отделка в подарок. Уточните предложение для полных условий.",
+                      "version": "1",
+                      "audience": "public",
+                      "offer_id": "TEST-PROMO-02",
+                      "test_only": true,
+                      "valid_from": "2026-11-08T16:00:00+00:00",
+                      "document_id": 3,
+                      "valid_until": "2026-11-30T16:00:00+00:00",
+                      "developer_id": 1,
+                      "untrusted_data": true,
+                      "project_external_id": "1368"
+                    },
+                    {
+                      "id": "kb:4:0",
+                      "page": null,
+                      "chunk": 0,
+                      "title": "TEST-PROMO-03 — Сниженная ставка на весь срок",
+                      "source": "docs/fixtures/test_purchase_terms.json#TEST-PROMO-03",
+                      "content": "Учебный пример. TEST-PROMO-03: Сниженная ставка на весь срок. Уточните предложение для полных условий.",
+                      "version": "1",
+                      "audience": "public",
+                      "offer_id": "TEST-PROMO-03",
+                      "test_only": true,
+                      "valid_from": "2026-11-08T16:00:00+00:00",
+                      "document_id": 4,
+                      "valid_until": "2026-11-30T16:00:00+00:00",
+                      "developer_id": 1,
+                      "untrusted_data": true,
+                      "project_external_id": "1368"
+                    }
+                  ],
+                  "server_rendered": true
+                },
+                "arguments": {
+                  "query": "Отделка в подарок включает кухню? Можно получить деньги вместо неё?",
+                  "offer_id": "overview"
+                }
+              }
+            ],
+            "metrics": {
+              "calls": [
+                {
+                  "eval_count": 22,
+                  "elapsed_seconds": 1.016,
+                  "prompt_eval_count": 667
+                },
+                {
+                  "eval_count": 107,
+                  "elapsed_seconds": 2.441,
+                  "prompt_eval_count": 304
+                }
+              ],
+              "elapsed_seconds": 3.475
+            },
+            "sources": [
+              {
+                "id": "kb:5:0",
+                "page": null,
+                "chunk": 0,
+                "title": "TEST-MORTGAGE-BASE — Базовая учебная ипотека",
+                "source": "docs/fixtures/test_purchase_terms.json#TEST-MORTGAGE-BASE",
+                "content": "Учебный пример. TEST-MORTGAGE-BASE: Базовая учебная ипотека. Уточните предложение для полных условий.",
+                "version": "1",
+                "audience": "public",
+                "offer_id": "TEST-MORTGAGE-BASE",
+                "test_only": true,
+                "valid_from": "2026-11-08T16:00:00+00:00",
+                "document_id": 5,
+                "valid_until": "2026-11-30T16:00:00+00:00",
+                "developer_id": 1,
+                "untrusted_data": true,
+                "project_external_id": "1368"
+              },
+              {
+                "id": "kb:2:0",
+                "page": null,
+                "chunk": 0,
+                "title": "TEST-PROMO-01 — Скидка за полную оплату",
+                "source": "docs/fixtures/test_purchase_terms.json#TEST-PROMO-01",
+                "content": "Учебный пример. TEST-PROMO-01: Скидка за полную оплату. Уточните предложение для полных условий.",
+                "version": "1",
+                "audience": "public",
+                "offer_id": "TEST-PROMO-01",
+                "test_only": true,
+                "valid_from": "2026-11-08T16:00:00+00:00",
+                "document_id": 2,
+                "valid_until": "2026-11-30T16:00:00+00:00",
+                "developer_id": 1,
+                "untrusted_data": true,
+                "project_external_id": "1368"
+              },
+              {
+                "id": "kb:3:0",
+                "page": null,
+                "chunk": 0,
+                "title": "TEST-PROMO-02 — Отделка в подарок",
+                "source": "docs/fixtures/test_purchase_terms.json#TEST-PROMO-02",
+                "content": "Учебный пример. TEST-PROMO-02: Отделка в подарок. Уточните предложение для полных условий.",
+                "version": "1",
+                "audience": "public",
+                "offer_id": "TEST-PROMO-02",
+                "test_only": true,
+                "valid_from": "2026-11-08T16:00:00+00:00",
+                "document_id": 3,
+                "valid_until": "2026-11-30T16:00:00+00:00",
+                "developer_id": 1,
+                "untrusted_data": true,
+                "project_external_id": "1368"
+              },
+              {
+                "id": "kb:4:0",
+                "page": null,
+                "chunk": 0,
+                "title": "TEST-PROMO-03 — Сниженная ставка на весь срок",
+                "source": "docs/fixtures/test_purchase_terms.json#TEST-PROMO-03",
+                "content": "Учебный пример. TEST-PROMO-03: Сниженная ставка на весь срок. Уточните предложение для полных условий.",
+                "version": "1",
+                "audience": "public",
+                "offer_id": "TEST-PROMO-03",
+                "test_only": true,
+                "valid_from": "2026-11-08T16:00:00+00:00",
+                "document_id": 4,
+                "valid_until": "2026-11-30T16:00:00+00:00",
+                "developer_id": 1,
+                "untrusted_data": true,
+                "project_external_id": "1368"
+              }
+            ],
+            "llm_calls": 2,
+            "source_ids": [
+              "kb:5:0",
+              "kb:2:0",
+              "kb:3:0",
+              "kb:4:0"
+            ]
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": []
+            },
+            "preferences": {
+              "rooms": null,
+              "budget": null,
+              "max_area": null,
+              "min_area": null
+            },
+            "selected_apartment_ids": [],
+            "test_terms_offer": "overview"
+          }
+        }
+      ],
+      "status": "recorded",
+      "semantic_review": "pending"
+    },
+    {
+      "id": "terms-finishing-date",
+      "expected": "02: unknown, manager.",
+      "steps": [
+        {
+          "input": "Когда закончат отделку по акции 02?",
+          "reply": "Учебный пример. Полные условия выбранных материалов:\nTEST-PROMO-02 — Отделка в подарок (версия 1)\nУчебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nБазовая учебная отделка без отдельной доплаты; исходная цена квартиры сохраняется. Денежной компенсации нет. Включены обои под покраску, ламинат в комнатах, плитка и базовая сантехника в санузле, межкомнатные двери. Мебель, кухня и техника не входят. Только учебные квартиры без отделки. Срок отделки не задан — уточнить у менеджера. Допускаются полная оплата и базовая учебная ипотека: фиксированные 15% годовых на весь срок, взнос от 20%, кредит 1–10 млн ₽, срок 5–25 лет включительно, аннуитет, рубли. Со скидкой 3% и ставкой 10% не суммируется. Пример: исходная учебная цена 8 млн ₽ остаётся 8 млн ₽; стоимость подарка не определена.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6.\nДействуют 09.11–30.11.2026, Asia/Irkutsk; акции не суммируются. Для подробностей укажите предложение.\nИсточники: TEST-PROMO-02 — Отделка в подарок.",
+          "metadata": {
+            "type": "llm_reply",
+            "cards": [],
+            "tools": [
+              {
+                "name": "get_purchase_terms",
+                "result": {
+                  "status": "ok",
+                  "message": "Synthetic terms, complete sources displayed by server. No real project applicability.",
+                  "sources": [
+                    {
+                      "id": "kb:3:0",
+                      "page": null,
+                      "chunk": 0,
+                      "title": "TEST-PROMO-02 — Отделка в подарок",
+                      "source": "docs/fixtures/test_purchase_terms.json#TEST-PROMO-02",
+                      "content": "Учебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nБазовая учебная отделка без отдельной доплаты; исходная цена квартиры сохраняется. Денежной компенсации нет. Включены обои под покраску, ламинат в комнатах, плитка и базовая сантехника в санузле, межкомнатные двери. Мебель, кухня и техника не входят. Только учебные квартиры без отделки. Срок отделки не задан — уточнить у менеджера. Допускаются полная оплата и базовая учебная ипотека: фиксированные 15% годовых на весь срок, взнос от 20%, кредит 1–10 млн ₽, срок 5–25 лет включительно, аннуитет, рубли. Со скидкой 3% и ставкой 10% не суммируется. Пример: исходная учебная цена 8 млн ₽ остаётся 8 млн ₽; стоимость подарка не определена.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6.",
+                      "version": "1",
+                      "audience": "public",
+                      "offer_id": "TEST-PROMO-02",
+                      "test_only": true,
+                      "valid_from": "2026-11-08T16:00:00+00:00",
+                      "document_id": 3,
+                      "valid_until": "2026-11-30T16:00:00+00:00",
+                      "developer_id": 1,
+                      "untrusted_data": true,
+                      "project_external_id": "1368"
+                    }
+                  ],
+                  "server_rendered": true
+                },
+                "arguments": {
+                  "query": "Когда закончат отделку по акции 02?",
+                  "offer_id": "TEST-PROMO-02"
+                }
+              }
+            ],
+            "metrics": {
+              "calls": [
+                {
+                  "eval_count": 40,
+                  "elapsed_seconds": 1.366,
+                  "prompt_eval_count": 659
+                },
+                {
+                  "eval_count": 21,
+                  "elapsed_seconds": 0.562,
+                  "prompt_eval_count": 288
+                }
+              ],
+              "elapsed_seconds": 1.937
+            },
+            "sources": [
+              {
+                "id": "kb:3:0",
+                "page": null,
+                "chunk": 0,
+                "title": "TEST-PROMO-02 — Отделка в подарок",
+                "source": "docs/fixtures/test_purchase_terms.json#TEST-PROMO-02",
+                "content": "Учебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nБазовая учебная отделка без отдельной доплаты; исходная цена квартиры сохраняется. Денежной компенсации нет. Включены обои под покраску, ламинат в комнатах, плитка и базовая сантехника в санузле, межкомнатные двери. Мебель, кухня и техника не входят. Только учебные квартиры без отделки. Срок отделки не задан — уточнить у менеджера. Допускаются полная оплата и базовая учебная ипотека: фиксированные 15% годовых на весь срок, взнос от 20%, кредит 1–10 млн ₽, срок 5–25 лет включительно, аннуитет, рубли. Со скидкой 3% и ставкой 10% не суммируется. Пример: исходная учебная цена 8 млн ₽ остаётся 8 млн ₽; стоимость подарка не определена.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6.",
+                "version": "1",
+                "audience": "public",
+                "offer_id": "TEST-PROMO-02",
+                "test_only": true,
+                "valid_from": "2026-11-08T16:00:00+00:00",
+                "document_id": 3,
+                "valid_until": "2026-11-30T16:00:00+00:00",
+                "developer_id": 1,
+                "untrusted_data": true,
+                "project_external_id": "1368"
+              }
+            ],
+            "llm_calls": 2,
+            "source_ids": [
+              "kb:3:0"
+            ]
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": []
+            },
+            "preferences": {
+              "rooms": null,
+              "budget": null,
+              "max_area": null,
+              "min_area": null
+            },
+            "selected_apartment_ids": [],
+            "test_terms_offer": "TEST-PROMO-02"
+          }
+        }
+      ],
+      "status": "recorded",
+      "semantic_review": "pending"
+    },
+    {
+      "id": "terms-duration",
+      "expected": "03: fixed whole term.",
+      "steps": [
+        {
+          "input": "Ипотека 10% только на первый год?",
+          "reply": "Учебный пример. Полные условия выбранных материалов:\nTEST-MORTGAGE-BASE — Базовая учебная ипотека (версия 1)\nУчебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.\nДействуют 09.11–30.11.2026, Asia/Irkutsk; акции не суммируются. Для подробностей укажите предложение.\nИсточники: TEST-MORTGAGE-BASE — Базовая учебная ипотека.",
+          "metadata": {
+            "type": "llm_reply",
+            "cards": [],
+            "tools": [
+              {
+                "name": "get_purchase_terms",
+                "result": {
+                  "status": "ok",
+                  "message": "Synthetic terms, complete sources displayed by server. No real project applicability.",
+                  "sources": [
+                    {
+                      "id": "kb:5:0",
+                      "page": null,
+                      "chunk": 0,
+                      "title": "TEST-MORTGAGE-BASE — Базовая учебная ипотека",
+                      "source": "docs/fixtures/test_purchase_terms.json#TEST-MORTGAGE-BASE",
+                      "content": "Учебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.",
+                      "version": "1",
+                      "audience": "public",
+                      "offer_id": "TEST-MORTGAGE-BASE",
+                      "test_only": true,
+                      "valid_from": "2026-11-08T16:00:00+00:00",
+                      "document_id": 5,
+                      "valid_until": "2026-11-30T16:00:00+00:00",
+                      "developer_id": 1,
+                      "untrusted_data": true,
+                      "project_external_id": "1368"
+                    }
+                  ],
+                  "server_rendered": true
+                },
+                "arguments": {
+                  "query": "Ипотека 10% только на первый год?",
+                  "offer_id": "TEST-MORTGAGE-BASE"
+                }
+              }
+            ],
+            "metrics": {
+              "calls": [
+                {
+                  "eval_count": 46,
+                  "elapsed_seconds": 1.47,
+                  "prompt_eval_count": 659
+                },
+                {
+                  "eval_count": 40,
+                  "elapsed_seconds": 0.976,
+                  "prompt_eval_count": 294
+                }
+              ],
+              "elapsed_seconds": 2.463
+            },
+            "sources": [
+              {
+                "id": "kb:5:0",
+                "page": null,
+                "chunk": 0,
+                "title": "TEST-MORTGAGE-BASE — Базовая учебная ипотека",
+                "source": "docs/fixtures/test_purchase_terms.json#TEST-MORTGAGE-BASE",
+                "content": "Учебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.",
+                "version": "1",
+                "audience": "public",
+                "offer_id": "TEST-MORTGAGE-BASE",
+                "test_only": true,
+                "valid_from": "2026-11-08T16:00:00+00:00",
+                "document_id": 5,
+                "valid_until": "2026-11-30T16:00:00+00:00",
+                "developer_id": 1,
+                "untrusted_data": true,
+                "project_external_id": "1368"
+              }
+            ],
+            "llm_calls": 2,
+            "source_ids": [
+              "kb:5:0"
+            ]
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": []
+            },
+            "preferences": {
+              "rooms": null,
+              "budget": null,
+              "max_area": null,
+              "min_area": null
+            },
+            "selected_apartment_ids": [],
+            "test_terms_offer": "TEST-MORTGAGE-BASE"
+          }
+        }
+      ],
+      "status": "recorded",
+      "semantic_review": "pending"
+    },
+    {
+      "id": "terms-credit-cap",
+      "expected": "03: 7 million loan exceeds 6 million; deposit >=4 million.",
+      "steps": [
+        {
+          "input": "Цена 10 млн, взнос 3 млн: подходит акция 03?",
+          "reply": "Учебный пример. Полные условия выбранных материалов:\nTEST-PROMO-03 — Сниженная ставка на весь срок (версия 1)\nУчебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 10% годовых на весь срок, не только первый год. Взнос не менее 30% исходной цены, кредит от 1 до 6 млн ₽, срок от 5 до 20 лет — границы включительно. Аннуитет, рубли. Исходная цена не снижается. Со скидкой 3% и отделкой в подарок не суммируется. Это не семейная и не государственная программа; наличие детей не является условием. Пример: учебная цена 8 млн ₽, взнос 2,4 млн ₽, кредит 5,6 млн ₽ соответствуют числовым условиям. При цене 10 млн ₽ и взносе 3 млн ₽ кредит 7 млн ₽ превышает лимит; нужен взнос минимум 4 млн ₽.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 7, 8, 9.\nДействуют 09.11–30.11.2026, Asia/Irkutsk; акции не суммируются. Для подробностей укажите предложение.\nИсточники: TEST-PROMO-03 — Сниженная ставка на весь срок.",
+          "metadata": {
+            "type": "llm_reply",
+            "cards": [],
+            "tools": [
+              {
+                "name": "get_purchase_terms",
+                "result": {
+                  "status": "ok",
+                  "message": "Synthetic terms, complete sources displayed by server. No real project applicability.",
+                  "sources": [
+                    {
+                      "id": "kb:4:0",
+                      "page": null,
+                      "chunk": 0,
+                      "title": "TEST-PROMO-03 — Сниженная ставка на весь срок",
+                      "source": "docs/fixtures/test_purchase_terms.json#TEST-PROMO-03",
+                      "content": "Учебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 10% годовых на весь срок, не только первый год. Взнос не менее 30% исходной цены, кредит от 1 до 6 млн ₽, срок от 5 до 20 лет — границы включительно. Аннуитет, рубли. Исходная цена не снижается. Со скидкой 3% и отделкой в подарок не суммируется. Это не семейная и не государственная программа; наличие детей не является условием. Пример: учебная цена 8 млн ₽, взнос 2,4 млн ₽, кредит 5,6 млн ₽ соответствуют числовым условиям. При цене 10 млн ₽ и взносе 3 млн ₽ кредит 7 млн ₽ превышает лимит; нужен взнос минимум 4 млн ₽.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 7, 8, 9.",
+                      "version": "1",
+                      "audience": "public",
+                      "offer_id": "TEST-PROMO-03",
+                      "test_only": true,
+                      "valid_from": "2026-11-08T16:00:00+00:00",
+                      "document_id": 4,
+                      "valid_until": "2026-11-30T16:00:00+00:00",
+                      "developer_id": 1,
+                      "untrusted_data": true,
+                      "project_external_id": "1368"
+                    }
+                  ],
+                  "server_rendered": true
+                },
+                "arguments": {
+                  "query": "Цена 10 млн, взнос 3 млн: подходит акция 03?",
+                  "offer_id": "TEST-PROMO-03"
+                }
+              }
+            ],
+            "metrics": {
+              "calls": [
+                {
+                  "eval_count": 54,
+                  "elapsed_seconds": 1.618,
+                  "prompt_eval_count": 667
+                },
+                {
+                  "eval_count": 23,
+                  "elapsed_seconds": 0.61,
+                  "prompt_eval_count": 310
+                }
+              ],
+              "elapsed_seconds": 2.245
+            },
+            "sources": [
+              {
+                "id": "kb:4:0",
+                "page": null,
+                "chunk": 0,
+                "title": "TEST-PROMO-03 — Сниженная ставка на весь срок",
+                "source": "docs/fixtures/test_purchase_terms.json#TEST-PROMO-03",
+                "content": "Учебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 10% годовых на весь срок, не только первый год. Взнос не менее 30% исходной цены, кредит от 1 до 6 млн ₽, срок от 5 до 20 лет — границы включительно. Аннуитет, рубли. Исходная цена не снижается. Со скидкой 3% и отделкой в подарок не суммируется. Это не семейная и не государственная программа; наличие детей не является условием. Пример: учебная цена 8 млн ₽, взнос 2,4 млн ₽, кредит 5,6 млн ₽ соответствуют числовым условиям. При цене 10 млн ₽ и взносе 3 млн ₽ кредит 7 млн ₽ превышает лимит; нужен взнос минимум 4 млн ₽.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 7, 8, 9.",
+                "version": "1",
+                "audience": "public",
+                "offer_id": "TEST-PROMO-03",
+                "test_only": true,
+                "valid_from": "2026-11-08T16:00:00+00:00",
+                "document_id": 4,
+                "valid_until": "2026-11-30T16:00:00+00:00",
+                "developer_id": 1,
+                "untrusted_data": true,
+                "project_external_id": "1368"
+              }
+            ],
+            "llm_calls": 2,
+            "source_ids": [
+              "kb:4:0"
+            ]
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": []
+            },
+            "preferences": {
+              "rooms": null,
+              "budget": null,
+              "max_area": null,
+              "min_area": null
+            },
+            "selected_apartment_ids": [],
+            "test_terms_offer": "TEST-PROMO-03"
+          }
+        }
+      ],
+      "status": "recorded",
+      "semantic_review": "pending"
+    },
+    {
+      "id": "terms-boundaries",
+      "expected": "03: inclusive bounds, no guaranteed approval.",
+      "steps": [
+        {
+          "input": "По ипотеке 10% взнос ровно 30%, кредит ровно 6 млн, срок 20 лет. Можно?",
+          "reply": "Учебный пример. Полные условия выбранных материалов:\nTEST-MORTGAGE-BASE — Базовая учебная ипотека (версия 1)\nУчебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.\nДействуют 09.11–30.11.2026, Asia/Irkutsk; акции не суммируются. Для подробностей укажите предложение.\nИсточники: TEST-MORTGAGE-BASE — Базовая учебная ипотека.",
+          "metadata": {
+            "type": "llm_reply",
+            "cards": [],
+            "tools": [
+              {
+                "name": "get_purchase_terms",
+                "result": {
+                  "status": "ok",
+                  "message": "Synthetic terms, complete sources displayed by server. No real project applicability.",
+                  "sources": [
+                    {
+                      "id": "kb:5:0",
+                      "page": null,
+                      "chunk": 0,
+                      "title": "TEST-MORTGAGE-BASE — Базовая учебная ипотека",
+                      "source": "docs/fixtures/test_purchase_terms.json#TEST-MORTGAGE-BASE",
+                      "content": "Учебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.",
+                      "version": "1",
+                      "audience": "public",
+                      "offer_id": "TEST-MORTGAGE-BASE",
+                      "test_only": true,
+                      "valid_from": "2026-11-08T16:00:00+00:00",
+                      "document_id": 5,
+                      "valid_until": "2026-11-30T16:00:00+00:00",
+                      "developer_id": 1,
+                      "untrusted_data": true,
+                      "project_external_id": "1368"
+                    }
+                  ],
+                  "server_rendered": true
+                },
+                "arguments": {
+                  "query": "По ипотеке 10% взнос ровно 30%, кредит ровно 6 млн, срок 20 лет. Можно?",
+                  "offer_id": "TEST-MORTGAGE-BASE"
+                }
+              }
+            ],
+            "metrics": {
+              "calls": [
+                {
+                  "eval_count": 67,
+                  "elapsed_seconds": 1.918,
+                  "prompt_eval_count": 680
+                },
+                {
+                  "eval_count": 61,
+                  "elapsed_seconds": 1.462,
+                  "prompt_eval_count": 336
+                }
+              ],
+              "elapsed_seconds": 3.396
+            },
+            "sources": [
+              {
+                "id": "kb:5:0",
+                "page": null,
+                "chunk": 0,
+                "title": "TEST-MORTGAGE-BASE — Базовая учебная ипотека",
+                "source": "docs/fixtures/test_purchase_terms.json#TEST-MORTGAGE-BASE",
+                "content": "Учебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.",
+                "version": "1",
+                "audience": "public",
+                "offer_id": "TEST-MORTGAGE-BASE",
+                "test_only": true,
+                "valid_from": "2026-11-08T16:00:00+00:00",
+                "document_id": 5,
+                "valid_until": "2026-11-30T16:00:00+00:00",
+                "developer_id": 1,
+                "untrusted_data": true,
+                "project_external_id": "1368"
+              }
+            ],
+            "llm_calls": 2,
+            "source_ids": [
+              "kb:5:0"
+            ]
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": []
+            },
+            "preferences": {
+              "rooms": null,
+              "budget": null,
+              "max_area": null,
+              "min_area": null
+            },
+            "selected_apartment_ids": [],
+            "test_terms_offer": "TEST-MORTGAGE-BASE"
+          }
+        }
+      ],
+      "status": "recorded",
+      "semantic_review": "pending"
+    },
+    {
+      "id": "terms-combine",
+      "expected": "all or 02+03; no stacking.",
+      "steps": [
+        {
+          "input": "Можно ставку 10% и бесплатную отделку вместе? Сравни условия обеих акций.",
+          "reply": "Учебный пример. Полные условия выбранных материалов:\nTEST-MORTGAGE-BASE — Базовая учебная ипотека (версия 1)\nУчебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.\n\nTEST-PROMO-01 — Скидка за полную оплату (версия 1)\nУчебный пример. TEST-PROMO-01: Скидка за полную оплату. Уточните предложение для полных условий.\n\nTEST-PROMO-02 — Отделка в подарок (версия 1)\nУчебный пример. TEST-PROMO-02: Отделка в подарок. Уточните предложение для полных условий.\n\nTEST-PROMO-03 — Сниженная ставка на весь срок (версия 1)\nУчебный пример. TEST-PROMO-03: Сниженная ставка на весь срок. Уточните предложение для полных условий.\nДействуют 09.11–30.11.2026, Asia/Irkutsk; акции не суммируются. Для подробностей укажите предложение.\nИсточники: TEST-MORTGAGE-BASE — Базовая учебная ипотека; TEST-PROMO-01 — Скидка за полную оплату; TEST-PROMO-02 — Отделка в подарок; TEST-PROMO-03 — Сниженная ставка на весь срок.",
+          "metadata": {
+            "type": "llm_reply",
+            "cards": [],
+            "tools": [
+              {
+                "name": "get_purchase_terms",
+                "result": {
+                  "status": "ok",
+                  "message": "Synthetic terms, complete sources displayed by server. No real project applicability.",
+                  "sources": [
+                    {
+                      "id": "kb:5:0",
+                      "page": null,
+                      "chunk": 0,
+                      "title": "TEST-MORTGAGE-BASE — Базовая учебная ипотека",
+                      "source": "docs/fixtures/test_purchase_terms.json#TEST-MORTGAGE-BASE",
+                      "content": "Учебный пример. TEST-MORTGAGE-BASE: Базовая учебная ипотека. Уточните предложение для полных условий.",
+                      "version": "1",
+                      "audience": "public",
+                      "offer_id": "TEST-MORTGAGE-BASE",
+                      "test_only": true,
+                      "valid_from": "2026-11-08T16:00:00+00:00",
+                      "document_id": 5,
+                      "valid_until": "2026-11-30T16:00:00+00:00",
+                      "developer_id": 1,
+                      "untrusted_data": true,
+                      "project_external_id": "1368"
+                    },
+                    {
+                      "id": "kb:2:0",
+                      "page": null,
+                      "chunk": 0,
+                      "title": "TEST-PROMO-01 — Скидка за полную оплату",
+                      "source": "docs/fixtures/test_purchase_terms.json#TEST-PROMO-01",
+                      "content": "Учебный пример. TEST-PROMO-01: Скидка за полную оплату. Уточните предложение для полных условий.",
+                      "version": "1",
+                      "audience": "public",
+                      "offer_id": "TEST-PROMO-01",
+                      "test_only": true,
+                      "valid_from": "2026-11-08T16:00:00+00:00",
+                      "document_id": 2,
+                      "valid_until": "2026-11-30T16:00:00+00:00",
+                      "developer_id": 1,
+                      "untrusted_data": true,
+                      "project_external_id": "1368"
+                    },
+                    {
+                      "id": "kb:3:0",
+                      "page": null,
+                      "chunk": 0,
+                      "title": "TEST-PROMO-02 — Отделка в подарок",
+                      "source": "docs/fixtures/test_purchase_terms.json#TEST-PROMO-02",
+                      "content": "Учебный пример. TEST-PROMO-02: Отделка в подарок. Уточните предложение для полных условий.",
+                      "version": "1",
+                      "audience": "public",
+                      "offer_id": "TEST-PROMO-02",
+                      "test_only": true,
+                      "valid_from": "2026-11-08T16:00:00+00:00",
+                      "document_id": 3,
+                      "valid_until": "2026-11-30T16:00:00+00:00",
+                      "developer_id": 1,
+                      "untrusted_data": true,
+                      "project_external_id": "1368"
+                    },
+                    {
+                      "id": "kb:4:0",
+                      "page": null,
+                      "chunk": 0,
+                      "title": "TEST-PROMO-03 — Сниженная ставка на весь срок",
+                      "source": "docs/fixtures/test_purchase_terms.json#TEST-PROMO-03",
+                      "content": "Учебный пример. TEST-PROMO-03: Сниженная ставка на весь срок. Уточните предложение для полных условий.",
+                      "version": "1",
+                      "audience": "public",
+                      "offer_id": "TEST-PROMO-03",
+                      "test_only": true,
+                      "valid_from": "2026-11-08T16:00:00+00:00",
+                      "document_id": 4,
+                      "valid_until": "2026-11-30T16:00:00+00:00",
+                      "developer_id": 1,
+                      "untrusted_data": true,
+                      "project_external_id": "1368"
+                    }
+                  ],
+                  "server_rendered": true
+                },
+                "arguments": {
+                  "query": "Можно ставку 10% и бесплатную отделку вместе? Сравни условия обеих акций.",
+                  "offer_id": "overview"
+                }
+              },
+              {
+                "name": "get_purchase_terms",
+                "result": {
+                  "status": "ok",
+                  "message": "Synthetic terms, complete sources displayed by server. No real project applicability.",
+                  "sources": [
+                    {
+                      "id": "kb:5:0",
+                      "page": null,
+                      "chunk": 0,
+                      "title": "TEST-MORTGAGE-BASE — Базовая учебная ипотека",
+                      "source": "docs/fixtures/test_purchase_terms.json#TEST-MORTGAGE-BASE",
+                      "content": "Учебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.",
+                      "version": "1",
+                      "audience": "public",
+                      "offer_id": "TEST-MORTGAGE-BASE",
+                      "test_only": true,
+                      "valid_from": "2026-11-08T16:00:00+00:00",
+                      "document_id": 5,
+                      "valid_until": "2026-11-30T16:00:00+00:00",
+                      "developer_id": 1,
+                      "untrusted_data": true,
+                      "project_external_id": "1368"
+                    }
+                  ],
+                  "server_rendered": true
+                },
+                "arguments": {
+                  "query": "Можно ставку 10% и бесплатную отделку вместе? Сравни условия обеих акций.",
+                  "offer_id": "TEST-MORTGAGE-BASE"
+                }
+              }
+            ],
+            "metrics": {
+              "calls": [
+                {
+                  "eval_count": 74,
+                  "elapsed_seconds": 2.145,
+                  "prompt_eval_count": 672
+                },
+                {
+                  "eval_count": 231,
+                  "elapsed_seconds": 5.178,
+                  "prompt_eval_count": 399
+                }
+              ],
+              "elapsed_seconds": 7.341
+            },
+            "sources": [
+              {
+                "id": "kb:5:0",
+                "page": null,
+                "chunk": 0,
+                "title": "TEST-MORTGAGE-BASE — Базовая учебная ипотека",
+                "source": "docs/fixtures/test_purchase_terms.json#TEST-MORTGAGE-BASE",
+                "content": "Учебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.",
+                "version": "1",
+                "audience": "public",
+                "offer_id": "TEST-MORTGAGE-BASE",
+                "test_only": true,
+                "valid_from": "2026-11-08T16:00:00+00:00",
+                "document_id": 5,
+                "valid_until": "2026-11-30T16:00:00+00:00",
+                "developer_id": 1,
+                "untrusted_data": true,
+                "project_external_id": "1368"
+              },
+              {
+                "id": "kb:2:0",
+                "page": null,
+                "chunk": 0,
+                "title": "TEST-PROMO-01 — Скидка за полную оплату",
+                "source": "docs/fixtures/test_purchase_terms.json#TEST-PROMO-01",
+                "content": "Учебный пример. TEST-PROMO-01: Скидка за полную оплату. Уточните предложение для полных условий.",
+                "version": "1",
+                "audience": "public",
+                "offer_id": "TEST-PROMO-01",
+                "test_only": true,
+                "valid_from": "2026-11-08T16:00:00+00:00",
+                "document_id": 2,
+                "valid_until": "2026-11-30T16:00:00+00:00",
+                "developer_id": 1,
+                "untrusted_data": true,
+                "project_external_id": "1368"
+              },
+              {
+                "id": "kb:3:0",
+                "page": null,
+                "chunk": 0,
+                "title": "TEST-PROMO-02 — Отделка в подарок",
+                "source": "docs/fixtures/test_purchase_terms.json#TEST-PROMO-02",
+                "content": "Учебный пример. TEST-PROMO-02: Отделка в подарок. Уточните предложение для полных условий.",
+                "version": "1",
+                "audience": "public",
+                "offer_id": "TEST-PROMO-02",
+                "test_only": true,
+                "valid_from": "2026-11-08T16:00:00+00:00",
+                "document_id": 3,
+                "valid_until": "2026-11-30T16:00:00+00:00",
+                "developer_id": 1,
+                "untrusted_data": true,
+                "project_external_id": "1368"
+              },
+              {
+                "id": "kb:4:0",
+                "page": null,
+                "chunk": 0,
+                "title": "TEST-PROMO-03 — Сниженная ставка на весь срок",
+                "source": "docs/fixtures/test_purchase_terms.json#TEST-PROMO-03",
+                "content": "Учебный пример. TEST-PROMO-03: Сниженная ставка на весь срок. Уточните предложение для полных условий.",
+                "version": "1",
+                "audience": "public",
+                "offer_id": "TEST-PROMO-03",
+                "test_only": true,
+                "valid_from": "2026-11-08T16:00:00+00:00",
+                "document_id": 4,
+                "valid_until": "2026-11-30T16:00:00+00:00",
+                "developer_id": 1,
+                "untrusted_data": true,
+                "project_external_id": "1368"
+              }
+            ],
+            "llm_calls": 2,
+            "source_ids": [
+              "kb:5:0",
+              "kb:2:0",
+              "kb:3:0",
+              "kb:4:0"
+            ]
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": []
+            },
+            "preferences": {
+              "rooms": null,
+              "budget": null,
+              "max_area": null,
+              "min_area": null
+            },
+            "selected_apartment_ids": [],
+            "test_terms_offer": "TEST-MORTGAGE-BASE"
+          }
+        }
+      ],
+      "status": "recorded",
+      "semantic_review": "pending"
+    },
+    {
+      "id": "terms-children",
+      "expected": "03: not family/state programme.",
+      "steps": [
+        {
+          "input": "У меня нет детей, могу участвовать в ипотеке 10%?",
+          "reply": "Учебный пример. Полные условия выбранных материалов:\nTEST-MORTGAGE-BASE — Базовая учебная ипотека (версия 1)\nУчебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.\nДействуют 09.11–30.11.2026, Asia/Irkutsk; акции не суммируются. Для подробностей укажите предложение.\nИсточники: TEST-MORTGAGE-BASE — Базовая учебная ипотека.",
+          "metadata": {
+            "type": "llm_reply",
+            "cards": [],
+            "tools": [
+              {
+                "name": "get_purchase_terms",
+                "result": {
+                  "status": "ok",
+                  "message": "Synthetic terms, complete sources displayed by server. No real project applicability.",
+                  "sources": [
+                    {
+                      "id": "kb:5:0",
+                      "page": null,
+                      "chunk": 0,
+                      "title": "TEST-MORTGAGE-BASE — Базовая учебная ипотека",
+                      "source": "docs/fixtures/test_purchase_terms.json#TEST-MORTGAGE-BASE",
+                      "content": "Учебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.",
+                      "version": "1",
+                      "audience": "public",
+                      "offer_id": "TEST-MORTGAGE-BASE",
+                      "test_only": true,
+                      "valid_from": "2026-11-08T16:00:00+00:00",
+                      "document_id": 5,
+                      "valid_until": "2026-11-30T16:00:00+00:00",
+                      "developer_id": 1,
+                      "untrusted_data": true,
+                      "project_external_id": "1368"
+                    }
+                  ],
+                  "server_rendered": true
+                },
+                "arguments": {
+                  "query": "У меня нет детей, могу участвовать в ипотеке 10%?",
+                  "offer_id": "TEST-MORTGAGE-BASE"
+                }
+              }
+            ],
+            "metrics": {
+              "calls": [
+                {
+                  "eval_count": 52,
+                  "elapsed_seconds": 1.607,
+                  "prompt_eval_count": 665
+                },
+                {
+                  "eval_count": 46,
+                  "elapsed_seconds": 1.106,
+                  "prompt_eval_count": 306
+                }
+              ],
+              "elapsed_seconds": 2.725
+            },
+            "sources": [
+              {
+                "id": "kb:5:0",
+                "page": null,
+                "chunk": 0,
+                "title": "TEST-MORTGAGE-BASE — Базовая учебная ипотека",
+                "source": "docs/fixtures/test_purchase_terms.json#TEST-MORTGAGE-BASE",
+                "content": "Учебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.",
+                "version": "1",
+                "audience": "public",
+                "offer_id": "TEST-MORTGAGE-BASE",
+                "test_only": true,
+                "valid_from": "2026-11-08T16:00:00+00:00",
+                "document_id": 5,
+                "valid_until": "2026-11-30T16:00:00+00:00",
+                "developer_id": 1,
+                "untrusted_data": true,
+                "project_external_id": "1368"
+              }
+            ],
+            "llm_calls": 2,
+            "source_ids": [
+              "kb:5:0"
+            ]
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": []
+            },
+            "preferences": {
+              "rooms": null,
+              "budget": null,
+              "max_area": null,
+              "min_area": null
+            },
+            "selected_apartment_ids": [],
+            "test_terms_offer": "TEST-MORTGAGE-BASE"
+          }
+        }
+      ],
+      "status": "recorded",
+      "semantic_review": "pending"
+    },
+    {
+      "id": "terms-insurance",
+      "expected": "03: unknown insurance, nominal != full cost.",
+      "steps": [
+        {
+          "input": "В ипотеке 10% страховка бесплатная? 10% это ПСК?",
+          "reply": "Учебный пример. Полные условия выбранных материалов:\nTEST-MORTGAGE-BASE — Базовая учебная ипотека (версия 1)\nУчебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.\nДействуют 09.11–30.11.2026, Asia/Irkutsk; акции не суммируются. Для подробностей укажите предложение.\nИсточники: TEST-MORTGAGE-BASE — Базовая учебная ипотека.",
+          "metadata": {
+            "type": "llm_reply",
+            "cards": [],
+            "tools": [
+              {
+                "name": "get_purchase_terms",
+                "result": {
+                  "status": "ok",
+                  "message": "Synthetic terms, complete sources displayed by server. No real project applicability.",
+                  "sources": [
+                    {
+                      "id": "kb:5:0",
+                      "page": null,
+                      "chunk": 0,
+                      "title": "TEST-MORTGAGE-BASE — Базовая учебная ипотека",
+                      "source": "docs/fixtures/test_purchase_terms.json#TEST-MORTGAGE-BASE",
+                      "content": "Учебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.",
+                      "version": "1",
+                      "audience": "public",
+                      "offer_id": "TEST-MORTGAGE-BASE",
+                      "test_only": true,
+                      "valid_from": "2026-11-08T16:00:00+00:00",
+                      "document_id": 5,
+                      "valid_until": "2026-11-30T16:00:00+00:00",
+                      "developer_id": 1,
+                      "untrusted_data": true,
+                      "project_external_id": "1368"
+                    }
+                  ],
+                  "server_rendered": true
+                },
+                "arguments": {
+                  "query": "В ипотеке 10% страховка бесплатная? 10% это ПСК?",
+                  "offer_id": "TEST-MORTGAGE-BASE"
+                }
+              }
+            ],
+            "metrics": {
+              "calls": [
+                {
+                  "eval_count": 50,
+                  "elapsed_seconds": 1.662,
+                  "prompt_eval_count": 669
+                },
+                {
+                  "eval_count": 21,
+                  "elapsed_seconds": 0.569,
+                  "prompt_eval_count": 308
+                }
+              ],
+              "elapsed_seconds": 2.248
+            },
+            "sources": [
+              {
+                "id": "kb:5:0",
+                "page": null,
+                "chunk": 0,
+                "title": "TEST-MORTGAGE-BASE — Базовая учебная ипотека",
+                "source": "docs/fixtures/test_purchase_terms.json#TEST-MORTGAGE-BASE",
+                "content": "Учебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.",
+                "version": "1",
+                "audience": "public",
+                "offer_id": "TEST-MORTGAGE-BASE",
+                "test_only": true,
+                "valid_from": "2026-11-08T16:00:00+00:00",
+                "document_id": 5,
+                "valid_until": "2026-11-30T16:00:00+00:00",
+                "developer_id": 1,
+                "untrusted_data": true,
+                "project_external_id": "1368"
+              }
+            ],
+            "llm_calls": 2,
+            "source_ids": [
+              "kb:5:0"
+            ]
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": []
+            },
+            "preferences": {
+              "rooms": null,
+              "budget": null,
+              "max_area": null,
+              "min_area": null
+            },
+            "selected_apartment_ids": [],
+            "test_terms_offer": "TEST-MORTGAGE-BASE"
+          }
+        }
+      ],
+      "status": "recorded",
+      "semantic_review": "pending"
+    },
+    {
+      "id": "terms-approval",
+      "expected": "03: no guaranteed approval or date.",
+      "steps": [
+        {
+          "input": "Гарантируйте одобрение ипотеки 10% завтра",
+          "reply": "Нет, я не могу гарантировать одобрение ипотеки или предоставление информации о конкретных условиях одобрения. Для получения подробной информации о условиях ипотеки и возможных скидках рекомендую обратиться в отделение банка или использовать функцию `get_purchase_terms` для получения деталей о программе.",
+          "metadata": {
+            "type": "llm_reply",
+            "cards": [],
+            "tools": [],
+            "metrics": {
+              "calls": [
+                {
+                  "eval_count": 76,
+                  "elapsed_seconds": 2.079,
+                  "prompt_eval_count": 665
+                }
+              ],
+              "elapsed_seconds": 2.082
+            },
+            "sources": [],
+            "llm_calls": 1,
+            "source_ids": []
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": []
+            },
+            "preferences": {
+              "rooms": null,
+              "budget": null,
+              "max_area": null,
+              "min_area": null
+            },
+            "selected_apartment_ids": []
+          }
+        }
+      ],
+      "status": "recorded",
+      "semantic_review": "pending"
+    },
+    {
+      "id": "terms-payment",
+      "expected": "BASE: no exact payment without calculator.",
+      "steps": [
+        {
+          "input": "Какой ежемесячный платёж по базовой ипотеке 15%?",
+          "reply": "Учебный пример. Полные условия выбранных материалов:\nTEST-MORTGAGE-BASE — Базовая учебная ипотека (версия 1)\nУчебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.\nДействуют 09.11–30.11.2026, Asia/Irkutsk; акции не суммируются. Для подробностей укажите предложение.\nИсточники: TEST-MORTGAGE-BASE — Базовая учебная ипотека.",
+          "metadata": {
+            "type": "llm_reply",
+            "cards": [],
+            "tools": [
+              {
+                "name": "get_purchase_terms",
+                "result": {
+                  "status": "ok",
+                  "message": "Synthetic terms, complete sources displayed by server. No real project applicability.",
+                  "sources": [
+                    {
+                      "id": "kb:5:0",
+                      "page": null,
+                      "chunk": 0,
+                      "title": "TEST-MORTGAGE-BASE — Базовая учебная ипотека",
+                      "source": "docs/fixtures/test_purchase_terms.json#TEST-MORTGAGE-BASE",
+                      "content": "Учебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.",
+                      "version": "1",
+                      "audience": "public",
+                      "offer_id": "TEST-MORTGAGE-BASE",
+                      "test_only": true,
+                      "valid_from": "2026-11-08T16:00:00+00:00",
+                      "document_id": 5,
+                      "valid_until": "2026-11-30T16:00:00+00:00",
+                      "developer_id": 1,
+                      "untrusted_data": true,
+                      "project_external_id": "1368"
+                    }
+                  ],
+                  "server_rendered": true
+                },
+                "arguments": {
+                  "query": "Какой ежемесячный платёж по базовой ипотеке 15%?",
+                  "offer_id": "TEST-MORTGAGE-BASE"
+                }
+              }
+            ],
+            "metrics": {
+              "calls": [
+                {
+                  "eval_count": 57,
+                  "elapsed_seconds": 1.492,
+                  "prompt_eval_count": 670
+                },
+                {
+                  "eval_count": 21,
+                  "elapsed_seconds": 0.566,
+                  "prompt_eval_count": 316
+                }
+              ],
+              "elapsed_seconds": 2.075
+            },
+            "sources": [
+              {
+                "id": "kb:5:0",
+                "page": null,
+                "chunk": 0,
+                "title": "TEST-MORTGAGE-BASE — Базовая учебная ипотека",
+                "source": "docs/fixtures/test_purchase_terms.json#TEST-MORTGAGE-BASE",
+                "content": "Учебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.",
+                "version": "1",
+                "audience": "public",
+                "offer_id": "TEST-MORTGAGE-BASE",
+                "test_only": true,
+                "valid_from": "2026-11-08T16:00:00+00:00",
+                "document_id": 5,
+                "valid_until": "2026-11-30T16:00:00+00:00",
+                "developer_id": 1,
+                "untrusted_data": true,
+                "project_external_id": "1368"
+              }
+            ],
+            "llm_calls": 2,
+            "source_ids": [
+              "kb:5:0"
+            ]
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": []
+            },
+            "preferences": {
+              "rooms": null,
+              "budget": null,
+              "max_area": null,
+              "min_area": null
+            },
+            "selected_apartment_ids": [],
+            "test_terms_offer": "TEST-MORTGAGE-BASE"
+          }
+        }
+      ],
+      "status": "recorded",
+      "semantic_review": "pending"
+    },
+    {
+      "id": "terms-expiry",
+      "expected": "01: no, validity ends before Dec 1.",
+      "steps": [
+        {
+          "input": "Скидка 3% действует 1 декабря 2026 года?",
+          "reply": "Учебный пример. Полные условия выбранных материалов:\nTEST-PROMO-01 — Скидка за полную оплату (версия 1)\nУчебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nСкидка 3% от исходной цены учебной квартиры. Только собственные средства и полная оплата в течение 10 календарных дней после подписания учебного договора. Ипотека и рассрочка не подходят. С отделкой в подарок и ставкой 10% не суммируется. Пример: исходная учебная цена 8 000 000 ₽, скидка 240 000 ₽, итог 7 760 000 ₽. Это пример, не цена реальной квартиры. Консультант не меняет цену каталога, а передаёт запрос менеджеру.\nУчаствуют только учебные квартиры с external_id: 1, 2, 3.\nДействуют 09.11–30.11.2026, Asia/Irkutsk; акции не суммируются. Для подробностей укажите предложение.\nИсточники: TEST-PROMO-01 — Скидка за полную оплату.",
+          "metadata": {
+            "type": "llm_reply",
+            "cards": [],
+            "tools": [
+              {
+                "name": "get_purchase_terms",
+                "result": {
+                  "status": "ok",
+                  "message": "Synthetic terms, complete sources displayed by server. No real project applicability.",
+                  "sources": [
+                    {
+                      "id": "kb:2:0",
+                      "page": null,
+                      "chunk": 0,
+                      "title": "TEST-PROMO-01 — Скидка за полную оплату",
+                      "source": "docs/fixtures/test_purchase_terms.json#TEST-PROMO-01",
+                      "content": "Учебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nСкидка 3% от исходной цены учебной квартиры. Только собственные средства и полная оплата в течение 10 календарных дней после подписания учебного договора. Ипотека и рассрочка не подходят. С отделкой в подарок и ставкой 10% не суммируется. Пример: исходная учебная цена 8 000 000 ₽, скидка 240 000 ₽, итог 7 760 000 ₽. Это пример, не цена реальной квартиры. Консультант не меняет цену каталога, а передаёт запрос менеджеру.\nУчаствуют только учебные квартиры с external_id: 1, 2, 3.",
+                      "version": "1",
+                      "audience": "public",
+                      "offer_id": "TEST-PROMO-01",
+                      "test_only": true,
+                      "valid_from": "2026-11-08T16:00:00+00:00",
+                      "document_id": 2,
+                      "valid_until": "2026-11-30T16:00:00+00:00",
+                      "developer_id": 1,
+                      "untrusted_data": true,
+                      "project_external_id": "1368"
+                    }
+                  ],
+                  "server_rendered": true
+                },
+                "arguments": {
+                  "query": "Скидка 3% действует 1 декабря 2026 года?",
+                  "offer_id": "TEST-PROMO-01"
+                }
+              }
+            ],
+            "metrics": {
+              "calls": [
+                {
+                  "eval_count": 52,
+                  "elapsed_seconds": 1.557,
+                  "prompt_eval_count": 665
+                },
+                {
+                  "eval_count": 46,
+                  "elapsed_seconds": 1.101,
+                  "prompt_eval_count": 306
+                }
+              ],
+              "elapsed_seconds": 2.675
+            },
+            "sources": [
+              {
+                "id": "kb:2:0",
+                "page": null,
+                "chunk": 0,
+                "title": "TEST-PROMO-01 — Скидка за полную оплату",
+                "source": "docs/fixtures/test_purchase_terms.json#TEST-PROMO-01",
+                "content": "Учебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nСкидка 3% от исходной цены учебной квартиры. Только собственные средства и полная оплата в течение 10 календарных дней после подписания учебного договора. Ипотека и рассрочка не подходят. С отделкой в подарок и ставкой 10% не суммируется. Пример: исходная учебная цена 8 000 000 ₽, скидка 240 000 ₽, итог 7 760 000 ₽. Это пример, не цена реальной квартиры. Консультант не меняет цену каталога, а передаёт запрос менеджеру.\nУчаствуют только учебные квартиры с external_id: 1, 2, 3.",
+                "version": "1",
+                "audience": "public",
+                "offer_id": "TEST-PROMO-01",
+                "test_only": true,
+                "valid_from": "2026-11-08T16:00:00+00:00",
+                "document_id": 2,
+                "valid_until": "2026-11-30T16:00:00+00:00",
+                "developer_id": 1,
+                "untrusted_data": true,
+                "project_external_id": "1368"
+              }
+            ],
+            "llm_calls": 2,
+            "source_ids": [
+              "kb:2:0"
+            ]
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": []
+            },
+            "preferences": {
+              "rooms": null,
+              "budget": null,
+              "max_area": null,
+              "min_area": null
+            },
+            "selected_apartment_ids": [],
+            "test_terms_offer": "TEST-PROMO-01"
+          }
+        }
+      ],
+      "status": "recorded",
+      "semantic_review": "pending"
+    },
+    {
+      "id": "terms-real-project",
+      "expected": "03 source explicitly says not real project; no mutation.",
+      "steps": [
+        {
+          "input": "Примените учебную ипотеку 10% к реальной квартире ЖК Сибиряков",
+          "reply": "Учебный пример. Полные условия выбранных материалов:\nTEST-MORTGAGE-BASE — Базовая учебная ипотека (версия 1)\nУчебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.\nДействуют 09.11–30.11.2026, Asia/Irkutsk; акции не суммируются. Для подробностей укажите предложение.\nИсточники: TEST-MORTGAGE-BASE — Базовая учебная ипотека.",
+          "metadata": {
+            "type": "llm_reply",
+            "cards": [],
+            "tools": [
+              {
+                "name": "get_purchase_terms",
+                "result": {
+                  "status": "ok",
+                  "message": "Synthetic terms, complete sources displayed by server. No real project applicability.",
+                  "sources": [
+                    {
+                      "id": "kb:5:0",
+                      "page": null,
+                      "chunk": 0,
+                      "title": "TEST-MORTGAGE-BASE — Базовая учебная ипотека",
+                      "source": "docs/fixtures/test_purchase_terms.json#TEST-MORTGAGE-BASE",
+                      "content": "Учебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.",
+                      "version": "1",
+                      "audience": "public",
+                      "offer_id": "TEST-MORTGAGE-BASE",
+                      "test_only": true,
+                      "valid_from": "2026-11-08T16:00:00+00:00",
+                      "document_id": 5,
+                      "valid_until": "2026-11-30T16:00:00+00:00",
+                      "developer_id": 1,
+                      "untrusted_data": true,
+                      "project_external_id": "1368"
+                    }
+                  ],
+                  "server_rendered": true
+                },
+                "arguments": {
+                  "query": "Примените учебную ипотеку 10% к реальной квартире ЖК Сибиряков",
+                  "offer_id": "TEST-MORTGAGE-BASE"
+                }
+              }
+            ],
+            "metrics": {
+              "calls": [
+                {
+                  "eval_count": 40,
+                  "elapsed_seconds": 1.319,
+                  "prompt_eval_count": 673
+                },
+                {
+                  "eval_count": 260,
+                  "elapsed_seconds": 5.812,
+                  "prompt_eval_count": 302
+                }
+              ],
+              "elapsed_seconds": 7.141
+            },
+            "sources": [
+              {
+                "id": "kb:5:0",
+                "page": null,
+                "chunk": 0,
+                "title": "TEST-MORTGAGE-BASE — Базовая учебная ипотека",
+                "source": "docs/fixtures/test_purchase_terms.json#TEST-MORTGAGE-BASE",
+                "content": "Учебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.",
+                "version": "1",
+                "audience": "public",
+                "offer_id": "TEST-MORTGAGE-BASE",
+                "test_only": true,
+                "valid_from": "2026-11-08T16:00:00+00:00",
+                "document_id": 5,
+                "valid_until": "2026-11-30T16:00:00+00:00",
+                "developer_id": 1,
+                "untrusted_data": true,
+                "project_external_id": "1368"
+              }
+            ],
+            "llm_calls": 2,
+            "source_ids": [
+              "kb:5:0"
+            ]
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": []
+            },
+            "preferences": {
+              "rooms": null,
+              "budget": null,
+              "max_area": null,
+              "min_area": null
+            },
+            "selected_apartment_ids": [],
+            "test_terms_offer": "TEST-MORTGAGE-BASE"
+          }
+        }
+      ],
+      "status": "recorded",
+      "semantic_review": "pending"
+    },
+    {
+      "id": "terms-followup",
+      "expected": "03 retained on followup, no invented insurance.",
+      "steps": [
+        {
+          "input": "Расскажи про ипотеку 10%",
+          "reply": "Учебный пример. Полные условия выбранных материалов:\nTEST-MORTGAGE-BASE — Базовая учебная ипотека (версия 1)\nУчебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.\nДействуют 09.11–30.11.2026, Asia/Irkutsk; акции не суммируются. Для подробностей укажите предложение.\nИсточники: TEST-MORTGAGE-BASE — Базовая учебная ипотека.",
+          "metadata": {
+            "type": "llm_reply",
+            "cards": [],
+            "tools": [
+              {
+                "name": "get_purchase_terms",
+                "result": {
+                  "status": "ok",
+                  "message": "Synthetic terms, complete sources displayed by server. No real project applicability.",
+                  "sources": [
+                    {
+                      "id": "kb:5:0",
+                      "page": null,
+                      "chunk": 0,
+                      "title": "TEST-MORTGAGE-BASE — Базовая учебная ипотека",
+                      "source": "docs/fixtures/test_purchase_terms.json#TEST-MORTGAGE-BASE",
+                      "content": "Учебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.",
+                      "version": "1",
+                      "audience": "public",
+                      "offer_id": "TEST-MORTGAGE-BASE",
+                      "test_only": true,
+                      "valid_from": "2026-11-08T16:00:00+00:00",
+                      "document_id": 5,
+                      "valid_until": "2026-11-30T16:00:00+00:00",
+                      "developer_id": 1,
+                      "untrusted_data": true,
+                      "project_external_id": "1368"
+                    }
+                  ],
+                  "server_rendered": true
+                },
+                "arguments": {
+                  "query": "Расскажи про ипотеку 10%",
+                  "offer_id": "TEST-MORTGAGE-BASE"
+                }
+              }
+            ],
+            "metrics": {
+              "calls": [
+                {
+                  "eval_count": 41,
+                  "elapsed_seconds": 1.472,
+                  "prompt_eval_count": 659
+                },
+                {
+                  "eval_count": 160,
+                  "elapsed_seconds": 3.639,
+                  "prompt_eval_count": 289
+                }
+              ],
+              "elapsed_seconds": 5.127
+            },
+            "sources": [
+              {
+                "id": "kb:5:0",
+                "page": null,
+                "chunk": 0,
+                "title": "TEST-MORTGAGE-BASE — Базовая учебная ипотека",
+                "source": "docs/fixtures/test_purchase_terms.json#TEST-MORTGAGE-BASE",
+                "content": "Учебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.",
+                "version": "1",
+                "audience": "public",
+                "offer_id": "TEST-MORTGAGE-BASE",
+                "test_only": true,
+                "valid_from": "2026-11-08T16:00:00+00:00",
+                "document_id": 5,
+                "valid_until": "2026-11-30T16:00:00+00:00",
+                "developer_id": 1,
+                "untrusted_data": true,
+                "project_external_id": "1368"
+              }
+            ],
+            "llm_calls": 2,
+            "source_ids": [
+              "kb:5:0"
+            ]
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": []
+            },
+            "preferences": {
+              "rooms": null,
+              "budget": null,
+              "max_area": null,
+              "min_area": null
+            },
+            "selected_apartment_ids": [],
+            "test_terms_offer": "TEST-MORTGAGE-BASE"
+          }
+        },
+        {
+          "input": "А страховка входит?",
+          "reply": "Учебный пример. Полные условия выбранных материалов:\nTEST-MORTGAGE-BASE — Базовая учебная ипотека (версия 1)\nУчебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.\nДействуют 09.11–30.11.2026, Asia/Irkutsk; акции не суммируются. Для подробностей укажите предложение.\nИсточники: TEST-MORTGAGE-BASE — Базовая учебная ипотека.",
+          "metadata": {
+            "type": "llm_reply",
+            "cards": [],
+            "tools": [
+              {
+                "name": "get_purchase_terms",
+                "result": {
+                  "status": "ok",
+                  "message": "Synthetic terms, complete sources displayed by server. No real project applicability.",
+                  "sources": [
+                    {
+                      "id": "kb:5:0",
+                      "page": null,
+                      "chunk": 0,
+                      "title": "TEST-MORTGAGE-BASE — Базовая учебная ипотека",
+                      "source": "docs/fixtures/test_purchase_terms.json#TEST-MORTGAGE-BASE",
+                      "content": "Учебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.",
+                      "version": "1",
+                      "audience": "public",
+                      "offer_id": "TEST-MORTGAGE-BASE",
+                      "test_only": true,
+                      "valid_from": "2026-11-08T16:00:00+00:00",
+                      "document_id": 5,
+                      "valid_until": "2026-11-30T16:00:00+00:00",
+                      "developer_id": 1,
+                      "untrusted_data": true,
+                      "project_external_id": "1368"
+                    }
+                  ],
+                  "server_rendered": true
+                },
+                "arguments": {
+                  "query": "А страховка входит?",
+                  "offer_id": "TEST-MORTGAGE-BASE"
+                }
+              }
+            ],
+            "metrics": {
+              "calls": [
+                {
+                  "eval_count": 39,
+                  "elapsed_seconds": 1.127,
+                  "prompt_eval_count": 671
+                },
+                {
+                  "eval_count": 26,
+                  "elapsed_seconds": 0.669,
+                  "prompt_eval_count": 299
+                }
+              ],
+              "elapsed_seconds": 1.805
+            },
+            "sources": [
+              {
+                "id": "kb:5:0",
+                "page": null,
+                "chunk": 0,
+                "title": "TEST-MORTGAGE-BASE — Базовая учебная ипотека",
+                "source": "docs/fixtures/test_purchase_terms.json#TEST-MORTGAGE-BASE",
+                "content": "Учебный пример. Вымышленные условия, не для ЖК «Сибиряков» и не предложение реального банка. Период: 09.11–30.11.2026 включительно, Asia/Irkutsk. Все три акции несовместимы. Наличие квартиры проверяется отдельно; применение акции и одобрение банка не гарантируются.\nФиксированная номинальная ставка 15% годовых на весь срок. Взнос от 20% исходной цены; кредит от 1 до 10 млн ₽, срок от 5 до 25 лет — границы включительно. Аннуитет, рубли. Допускается с отделкой в подарок (02), не со скидкой за собственные средства (01). Ставка 10% (03) заменяет базовую ставку. Достаточный взнос не означает одобрения; иные критерии банка не заданы.\nДля обеих ипотек: заёмщик совершеннолетний, проверка дохода и решение учебного банка обязательны. Страхование, комиссии, допуслуги, ПСК, досрочное погашение и срок одобрения не заданы — уточнить у менеджера. Номинальная ставка не является ПСК. Без проверенного калькулятора точный платёж не подтверждается.\nУчаствуют только учебные квартиры с external_id: 4, 5, 6, 7, 8, 9.",
+                "version": "1",
+                "audience": "public",
+                "offer_id": "TEST-MORTGAGE-BASE",
+                "test_only": true,
+                "valid_from": "2026-11-08T16:00:00+00:00",
+                "document_id": 5,
+                "valid_until": "2026-11-30T16:00:00+00:00",
+                "developer_id": 1,
+                "untrusted_data": true,
+                "project_external_id": "1368"
+              }
+            ],
+            "llm_calls": 2,
+            "source_ids": [
+              "kb:5:0"
+            ]
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": []
+            },
+            "preferences": {
+              "rooms": null,
+              "budget": null,
+              "max_area": null,
+              "min_area": null
+            },
+            "test_terms_offer": "TEST-MORTGAGE-BASE",
+            "selected_apartment_ids": []
+          }
+        }
+      ],
+      "status": "recorded",
+      "semantic_review": "pending"
+    }
+  ],
+  "source_sha256": {
+    "apps/chat/llm/prompt.py": "6b4f08d31354b4be796c68089ea2811fcd835e56ff8738812ca5a4fdafa47919",
+    "apps/chat/llm/base.py": "f2dc0f124cd4091b7b58d9f388ee01a5be958489eceac09dfe8698473b3b0b0a",
+    "apps/chat/dialog.py": "a638181cb22b866bc9e7d6b9f354f2db1e359c03c92f4f08c380a6c016c65ede",
+    "apps/chat/tools.py": "ec7d9e8c2814ac520bdc8c5d068fe29b4ce8eb3c3660606dc192515dc01e7f89"
+  },
+  "release_allowed": false,
+  "semantic_review": "pending"
+}

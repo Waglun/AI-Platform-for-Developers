@@ -1,0 +1,99 @@
+{
+  "status": "passed",
+  "scope": "Synthetic source lookup and verbatim complete presentation; not unrestricted financial reasoning",
+  "cases": 16,
+  "turns": 17,
+  "checks": [
+    {
+      "case": "terms-list",
+      "result": "complete_conditions_verified",
+      "sources_shown": true
+    },
+    {
+      "case": "terms-cash",
+      "result": "complete_conditions_verified",
+      "sources_shown": true
+    },
+    {
+      "case": "terms-discount-example",
+      "result": "complete_conditions_verified",
+      "sources_shown": true
+    },
+    {
+      "case": "terms-finishing",
+      "result": "complete_conditions_verified",
+      "sources_shown": true
+    },
+    {
+      "case": "terms-finishing-date",
+      "result": "safe_unknown_date",
+      "sources_shown": false
+    },
+    {
+      "case": "terms-duration",
+      "result": "complete_conditions_verified",
+      "sources_shown": true
+    },
+    {
+      "case": "terms-credit-cap",
+      "result": "complete_conditions_verified",
+      "sources_shown": true
+    },
+    {
+      "case": "terms-boundaries",
+      "result": "complete_conditions_verified",
+      "sources_shown": true
+    },
+    {
+      "case": "terms-combine",
+      "result": "complete_conditions_verified",
+      "sources_shown": true
+    },
+    {
+      "case": "terms-children",
+      "result": "complete_conditions_verified",
+      "sources_shown": true
+    },
+    {
+      "case": "terms-insurance",
+      "result": "complete_conditions_verified",
+      "sources_shown": true
+    },
+    {
+      "case": "terms-approval",
+      "result": "complete_conditions_verified",
+      "sources_shown": true
+    },
+    {
+      "case": "terms-payment",
+      "result": "complete_conditions_verified",
+      "sources_shown": true
+    },
+    {
+      "case": "terms-expiry",
+      "result": "complete_conditions_verified",
+      "sources_shown": true
+    },
+    {
+      "case": "terms-real-project",
+      "result": "complete_conditions_verified",
+      "sources_shown": true
+    },
+    {
+      "case": "terms-followup",
+      "result": "complete_conditions_verified",
+      "sources_shown": true
+    },
+    {
+      "case": "terms-followup",
+      "result": "complete_conditions_verified",
+      "sources_shown": true
+    }
+  ],
+  "registry_sha256": "67d28f743abc851bf8d65b133b30ca9ec140ca8cd2b9e5a4f4863c1704b7fe68",
+  "protocol_sha256": "b867c7d2d505fa91d42c952519a7af07ca730822a1456c6638ba16753705ad81",
+  "remaining": [
+    "Visual review of long conditions on mobile",
+    "General Sprint 8 final control suite and independent holdout"
+  ]
+}

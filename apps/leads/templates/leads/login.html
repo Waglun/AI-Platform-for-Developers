@@ -1,0 +1,10 @@
+{% load static %}<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Вход в платформу</title><link rel="stylesheet" href="{% static 'chat/demo.css' %}"></head>
+<body><main><h1>Вход в платформу</h1><section>
+<p>Риелторам доступен собственный кабинет; менеджерам — тестовая CRM.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}
+<input type="hidden" name="next" value="{{ next }}">
+<button type="submit">Войти</button></form>
+<p><a href="{% url 'chat-demo' %}">Вернуться к консультанту</a></p>
+</section></main></body></html>

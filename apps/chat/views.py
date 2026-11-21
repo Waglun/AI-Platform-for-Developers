@@ -203,6 +203,7 @@ class ChatMessagesAPIView(APIView):
             metadata={"request_id": str(request_id), **({"legacy_action": action} if action else {})},
         )
         if action == "select_apartment":
+            context.pop("mortgage_topic", None)
             _, details = execute("get_apartment_details", {"apartment_id": data["apartment_id"]}, context)
             if "card" in details:
                 context["selected_apartment_ids"] = [data["apartment_id"]]

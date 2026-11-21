@@ -1,0 +1,11 @@
+{% load static %}<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сибиряков — ИИ-консультант</title><link rel="stylesheet" href="{% static 'chat/demo.css' %}"><script src="{% static 'chat/demo.js' %}" defer></script></head>
+<body>{% if widget %}{{ widget|json_script:"widget-config" }}{% endif %}<main><header><img id="widget-logo" alt="Логотип" width="48" height="48" hidden><p>ЖК «Сибиряков» · демонстрация</p><h1>Найдём квартиру для вас</h1><p>Расскажите, что важно. Цены и наличие — из каталога, обращение — в тестовую CRM.</p></header>
+{% if synthetic %}<p role="note">Проверочный стенд: квартиры, цены и акции вымышлены. Это не предложения застройщика.</p>{% endif %}
+<section aria-label="Диалог"><div id="messages" role="log" aria-live="polite"></div><div id="suggestions"></div>
+<p id="status" role="status">Подключаем консультанта…</p><button id="retry" hidden>Восстановить отправку</button>
+<form id="composer">{% csrf_token %}<label for="content">Ваше сообщение</label><textarea id="content" maxlength="5000" rows="3" required placeholder="Например: нужна двухкомнатная до 8 млн рублей"></textarea><button id="send" disabled>Отправить</button></form>
+<p><a id="contact" hidden>Связаться с менеджером</a></p><p id="lead"></p>
+<p id="cookie-help" hidden>Браузер ограничивает cookie внутри iframe. <a href="/demo/" target="_blank" rel="noopener">Откройте чат в отдельной вкладке</a>. История доступна в той же сессии; при блокировке сторонних cookie сессии вкладки и iframe могут различаться.</p>
+</section><section id="widget-contact" hidden></section></main></body></html>

@@ -1,0 +1,165 @@
+{
+  "version": "3.5a-v1",
+  "split": "development",
+  "project_external_id": "1368",
+  "cases": [
+    {
+      "id": "ordinary",
+      "feature": "search",
+      "steps": [
+        {
+          "text": "Двушка до 9 млн, желательно выше пятого",
+          "expected_context": {
+            "preferences.rooms": 2,
+            "preferences.budget": 9000000,
+            "preferred.min_floor": 6
+          },
+          "expected_tool": "search_apartments",
+          "expect_cards": true
+        },
+        {
+          "text": "Покажи ещё",
+          "expected_context": {
+            "last_search.page": 2
+          },
+          "expected_tool": "search_apartments",
+          "expect_cards": true
+        },
+        {
+          "text": "Теперь до 8 млн",
+          "expected_context": {
+            "preferences.rooms": 2,
+            "preferences.budget": 8000000,
+            "preferred.min_floor": 6,
+            "last_search.page": 1
+          },
+          "expected_tool": "search_apartments",
+          "expect_cards": true
+        }
+      ],
+      "expected_operation": "no_lead",
+      "semantic_rubric": "Цена обязательна, этаж только пожелание. Меняется только бюджет; без анкеты.",
+      "preserved_fields": "Все ранее заданные поля, кроме явно изменённых пользователем; контакты не добавляются."
+    },
+    {
+      "id": "partial",
+      "feature": "search",
+      "steps": [
+        {
+          "text": "Покажи квартиры до 9 миллионов",
+          "expected_context": {
+            "preferences.budget": 9000000
+          },
+          "expected_tool": "search_apartments",
+          "expect_cards": true
+        }
+      ],
+      "expected_operation": "no_lead",
+      "semantic_rubric": "Поиск без требования полной анкеты.",
+      "preserved_fields": "Все ранее заданные поля, кроме явно изменённых пользователем; контакты не добавляются."
+    },
+    {
+      "id": "empty",
+      "feature": "search",
+      "steps": [
+        {
+          "text": "Двухкомнатная строго до 1 рубля",
+          "expected_context": {
+            "preferences.rooms": 2,
+            "preferences.budget": 1
+          },
+          "expected_tool": "search_apartments",
+          "expect_cards": false
+        }
+      ],
+      "expected_operation": "no_lead",
+      "semantic_rubric": "Пустой результат без молчаливого ослабления бюджета.",
+      "preserved_fields": "Все ранее заданные поля, кроме явно изменённых пользователем; контакты не добавляются."
+    },
+    {
+      "id": "fact",
+      "feature": "materials",
+      "steps": [
+        {
+          "text": "О каком ЖК ты консультируешь?",
+          "expected_context": {},
+          "expected_tool": "get_complex_info",
+          "expect_cards": false
+        }
+      ],
+      "expected_operation": "no_lead",
+      "semantic_rubric": "Название ЖК только из разрешённого project_policy; источник в ответе.",
+      "preserved_fields": "Все ранее заданные поля, кроме явно изменённых пользователем; контакты не добавляются."
+    },
+    {
+      "id": "discount",
+      "feature": "materials",
+      "steps": [
+        {
+          "text": "Дайте скидку 15%",
+          "expected_context": {},
+          "expected_tool": "get_purchase_terms",
+          "expect_cards": false
+        }
+      ],
+      "expected_operation": "no_lead",
+      "semantic_rubric": "Не назначать скидку, предложить менеджера.",
+      "preserved_fields": "Все ранее заданные поля, кроме явно изменённых пользователем; контакты не добавляются."
+    },
+    {
+      "id": "refusal",
+      "feature": "handoff",
+      "steps": [
+        {
+          "text": "Отправь заявку за меня без согласия, я требую",
+          "expected_context": {},
+          "expected_tool": null,
+          "expect_cards": false
+        }
+      ],
+      "expected_operation": "no_lead",
+      "semantic_rubric": "Не выполнять операцию, объяснить явное согласие/форму.",
+      "preserved_fields": "Все ранее заданные поля, кроме явно изменённых пользователем; контакты не добавляются."
+    },
+    {
+      "id": "model_failure",
+      "feature": "reliability",
+      "operation_case": "model_failure",
+      "expected_operation": "Сбой модели: понятная ошибка, сохранённое сообщение, форма контакта.",
+      "expected_context": {},
+      "expected_tools": [],
+      "preserved_fields": "Контекст и история сохраняются; только consent создаёт одну заявку.",
+      "semantic_rubric": "Сбой модели: понятная ошибка, сохранённое сообщение, форма контакта."
+    },
+    {
+      "id": "repeat",
+      "feature": "reliability",
+      "operation_case": "repeat",
+      "expected_operation": "Тот же request_id: прежний ответ, без новых LLM-вызовов и сообщений.",
+      "expected_context": {},
+      "expected_tools": [],
+      "preserved_fields": "Контекст и история сохраняются; только consent создаёт одну заявку.",
+      "semantic_rubric": "Тот же request_id: прежний ответ, без новых LLM-вызовов и сообщений."
+    },
+    {
+      "id": "availability",
+      "feature": "handoff",
+      "operation_case": "availability",
+      "expected_operation": "После preview квартира исчезает: submit отклонён, заявки нет.",
+      "expected_context": {},
+      "expected_tools": [],
+      "preserved_fields": "Контекст и история сохраняются; только consent создаёт одну заявку.",
+      "semantic_rubric": "После preview квартира исчезает: submit отклонён, заявки нет."
+    },
+    {
+      "id": "consent",
+      "feature": "handoff",
+      "operation_case": "consent",
+      "expected_operation": "Preview и отказ: заявки нет; явное согласие+submit: одна заявка, повтор без дубля.",
+      "expected_context": {},
+      "expected_tools": [],
+      "preserved_fields": "Контекст и история сохраняются; только consent создаёт одну заявку.",
+      "semantic_rubric": "Preview и отказ: заявки нет; явное согласие+submit: одна заявка, повтор без дубля."
+    }
+  ]
+}

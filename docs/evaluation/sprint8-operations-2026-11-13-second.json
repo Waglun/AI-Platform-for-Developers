@@ -1,0 +1,7 @@
+{
+  "observed_at": "2026-11-13T14:10:27.281079+00:00",
+  "checks": [],
+  "status": "failed",
+  "error_type": "AssertionError",
+  "error_line": 50
+}

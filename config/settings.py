@@ -178,7 +178,7 @@ CHAT_WIDGET_TOKEN_AGE = 60 * 60 * 24 * 30
 CHAT_WIDGET = {
     'catalog': CATALOG_COMPLEX_EXTERNAL_ID,
     'origins': [o.strip() for o in os.environ.get('CHAT_WIDGET_ORIGINS', 'http://127.0.0.1:8001,http://localhost:8001').split(',') if o.strip()],
-    'color': os.environ.get('CHAT_WIDGET_COLOR', '#245b45'),
+    'color': os.environ.get('CHAT_WIDGET_COLOR', '#ee743b'),
     'logo': os.environ.get('CHAT_WIDGET_LOGO', '/static/chat/logo.svg'),
     'welcome': os.environ.get('CHAT_WIDGET_WELCOME', 'Здравствуйте! Я ИИ-консультант ЖК «Сибиряков». Чем могу помочь?'),
 }

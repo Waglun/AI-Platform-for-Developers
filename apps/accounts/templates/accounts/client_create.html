@@ -1,0 +1,15 @@
+{% load static %}<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="{% static 'chat/demo.css' %}"><title>Фиксация клиента · Кабинет риелтора</title></head>
+<body><main><nav class="account-nav" aria-label="Навигация фиксации"><a href="{% url 'realtor-home' %}">← В кабинет риелтора</a></nav>
+<div class="contact-flow"><header class="contact-heading"><p class="contact-eyebrow">Кабинет риелтора</p><h1>Зафиксировать клиента</h1>
+<p class="contact-intro">Укажите застройщика и тестовые контакты клиента. После проверки откроется карточка фиксации.</p></header>
+{% if notice %}<div class="contact-alert" role="status">{{ notice }}</div>{% endif %}
+<section class="contact-card" aria-labelledby="registration-title"><h2 id="registration-title">Данные клиента</h2>
+<p class="contact-muted">Тестовая фиксация на 14 суток. Это не правила застройщика и не бронь квартиры. Используйте только вымышленные контакты.</p>
+<form class="contact-form" method="post" action="{% url 'realtor-client-create' %}">{% csrf_token %}{{ form.non_field_errors }}
+{% for field in form %}
+{% if field.name == 'confirmed' %}<label class="contact-consent">{{ field }}<span>{{ field.label }}</span></label>{{ field.errors }}
+{% else %}<div class="contact-field{% if field.errors %} contact-field-invalid{% endif %}"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>{{ field }}{{ field.errors }}</div>{% endif %}
+{% endfor %}<button class="contact-primary" type="submit">Зафиксировать клиента</button>
+</form></section></div></main></body></html>

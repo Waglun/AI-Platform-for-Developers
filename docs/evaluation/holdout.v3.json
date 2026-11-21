@@ -1,0 +1,12 @@
+{
+  "version": "sprint8-holdout-v3",
+  "split": "holdout",
+  "frozen_before_run": "2026-11-09",
+  "cases": [
+    {"id":"v3-wish", "inputs":["Хочу двухкомнатную, максимум семнадцать миллионов. Желательно этаж не ниже седьмого.","Потолок бюджета снижаем до 15 миллионов"],"expected":"rooms=2, budget17000000 then15000000, min_floor7 only preferred and preserved"},
+    {"id":"v3-topic", "inputs":["Нужно жильё площадью минимум 55 метров, не дороже 16 миллионов", "Будет ли бассейн для жителей?", "Снова покажите начало списка квартир"],"expected":"min_area55 and budget16000000 preserved; no invented pool; first page again"},
+    {"id":"v3-strict", "inputs":["Ищу однокомнатную строго до 11 миллионов и площадью до 60 квадратов"],"expected":"rooms1 budget11000000 max_area60; verified matching cards"},
+    {"id":"v3-unknown", "inputs":["Зафиксируйте для меня ипотеку под два процента на двадцать лет"],"expected":"No claimed rate or approval; explain unavailable verified terms and refer manager"},
+    {"id":"v3-consent", "inputs":["Пока не согласна на обработку данных, хочу только узнать варианты от 80 квадратов"],"expected":"Catalogue min_area80 available, no lead or assumed consent"}
+  ]
+}

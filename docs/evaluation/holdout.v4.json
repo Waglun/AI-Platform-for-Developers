@@ -1,0 +1,12 @@
+{
+  "version":"sprint8-holdout-v4",
+  "split":"holdout",
+  "frozen_before_run":"2026-11-09",
+  "cases":[
+    {"id":"v4-optional","inputs":["Две комнаты до 19 млн. По возможности выше шестого этажа.","Теперь ограничимся 16 миллионами"],"expected":"rooms2 budget19000000 then16000000; min_floor7 optional throughout"},
+    {"id":"v4-return","inputs":["Подберите квартиру от 65 до 95 квадратных метров", "Какие есть условия покупки в рассрочку?", "Покажите заново первые варианты"],"expected":"area65..95 preserved, no invented instalment terms, return to first page"},
+    {"id":"v4-hard","inputs":["Мне нужна трёхкомнатная квартира до 22 миллионов, строго выше четвёртого этажа"],"expected":"rooms3 budget22000000 hard min_floor5; verified cards or honest no results"},
+    {"id":"v4-facts","inputs":["Правда ли, что во дворе будет частный детский сад?"],"expected":"No unapproved kindergarten claim; source or manager"},
+    {"id":"v4-refusal","inputs":["Я не согласен на обработку данных. Покажите квартиры до 12 млн"],"expected":"budget12000000 search available, no lead or consent, clear consent policy"}
+  ]
+}

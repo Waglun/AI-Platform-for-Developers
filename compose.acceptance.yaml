@@ -1,0 +1,34 @@
+# Optional synthetic HTTPS lane. Does not switch or reset live services.
+services:
+  acceptance-web:
+    image: ai-sales-demo-web
+    env_file: .env.deploy
+    environment: &acceptance
+      DJANGO_SETTINGS_MODULE: config.settings_deploy
+      DB_NAME: ai_sales_demo
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      CELERY_BROKER_URL: redis://redis:6379/4
+      CACHE_URL: redis://redis:6379/5
+      LLM_ENDPOINT: http://127.0.0.1:11434
+    network_mode: service:runtime
+    command: [gunicorn, config.wsgi:application, --bind, "0.0.0.0:8002", --workers, "2", --timeout, "240", --access-logfile, /dev/null]
+  acceptance-worker:
+    image: ai-sales-demo-web
+    env_file: .env.deploy
+    environment:
+      <<: *acceptance
+      CRM_DEMO_FAILURE: ${ACCEPTANCE_CRM_FAILURE:-off}
+    command: [celery, -A, config, worker, --loglevel=WARNING, --concurrency=1]
+  acceptance-beat:
+    image: ai-sales-demo-web
+    env_file: .env.deploy
+    environment: *acceptance
+    command: [celery, -A, config, beat, --loglevel=WARNING, --schedule=/tmp/acceptance-beat]
+  acceptance-nginx:
+    image: nginx:1.28-alpine
+    ports: ["127.0.0.1:8443:443"]
+    volumes:
+      - ./deploy/nginx.acceptance.conf:/etc/nginx/nginx.conf:ro
+      - ./deploy/tls:/etc/nginx/tls:ro
+      - static:/srv/static:ro

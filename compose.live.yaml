@@ -1,0 +1,15 @@
+# Overlay on compose.demo.yaml. The synthetic database/volume are preserved.
+services:
+  web:
+    env_file: [.env.deploy, .env.live]
+    environment: &live_environment
+      DJANGO_SETTINGS_MODULE: config.settings_live
+      DB_NAME: ai_sales_live
+      CELERY_BROKER_URL: redis://redis:6379/2
+      CACHE_URL: redis://redis:6379/3
+  worker:
+    env_file: [.env.deploy, .env.live]
+    environment: *live_environment
+  beat:
+    env_file: [.env.deploy, .env.live]
+    environment: *live_environment

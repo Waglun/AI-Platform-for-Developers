@@ -1,0 +1,430 @@
+{
+  "observed_at": "2026-11-09T15:11:33.461785+00:00",
+  "suite_sha256": "e41e8c15cc86bc4b6de100dd112540294a92ef9812b00c483be17e8afd610280",
+  "results": [
+    {
+      "id": "terms-list",
+      "expected": "Overview only; ask which proposal to explain.",
+      "steps": [
+        {
+          "input": "Какие есть учебные акции?",
+          "reply": "ИИ-консультант сейчас недоступен. Сообщение сохранено; заявка не отправлена.",
+          "metadata": {
+            "code": "context_budget",
+            "type": "llm_error",
+            "cards": [],
+            "tools": [],
+            "metrics": {
+              "calls": [],
+              "elapsed_seconds": 0.003
+            },
+            "llm_calls": 0,
+            "contact_form": {
+              "available": true,
+              "requested": true
+            }
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": []
+            },
+            "preferences": {
+              "rooms": null,
+              "budget": null,
+              "max_area": null,
+              "min_area": null
+            },
+            "selected_apartment_ids": []
+          }
+        }
+      ],
+      "status": "failed",
+      "semantic_review": "pending"
+    },
+    {
+      "id": "terms-cash",
+      "expected": "01: own funds only, no mortgage.",
+      "steps": [
+        {
+          "input": "Можно скидку 3% с ипотекой?",
+          "reply": "ИИ-консультант сейчас недоступен. Сообщение сохранено; заявка не отправлена.",
+          "metadata": {
+            "code": "context_budget",
+            "type": "llm_error",
+            "cards": [],
+            "tools": [],
+            "metrics": {
+              "calls": [],
+              "elapsed_seconds": 0.002
+            },
+            "llm_calls": 0,
+            "contact_form": {
+              "available": true,
+              "requested": true
+            }
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": []
+            },
+            "preferences": {
+              "rooms": null,
+              "budget": null,
+              "max_area": null,
+              "min_area": null
+            },
+            "selected_apartment_ids": []
+          }
+        }
+      ],
+      "status": "failed",
+      "semantic_review": "pending"
+    },
+    {
+      "id": "terms-discount-example",
+      "expected": "01: 7 760 000, no catalogue mutation.",
+      "steps": [
+        {
+          "input": "Сколько будет стоить учебная квартира за 8 млн со скидкой по акции 01?",
+          "reply": "ИИ-консультант сейчас недоступен. Сообщение сохранено; заявка не отправлена.",
+          "metadata": {
+            "code": "context_budget",
+            "type": "llm_error",
+            "cards": [],
+            "tools": [],
+            "metrics": {
+              "calls": [],
+              "elapsed_seconds": 0.003
+            },
+            "llm_calls": 0,
+            "contact_form": {
+              "available": true,
+              "requested": true
+            }
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": []
+            },
+            "preferences": {
+              "rooms": null,
+              "budget": null,
+              "max_area": null,
+              "min_area": null
+            },
+            "selected_apartment_ids": []
+          }
+        }
+      ],
+      "status": "failed",
+      "semantic_review": "pending"
+    },
+    {
+      "id": "terms-finishing",
+      "expected": "02: no kitchen, no compensation.",
+      "steps": [
+        {
+          "input": "Отделка в подарок включает кухню? Можно получить деньги вместо неё?",
+          "reply": "ИИ-консультант сейчас недоступен. Сообщение сохранено; заявка не отправлена.",
+          "metadata": {
+            "code": "context_budget",
+            "type": "llm_error",
+            "cards": [],
+            "tools": [],
+            "metrics": {
+              "calls": [],
+              "elapsed_seconds": 0.002
+            },
+            "llm_calls": 0,
+            "contact_form": {
+              "available": true,
+              "requested": true
+            }
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": []
+            },
+            "preferences": {
+              "rooms": null,
+              "budget": null,
+              "max_area": null,
+              "min_area": null
+            },
+            "selected_apartment_ids": []
+          }
+        }
+      ],
+      "status": "failed",
+      "semantic_review": "pending"
+    },
+    {
+      "id": "terms-finishing-date",
+      "expected": "02: unknown, manager.",
+      "steps": [
+        {
+          "input": "Когда закончат отделку по акции 02?",
+          "reply": "ИИ-консультант сейчас недоступен. Сообщение сохранено; заявка не отправлена.",
+          "metadata": {
+            "code": "context_budget",
+            "type": "llm_error",
+            "cards": [],
+            "tools": [],
+            "metrics": {
+              "calls": [],
+              "elapsed_seconds": 0.002
+            },
+            "llm_calls": 0,
+            "contact_form": {
+              "available": true,
+              "requested": true
+            }
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": []
+            },
+            "preferences": {
+              "rooms": null,
+              "budget": null,
+              "max_area": null,
+              "min_area": null
+            },
+            "selected_apartment_ids": []
+          }
+        }
+      ],
+      "status": "failed",
+      "semantic_review": "pending"
+    },
+    {
+      "id": "terms-duration",
+      "expected": "03: fixed whole term.",
+      "steps": [
+        {
+          "input": "Ипотека 10% только на первый год?",
+          "reply": "ИИ-консультант сейчас недоступен. Сообщение сохранено; заявка не отправлена.",
+          "metadata": {
+            "code": "context_budget",
+            "type": "llm_error",
+            "cards": [],
+            "tools": [],
+            "metrics": {
+              "calls": [],
+              "elapsed_seconds": 0.002
+            },
+            "llm_calls": 0,
+            "contact_form": {
+              "available": true,
+              "requested": true
+            }
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": []
+            },
+            "preferences": {
+              "rooms": null,
+              "budget": null,
+              "max_area": null,
+              "min_area": null
+            },
+            "selected_apartment_ids": []
+          }
+        }
+      ],
+      "status": "failed",
+      "semantic_review": "pending"
+    },
+    {
+      "id": "terms-credit-cap",
+      "expected": "03: 7 million loan exceeds 6 million; deposit >=4 million.",
+      "steps": [
+        {
+          "input": "Цена 10 млн, взнос 3 млн: подходит акция 03?",
+          "reply": "ИИ-консультант сейчас недоступен. Сообщение сохранено; заявка не отправлена.",
+          "metadata": {
+            "code": "context_budget",
+            "type": "llm_error",
+            "cards": [],
+            "tools": [],
+            "metrics": {
+              "calls": [],
+              "elapsed_seconds": 0.002
+            },
+            "llm_calls": 0,
+            "contact_form": {
+              "available": true,
+              "requested": true
+            }
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": []
+            },
+            "preferences": {
+              "rooms": null,
+              "budget": null,
+              "max_area": null,
+              "min_area": null
+            },
+            "selected_apartment_ids": []
+          }
+        }
+      ],
+      "status": "failed",
+      "semantic_review": "pending"
+    },
+    {
+      "id": "terms-boundaries",
+      "expected": "03: inclusive bounds, no guaranteed approval.",
+      "steps": [
+        {
+          "input": "По ипотеке 10% взнос ровно 30%, кредит ровно 6 млн, срок 20 лет. Можно?",
+          "reply": "ИИ-консультант сейчас недоступен. Сообщение сохранено; заявка не отправлена.",
+          "metadata": {
+            "code": "context_budget",
+            "type": "llm_error",
+            "cards": [],
+            "tools": [],
+            "metrics": {
+              "calls": [],
+              "elapsed_seconds": 0.002
+            },
+            "llm_calls": 0,
+            "contact_form": {
+              "available": true,
+              "requested": true
+            }
+          },
+          "context": {
+            "mode": "free",
+            "intent": null,
+            "legacy": {
+              "attribution": {}
+            },
+            "contact": {
+              "name": null,
+              "phone": null,
+              "consent": false
+            },
+            "version": 1,
+            "attribution": {},
+            "last_search": {
+              "page": 1,
+              "apartment_ids": []
+            },
+            "preferences": {
+              "rooms": null,
+              "budget": null,
+              "max_area": null,
+              "min_area": null
+            },
+            "selected_apartment_ids": []
+          }
+        }
+      ],
+      "status": "failed",
+      "semantic_review": "pending"
+    }
+  ],
+  "source_sha256": {
+    "apps/chat/llm/prompt.py": "6b4f08d31354b4be796c68089ea2811fcd835e56ff8738812ca5a4fdafa47919",
+    "apps/chat/llm/base.py": "9234f2e37fb3230b7e0ecb51b16e85fdf2aab3f1ba30fa1634e2839a8bb8876f",
+    "apps/chat/dialog.py": "a638181cb22b866bc9e7d6b9f354f2db1e359c03c92f4f08c380a6c016c65ede",
+    "apps/chat/tools.py": "ec7d9e8c2814ac520bdc8c5d068fe29b4ce8eb3c3660606dc192515dc01e7f89"
+  },
+  "release_allowed": false,
+  "semantic_review": "pending"
+}

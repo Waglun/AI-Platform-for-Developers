@@ -1,0 +1,23 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дом начинается с диалога — демонстрационный сайт</title>
+  <link rel="stylesheet" href="{% static 'chat/developer_demo.css' %}">
+  {% if widget_allowed %}<script src="{% static 'chat/widget.js' %}" defer></script>{% endif %}
+</head>
+<body>
+  <div class="notice">{% if synthetic %}Учебный сайт застройщика · объекты и цены в чате синтетические{% else %}ЖК «Сибиряков» · каталог Domoplaner · обращения в тестовую CRM{% endif %}</div>
+  <header><a class="brand" href="{% url 'developer-demo' %}">{% if synthetic %}ДОМ / ДЕМО{% else %}СИБИРЯКОВ{% endif %}</a><nav aria-label="Навигация"><a href="#consultation">Подобрать квартиру</a><a href="{% url 'chat-demo' %}">Открыть чат отдельно ↗</a></nav></header>
+  <main>
+    <section class="hero">
+      <div><p class="eyebrow">{% if synthetic %}ДЕМОНСТРАЦИОННЫЙ КАТАЛОГ{% else %}ЖИЛОЙ КОМПЛЕКС В ИРКУТСКЕ{% endif %}</p><h1>Дом начинается<br>с диалога.</h1><p class="intro">Расскажите, какую квартиру вы ищете. Консультант поможет посмотреть варианты и передать ваш запрос менеджеру.</p><a class="link" href="#consultation">Как начать подбор <span>↓</span></a></div>
+      <div class="architecture" role="img" aria-label="Декоративная иллюстрация жилых домов, не изображение реального проекта"><div class="building one"></div><div class="building two"></div><div class="building three"></div><span class="caption">Иллюстрация · не реальный жилой комплекс</span></div>
+    </section>
+    <section class="consultation" id="consultation"><p class="eyebrow">КОНСУЛЬТАНТ РЯДОМ</p><h2>Начните с того,<br>что для вас важно.</h2><div><p>Нажмите «Чат с консультантом» внизу справа и напишите, например: «Ищу однокомнатную квартиру до 10 млн рублей».</p><p>Можно уточнять пожелания, смотреть карточки и продолжать разговор. Для обращения к менеджеру понадобятся отдельное согласие и подтверждение.</p>{% if not widget_allowed %}<p class="warning">На этом адресе встраивание не разрешено настройками стенда. Откройте страницу на разрешённом HTTPS-адресе или воспользуйтесь отдельным чатом.</p>{% endif %}<a href="{% url 'chat-demo' %}">Перейти в отдельный чат ↗</a></div></section>
+  </main>
+  <footer>AI Sales Platform · демонстрация виджета<p>Используйте только вымышленные контакты. Отправка обращения — запрос в тестовую CRM, не реальная бронь. Страница не является предложением продажи.</p></footer>
+</body>
+</html>

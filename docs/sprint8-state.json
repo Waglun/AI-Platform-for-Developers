@@ -1,0 +1,69 @@
+{
+  "settings": "config.settings_live",
+  "database": "ai_sales_live",
+  "catalog": {
+    "status": "ok",
+    "catalog_synced_at": "2026-11-09T14:35:19.030934+00:00"
+  },
+  "apartment_count": 1780,
+  "excluded_examples": {
+    "parking": 170,
+    "sold": 1
+  },
+  "source_sha256": {
+    "apps/chat/llm/prompt.py": "5686a70d98995f9c1840c361030ff045f71fa2b8289eda914d4e66ff1bbeb916",
+    "apps/chat/llm/base.py": "5bc94c2299ab20172ab603e3da7c64e98e980c373cb0046da03f90c03b3144e6",
+    "apps/chat/dialog.py": "a6778a728c0c604b773ea13642f3e463d5f3e20d3a06e997331af98abe46534c",
+    "apps/chat/tools.py": "58542b40214ec5f7133bcf2b596194a8286de90f6cc835cb2201321687a2b7e6"
+  },
+  "leads": [
+    {
+      "id": 4,
+      "history_count": 1,
+      "history_sha256": "1a7114d4c164e2646039688f1842e2a984d662e486e36efd468fa885af492607",
+      "consent_event": "visitor_form_submit",
+      "consent_version": "demo-2026-11-07-v1",
+      "delivery": "delivered",
+      "receipt_count": 1,
+      "conversation_lead_count": 2
+    },
+    {
+      "id": 5,
+      "history_count": 1,
+      "history_sha256": "1a7114d4c164e2646039688f1842e2a984d662e486e36efd468fa885af492607",
+      "consent_event": "visitor_form_submit",
+      "consent_version": "demo-2026-11-07-v1",
+      "delivery": "delivered",
+      "receipt_count": 1,
+      "conversation_lead_count": 2
+    },
+    {
+      "id": 6,
+      "history_count": 1,
+      "history_sha256": "1a7114d4c164e2646039688f1842e2a984d662e486e36efd468fa885af492607",
+      "consent_event": "visitor_form_submit",
+      "consent_version": "demo-2026-11-07-v1",
+      "delivery": "delivered",
+      "receipt_count": 1,
+      "conversation_lead_count": 2
+    },
+    {
+      "id": 7,
+      "history_count": 5,
+      "history_sha256": "2556b48f1ad411f7cb5b8c38774b2cbacbfbd63dbb49afd140eaa36cfe5cde7f",
+      "consent_event": "visitor_form_submit",
+      "consent_version": "demo-2026-11-07-v1",
+      "delivery": "delivered",
+      "receipt_count": 1,
+      "conversation_lead_count": 2
+    }
+  ],
+  "model": [
+    {
+      "name": "qwen3:8b",
+      "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+    }
+  ],
+  "observed_at": "2026-11-09T14:42:58.191287+00:00",
+  "deployed_source_matches": true
+}

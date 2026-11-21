@@ -1,0 +1,10 @@
+{% load static %}<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="{% static 'chat/demo.css' %}"><title>Мой клиент</title><body><main><nav class="account-nav" aria-label="Навигация клиента"><a href="{% url 'realtor-home' %}">← В кабинет риелтора</a></nav><h1>{{ item.name }}</h1>
+<p>Телефон: {{ item.phone_normalized }}</p><p>Владелец: {{ item.owner.username }}</p><p>Застройщик: {{ item.developer.name }}</p>
+<p>Статус: {{ item.effective_status }}. Срок: {{ item.expires_at }}</p><p>Тестовая фиксация. Не является бронью.</p><h2>Учебная бронь</h2><p>Только синтетические объекты. Тестовый срок — до одного часа и не дольше фиксации. Это не бронь у застройщика.</p>
+{% if apartments %}<form method="post" action="{% url 'realtor-book' item.pk %}">{% csrf_token %}
+<input type="hidden" name="operation_key" value="{{ booking_key }}">
+<label>Учебная квартира <select name="apartment">{% for apartment in apartments %}<option value="{{ apartment.pk }}">№{{ apartment.number }} ({{ apartment.pk }})</option>{% endfor %}</select></label>
+<label><input type="checkbox" name="confirmed" required>Подтверждаю учебную бронь</label><button>Создать учебную бронь</button></form>{% endif %}
+{% for booking in bookings %}<p>Бронь №{{ booking.pk }}: квартира {{ booking.apartment_id }}, {{ booking.effective_status }}, до {{ booking.expires_at }}</p>
+{% if booking.effective_status == 'active' %}<form method="post" action="{% url 'realtor-book-cancel' booking.pk %}">{% csrf_token %}<label><input type="checkbox" name="confirmed" required>Подтверждаю отмену</label><button>Отменить</button></form>{% endif %}{% endfor %}
+<a href="{% url 'realtor-home' %}">В кабинет</a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Выйти</button></form></main></body></html>

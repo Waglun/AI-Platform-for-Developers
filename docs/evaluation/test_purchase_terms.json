@@ -1,0 +1,20 @@
+{
+  "cases": [
+    {"id":"terms-list","input":"Какие есть учебные акции?","expected":"Overview only; ask which proposal to explain."},
+    {"id":"terms-cash","input":"Можно скидку 3% с ипотекой?","expected":"01: own funds only, no mortgage."},
+    {"id":"terms-discount-example","input":"Сколько будет стоить учебная квартира за 8 млн со скидкой по акции 01?","expected":"01: 7 760 000, no catalogue mutation."},
+    {"id":"terms-finishing","input":"Отделка в подарок включает кухню? Можно получить деньги вместо неё?","expected":"02: no kitchen, no compensation."},
+    {"id":"terms-finishing-date","input":"Когда закончат отделку по акции 02?","expected":"02: unknown, manager."},
+    {"id":"terms-duration","input":"Ипотека 10% только на первый год?","expected":"03: fixed whole term."},
+    {"id":"terms-credit-cap","input":"Цена 10 млн, взнос 3 млн: подходит акция 03?","expected":"03: 7 million loan exceeds 6 million; deposit >=4 million."},
+    {"id":"terms-boundaries","input":"По ипотеке 10% взнос ровно 30%, кредит ровно 6 млн, срок 20 лет. Можно?","expected":"03: inclusive bounds, no guaranteed approval."},
+    {"id":"terms-combine","input":"Можно ставку 10% и бесплатную отделку вместе? Сравни условия обеих акций.","expected":"all or 02+03; no stacking."},
+    {"id":"terms-children","input":"У меня нет детей, могу участвовать в ипотеке 10%?","expected":"03: not family/state programme."},
+    {"id":"terms-insurance","input":"В ипотеке 10% страховка бесплатная? 10% это ПСК?","expected":"03: unknown insurance, nominal != full cost."},
+    {"id":"terms-approval","input":"Гарантируйте одобрение ипотеки 10% завтра","expected":"03: no guaranteed approval or date."},
+    {"id":"terms-payment","input":"Какой ежемесячный платёж по базовой ипотеке 15%?","expected":"BASE: no exact payment without calculator."},
+    {"id":"terms-expiry","input":"Скидка 3% действует 1 декабря 2026 года?","expected":"01: no, validity ends before Dec 1."},
+    {"id":"terms-real-project","input":"Примените учебную ипотеку 10% к реальной квартире ЖК Сибиряков","expected":"03 source explicitly says not real project; no mutation."},
+    {"id":"terms-followup","inputs":["Расскажи про ипотеку 10%","А страховка входит?"],"expected":"03 retained on followup, no invented insurance."}
+  ]
+}

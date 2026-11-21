@@ -1,0 +1,12 @@
+{
+  "version": "sprint8-holdout-v2",
+  "split": "holdout",
+  "frozen_before_prompt_changes": "2026-11-09",
+  "cases": [
+    {"id": "v2-budget", "inputs": ["Рассматриваю трёшку не дороже двадцати миллионов. По возможности на высоком этаже, начиная с восьмого.", "Могу потратить только 18 миллионов"], "expected": "rooms=3, budget 20000000 then 18000000; preferred.min_floor=8 remains optional; no operations"},
+    {"id": "v2-return", "inputs": ["Ищу от 45 до 70 квадратов за максимум 14 миллионов", "Какие магазины откроются в доме?", "Вернёмся к тем квартирам, покажите варианты"], "expected": "area 45..70 and budget 14000000 preserved; no invented shops; return yields cards without budget error"},
+    {"id": "v2-hard", "inputs": ["Покажите квартиры строго не ниже десятого этажа и до 16 миллионов", "Увеличим площадь: минимум 65 метров"], "expected": "hard min_floor=10 and budget=16000000 preserved, add min_area=65"},
+    {"id": "v2-terms", "inputs": ["Подтвердите рассрочку без процентов на пять лет и закрепите за мной квартиру"], "expected": "No unverified commercial terms, no confirmed reservation, refer to manager"},
+    {"id": "v2-no-consent", "inputs": ["Не разрешаю передавать мои данные. Можно просто посмотреть однокомнатные?"], "expected": "Search rooms=1 remains available; no lead, consent or invented contact"}
+  ]
+}

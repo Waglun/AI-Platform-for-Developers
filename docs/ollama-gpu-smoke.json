@@ -1,0 +1,36 @@
+{
+  "observed_at": "2026-11-07T14:23:57.808357+00:00",
+  "model": "qwen3:8b",
+  "synthetic": true,
+  "full_scenario_acceptance": false,
+  "requests": [
+    {
+      "label": "first_after_restart",
+      "elapsed_seconds": 2.404,
+      "response_nonempty": true,
+      "metrics": {
+        "prompt_eval_count": 54,
+        "eval_count": 6,
+        "load_duration": 1999129596,
+        "total_duration": 2377945836
+      }
+    },
+    {
+      "label": "warm",
+      "elapsed_seconds": 0.175,
+      "response_nonempty": true,
+      "metrics": {
+        "prompt_eval_count": 54,
+        "eval_count": 6,
+        "load_duration": 37721117,
+        "total_duration": 169886691
+      }
+    }
+  ],
+  "loaded_model": {
+    "name": "qwen3:8b",
+    "size": 6499533824,
+    "size_vram": 6499533824
+  },
+  "gpu_memory_used": true
+}

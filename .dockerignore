@@ -1,0 +1,17 @@
+.git
+.env
+.env.*
+!.env.example
+.venv
+djvenv
+__pycache__
+*.pyc
+*.log
+*.tmp
+backups
+deploy/tls
+staticfiles
+media
+.postman
+postman
+.secrets
