@@ -1,5 +1,6 @@
 import json
 import uuid
+from datetime import timedelta
 from unittest.mock import patch
 
 from django.core.management import call_command, CommandError
@@ -14,7 +15,7 @@ from apps.chat.llm.base import prompt_bound
 from apps.chat.test_tools import seed, call
 from apps.chat.tools import execute, dialog_tools
 from apps.knowledge.models import Document, Chunk
-from apps.knowledge.test_terms import load, search, registry, PREFIX, MODEL
+from apps.knowledge.test_terms import demo_promotions, load, search, registry, PREFIX, MODEL
 from apps.knowledge.retrieval import search_materials
 
 
@@ -22,6 +23,8 @@ from apps.knowledge.retrieval import search_materials
                    CATALOG_COMPLEX_EXTERNAL_ID='1368', LLM_ENABLED=True)
 class PurchaseTermsTests(TransactionTestCase):
     def setUp(self):
+        self.clock = self.enterContext(patch('django.utils.timezone.now',
+                                            return_value=parse_datetime('2026-11-28T12:00:00+08:00')))
         seed()
 
     def test_immutable_idempotent_load_and_exact_eligibility(self):
@@ -38,6 +41,26 @@ class PurchaseTermsTests(TransactionTestCase):
         bad = search('TEST-PROMO-03', [Apartment.objects.get(external_id='1').pk])
         self.assertIn('Не все имеют отметку', bad['sources'][0]['content'])
         self.assertEqual(search('invented')['status'], 'no_approved_material')
+
+    def test_exact_registry_and_document_boundaries(self):
+        load()
+        start, end = (parse_datetime(registry()[key]) for key in ('valid_from', 'valid_until'))
+        tick = timedelta(microseconds=1)
+        for moment, expected in ((start - tick, False), (start, True), (end - tick, True),
+                                 (end, False), (end + tick, False)):
+            with self.subTest(moment=moment):
+                self.clock.return_value = moment
+                self.assertEqual(bool(search('all')['sources']), expected)
+                self.assertEqual(bool(demo_promotions('Ипотека')['sources']), expected)
+                with override_settings(SETTINGS_MODULE='config.settings_live', CHAT_SYNTHETIC_DEMO=False):
+                    for query in ('Акции', 'Ипотека', 'Скидки при полной оплате'):
+                        _, result = execute('get_purchase_terms', {'query': query}, normalize_context({}))
+                        self.assertEqual(bool(result['sources']), expected)
+        self.clock.return_value = start
+        with override_settings(CATALOG_COMPLEX_EXTERNAL_ID='other'):
+            self.assertFalse(demo_promotions('Ипотека')['sources'])
+        Document.objects.update(valid_until=end + tick)
+        self.assertFalse(search('all')['sources'])
 
     def test_live_and_foreign_scope_cannot_load_or_read_even_copied_documents(self):
         load()
@@ -97,6 +120,7 @@ class PurchaseTermsTests(TransactionTestCase):
         self.assertIn('10 календарных дней', message['content'])
         self.assertIn('10% годовых на весь срок', message['content'])
         self.assertIn('кухня и техника не входят', message['content'])
+        self.assertIn('01.12.2026 00:00', message['content'])
         self.assertIsNone(data.get('lead_id'))
         self.assertFalse(data['context']['contact']['consent'])
         # Result must remain serializable for API, history and CRM snapshots.

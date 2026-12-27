@@ -19,6 +19,7 @@ from rest_framework.views import APIView
 
 from apps.chat.analytics import emit
 from apps.chat.dialog import run_dialog
+from apps.chat.llm.base import budget_window_start, budget_limit_reply
 from apps.chat.context import normalize_context
 from apps.chat.models import ChatRequest, Conversation, Message
 from apps.chat.serializers import MessageSerializer, SendMessageSerializer
@@ -53,7 +54,7 @@ for budget in (5, 8, 10):
     key = f"budget_{budget}"
     ACTION_TEXT[key] = f"До {budget} млн ₽"
     ACTION_UPDATES[key] = {"budget": budget * 1_000_000}
-ACTION_UPDATES["budget_any"] = {"budget": None}
+ACTION_UPDATES["budget_any"] = {"budget": None, "min_budget": None}
 ACTION_UPDATES["area_any"] = {"min_area": None, "max_area": None}
 for low, high in [(40, 45), (45, 50), (50, None), (60, 65), (65, 70),
                   (70, None), (60, 70), (70, 85), (85, None)]:
@@ -198,19 +199,26 @@ class ChatMessagesAPIView(APIView):
         if action in ACTION_UPDATES:
             context["preferences"].update(ACTION_UPDATES[action])
             context["last_search"] = {"page": 1, "apartment_ids": []}
+            context.pop("nearest_offer", None)
+            context.pop("discussed_apartment_id", None)
         Message.objects.create(
             conversation=conversation, role=Message.Role.VISITOR, content=text,
             metadata={"request_id": str(request_id), **({"legacy_action": action} if action else {})},
         )
         if action == "select_apartment":
+            context.pop("nearest_offer", None)
+            context.pop("discussed_apartment_id", None)
             context.pop("mortgage_topic", None)
             _, details = execute("get_apartment_details", {"apartment_id": data["apartment_id"]}, context)
             if "card" in details:
                 context["selected_apartment_ids"] = [data["apartment_id"]]
+                if data["apartment_id"] in context["last_search"]["apartment_ids"]:
+                    context["discussed_apartment_id"] = data["apartment_id"]
                 reply = "Квартира выбрана. Наличие перепроверено; заявка и бронь не оформлены."
             else:
-                context["selected_apartment_ids"] = []
-                reply = "Не удалось подтвердить доступность квартиры. Выберите другой вариант или повторите позже."
+                context["selected_apartment_ids"] = [pk for pk in context["selected_apartment_ids"]
+                                                     if pk != data["apartment_id"]]
+                reply = "Не удалось подтвердить квартиру по текущим условиям. Обновите подборку или уточните условия."
             operation = ChatRequest.objects.create(conversation=conversation, request_id=request_id,
                                                    payload=payload, result={})
             conversation.save(update_fields=["context"])
@@ -220,7 +228,7 @@ class ChatMessagesAPIView(APIView):
                 conversation=conversation, request_id=request_id, payload=payload, result={},
             )
             conversation.save(update_fields=["context", "updated_at"])
-            if ChatRequest.objects.filter(conversation=conversation).count() > settings.LLM_MAX_CALLS_PER_CONVERSATION:
+            if ChatRequest.objects.filter(conversation=conversation, started_at__gte=budget_window_start()).count() > settings.LLM_MAX_CALLS_PER_CONVERSATION:
                 return Response(finish(conversation, operation, *failure("budget_exhausted")))
             return conversation, operation
         outcome = "saved_not_processed"
@@ -230,6 +238,8 @@ class ChatMessagesAPIView(APIView):
             last = context["last_search"]
             results = get_apartment_results(context["preferences"], page=last["page"] + 1)
             if results["page_count"]:
+                context.pop("discussed_apartment_id", None)
+                context.pop("nearest_offer", None)
                 context["last_search"] = {
                     "page": results["page"], "apartment_ids": results["apartment_ids"],
                 }
@@ -258,6 +268,7 @@ def recover_pending(conversation):
 
 def failure(code):
     return (
+        budget_limit_reply() if code == 'budget_exhausted' else
         "ИИ-консультант сейчас недоступен. Сообщение сохранено. "
         "Вы можете повторить обращение позже; заявка не отправлена.",
         {"type": "llm_error", "code": code, "contact_form": {"available": True, "requested": True}},

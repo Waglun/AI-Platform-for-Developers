@@ -196,7 +196,9 @@ class KnowledgeTests(TransactionTestCase):
         self.document('Тестовый парк рядом. ' * 30)
         client = APIClient()
         pk = client.post('/api/chat/start/', {}, format='json').data['conversation_id']
-        outputs = [call('get_complex_info', {}), 'Ответ']
+        # The server now resolves this factual topic before generation; the
+        # model receives bounded evidence and no tool schema for this reply.
+        outputs = ['Ответ']
         def complete(messages, tools=None):
             self.assertLessEqual(prompt_bound(messages, tools) + 512, 4096)
             return outputs.pop(0)
@@ -208,6 +210,7 @@ class KnowledgeTests(TransactionTestCase):
         self.assertEqual(message['metadata']['type'], 'llm_reply')
         self.assertTrue(message['metadata']['sources'])
         self.assertLessEqual(sum(len(s['content']) for s in message['metadata']['sources']), 650)
+        self.assertEqual(message['metadata']['llm_calls'], 1)
 
     @override_settings(KNOWLEDGE_EMBEDDINGS_ENABLED=True, LLM_ALLOW_LOOPBACK_HTTP=True)
     def test_embedding_wire_and_reject_invalid_response_or_endpoint(self):

@@ -5,6 +5,8 @@ def search_apartments(answers):
     params = dict(answers)
     if answers.get("budget") is not None:
         params["max_price"] = answers["budget"]
+    if answers.get("min_budget") is not None:
+        params["min_price"] = answers["min_budget"]
     return search_catalog(params)
 
 

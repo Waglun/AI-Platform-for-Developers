@@ -46,30 +46,46 @@ class OllamaAdapter:
             with build_opener(ProxyHandler({}), NoRedirect()).open(request, timeout=settings.LLM_TIMEOUT_SECONDS) as response:
                 body = response.read(131073)
             if len(body) > 131072:
-                raise LLMError("invalid_response")
+                raise LLMError("invalid_response", reason="body_size")
             result = json.loads(body, parse_constant=reject_constant)
+            if not isinstance(result, dict) or not isinstance(result.get("message"), dict):
+                raise LLMError("invalid_response", reason="message_shape")
             self.metrics = {key: result.get(key) for key in (
                 "prompt_eval_count", "eval_count", "load_duration", "total_duration")}
             message = result["message"]
             # Parsing only; Django validates and executes tools. Never accept partial output.
-            if (result.get("done") is not True or result.get("done_reason") != "stop"
-                    or message.get("role") != "assistant" or (message.get("tool_calls") and not tools)
-                    or message.get("thinking")):
-                raise LLMError("invalid_response")
+            # Only fixed categories leave the parser. Never copy a provider field
+            # or exception string into diagnostics.
+            if result.get("done") is not True:
+                raise LLMError("invalid_response", reason="incomplete")
+            if result.get("done_reason") != "stop":
+                reason = "output_limit" if result.get("done_reason") == "length" else "unexpected_stop"
+                raise LLMError("invalid_response", reason=reason)
+            if message.get("role") != "assistant":
+                raise LLMError("invalid_response", reason="role")
+            if message.get("thinking"):
+                raise LLMError("invalid_response", reason="thinking")
             text = message.get("content")
             calls = message.get("tool_calls")
-            if calls and tools:
+            if calls and not tools:
+                raise LLMError("invalid_response", reason="tools_disabled")
+            if calls:
                 if not isinstance(calls, list) or len(calls) > 2:
-                    raise LLMError("invalid_response")
+                    raise LLMError("invalid_response", reason="tool_list")
                 for call in calls:
-                    function = call["function"]
-                    if not isinstance(function["name"], str) or not isinstance(function["arguments"], dict):
-                        raise LLMError("invalid_response")
+                    function = call.get("function") if isinstance(call, dict) else None
+                    if (not isinstance(function, dict) or not isinstance(function.get("name"), str)
+                            or not isinstance(function.get("arguments"), dict)):
+                        raise LLMError("invalid_response", reason="tool_shape")
                 return {"role": "assistant", "content": "", "tool_calls": calls}
-            if (not isinstance(text, str) or not text.strip() or len(text) > 16000
-                    or "<think" in text.lower() or "</think" in text.lower()
-                    or "<tool_call" in text.lower() or "</tool_call" in text.lower()):
-                raise LLMError("invalid_response")
+            if not isinstance(text, str) or not text.strip():
+                raise LLMError("invalid_response", reason="empty_text")
+            if len(text) > 16000:
+                raise LLMError("invalid_response", reason="text_size")
+            if "<think" in text.lower() or "</think" in text.lower():
+                raise LLMError("invalid_response", reason="thinking_markup")
+            if "<tool_call" in text.lower() or "</tool_call" in text.lower():
+                raise LLMError("invalid_response", reason="tool_markup")
             return text.strip()
         except HTTPError as exc:
             code = "rate_limited" if exc.code == 429 else (
@@ -80,5 +96,5 @@ class OllamaAdapter:
             raise LLMError("timeout") from None
         except (URLError, OSError, HTTPException):
             raise LLMError("unavailable") from None
-        except (ValueError, KeyError, IndexError, TypeError, AttributeError):
-            raise LLMError("invalid_response") from None
+        except (ValueError, RecursionError):
+            raise LLMError("invalid_response", reason="json") from None

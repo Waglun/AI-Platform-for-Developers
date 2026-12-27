@@ -14,7 +14,8 @@ from apps.catalog.importer import import_feed
 from apps.catalog.models import Apartment, ResidentialComplex
 from apps.catalog.test_sprint1 import feed, units
 from apps.chat.context import normalize_context
-from apps.chat.llm.base import prompt_bound
+from apps.chat.dialog import empty_search_reply, nearest_price_reply, explicit_price_range, cash_plus_mortgage_budget, project_interest, conversation_evidence
+from apps.chat.llm.base import prompt_bound, build_messages
 from apps.chat.llm.ollama import OllamaAdapter
 from apps.chat.models import Conversation
 from apps.chat.tools import execute, TOOLS
@@ -44,6 +45,31 @@ class ToolServiceTests(TestCase):
     def search(self, args, context=None):
         return execute("search_apartments", args, context or self.context)
 
+    @patch('apps.knowledge.retrieval.search_materials', return_value={'status': 'no_approved_material', 'sources': []})
+    def test_curated_family_infrastructure_has_sources_and_keeps_scope(self, retrieve):
+        now = timezone.datetime(2026, 11, 28, 12, tzinfo=timezone.get_fixed_timezone(480))
+        question = 'Что есть рядом для ребёнка: школы, садики, места для прогулок'
+        before = deepcopy(self.context)
+        with patch('apps.chat.tools.timezone.now', return_value=now):
+            updated, result = execute('get_complex_info', {'query': question}, self.context)
+            self.assertEqual(updated, before)
+            self.assertEqual(result['status'], 'ok')
+            content = ' '.join(s['content'] for s in result['sources'])
+            for name in ['№16', '№39', 'гимназия №25', 'Счастливые дети', 'Росинка',
+                         'Лисихинский парк', 'набережная Ангары']:
+                self.assertIn(name, content)
+            self.assertTrue(all(s['audience'] == 'public' and s['project_external_id'] == '1368'
+                                and s.get('source') for s in result['sources']))
+            self.assertIn('не подтверждены', content)
+            with override_settings(CATALOG_COMPLEX_EXTERNAL_ID='other'):
+                _, excluded = execute('get_complex_info', {'query': question}, self.context)
+                self.assertEqual(excluded['sources'], [])
+            _, unrelated = execute('get_complex_info', {'query': 'Когда сдают дом?'}, self.context)
+            self.assertEqual(unrelated['sources'], [])
+        with patch('apps.chat.tools.timezone.now', return_value=now + timedelta(days=65)):
+            _, expired = execute('get_complex_info', {'query': question}, self.context)
+            self.assertEqual(expired['sources'], [])
+
     def test_partial_search_cards_and_pages_and_budget_reset(self):
         context, result = self.search({})
         self.assertEqual(len(result["cards"]), 3)
@@ -66,6 +92,59 @@ class ToolServiceTests(TestCase):
         context, second = self.search({"more": True}, context)
         self.assertEqual(second["page"], 2)
         self.assertNotEqual(first["cards"][0]["id"], second["cards"][0]["id"])
+
+    def test_price_bounds_inclusive_pagination_and_explicit_removal(self):
+        context, first = self.search({'min_budget': 101, 'budget': 106})
+        self.assertEqual([float(c['price_rub']) for c in first['cards']], [101, 102, 103])
+        context, second = self.search({'more': True}, context)
+        self.assertEqual([float(c['price_rub']) for c in second['cards']], [104, 105, 106])
+        self.assertEqual(context['preferences']['min_budget'], 101)
+        with self.assertRaises(ValidationError):
+            self.search({'budget': 100}, context)
+        self.assertEqual(context['preferences']['budget'], 106)
+        cleared, result = self.search({'min_budget': None}, context)
+        self.assertIsNone(cleared['preferences']['min_budget'])
+        self.assertEqual(float(result['cards'][0]['price_rub']), 100)
+
+    def test_optional_minimum_does_not_exclude_cheaper_apartments(self):
+        context, first = self.search({'budget': 108, 'preferred': {'min_budget': 104}})
+        self.assertTrue(all(float(c['price_rub']) >= 104 for c in first['cards']))
+        all_prices = [float(c['price_rub']) for c in first['cards']]
+        for _ in range(2):
+            context, result = self.search({'more': True}, context)
+            all_prices.extend(float(c['price_rub']) for c in result['cards'])
+        self.assertIn(100, all_prices)
+
+    def test_price_range_units_and_no_area_confusion(self):
+        for text in ['нужна квартира от 6 млн до 10 млн', 'от 6 до 10 миллионов',
+                     'от 6 000 000 до 10 000 000 рублей']:
+            self.assertEqual(explicit_price_range(text), {'min_budget': 6000000, 'budget': 10000000})
+        self.assertEqual(explicit_price_range('от 6,5 млн до 10 млн'), {'min_budget': 6500000, 'budget': 10000000})
+        self.assertIsNone(explicit_price_range('площадь от 60 до 80 метров'))
+
+    def test_cash_plus_mortgage_is_ceiling_not_price_range(self):
+        self.assertEqual(cash_plus_mortgage_budget(
+            'У нас на руках 8 млн и планируем взять ешё 2 млн в ипотеку. Нужно двухкомнатная'), 10000000)
+        self.assertEqual(cash_plus_mortgage_budget(
+            'Собственных средств 7,5 млн и хотим взять ещё 2,5 млн в ипотеку'), 10000000)
+        for text in ['На руках 8 млн, квартира стоит 12 млн, ипотека 2 млн',
+                     'Квартира от 8 до 10 млн', 'Ипотека под 8% на 2 млн']:
+            self.assertIsNone(cash_plus_mortgage_budget(text))
+
+    def test_two_room_price_miss_reports_catalog_minimum_without_relaxing_filters(self):
+        context = normalize_context({})
+        context['preferences'].update(rooms=2, budget=100)
+        before = deepcopy(context)
+        reply = empty_search_reply(context)
+        self.assertIn('двухкомнатных до 100 ₽ нет', reply)
+        self.assertIn('106 ₽', reply)
+        self.assertIn('Посмотреть ближайшие варианты дороже?', reply)
+        self.assertEqual(context, before)
+
+    def test_minimum_budget_validation(self):
+        for value in [True, -1, float('inf')]:
+            with self.assertRaises(ValidationError):
+                self.search({'min_budget': value})
 
     def test_studio_one_and_four_plus(self):
         # The importer has its own studio inference; set the fixture explicitly.
@@ -149,6 +228,7 @@ class ToolServiceTests(TestCase):
         _, result = self.search({})
         self.assertEqual(result["status"], "catalog_unavailable")
 
+    @patch('django.utils.timezone.now', new=lambda: timezone.datetime.fromisoformat('2026-12-26T16:00:00+08:00'))
     def test_material_allowlist_dates_scope_audience(self):
         _, result = execute("get_purchase_terms", {}, self.context)
         self.assertEqual(result["status"], "ok")
@@ -188,9 +268,21 @@ class ToolServiceTests(TestCase):
             self.assertEqual(result["sources"], [])
 
 
+def at_material_date(timestamp):
+    def mark(test):
+        test.material_date = timezone.datetime.fromisoformat(timestamp)
+        return test
+    return mark
+
+
 @override_settings(LLM_ENABLED=True, LLM_MODEL="test", CATALOG_COMPLEX_EXTERNAL_ID="1368")
 class ToolDialogTests(TransactionTestCase):
     def setUp(self):
+        # Freeze before seeding and opening the session so the catalogue is
+        # fresh and message timestamps, expiry and rate limits agree.
+        when = getattr(getattr(self, self._testMethodName), 'material_date', None)
+        if when:
+            self.enterContext(patch('django.utils.timezone.now', return_value=when))
         seed()
         self.client = APIClient()
         self.pk = self.client.post("/api/chat/start/", {}, format="json").data["conversation_id"]
@@ -198,6 +290,213 @@ class ToolDialogTests(TransactionTestCase):
 
     def send(self, text="Ищу квартиру", **kwargs):
         return self.client.post(self.url, {"request_id": str(uuid.uuid4()), "content": text, **kwargs}, format="json")
+
+    def test_evidence_resolves_second_card_without_selecting_or_changing_search(self):
+        context, result = execute('search_apartments', {}, normalize_context({}))
+        before = deepcopy(context)
+        trace, cards = conversation_evidence('Какая площадь кухни у второго варианта? Покажи планировку', context)
+        self.assertEqual(cards[0]['id'], result['cards'][1]['id'])
+        self.assertEqual(trace[0]['arguments']['apartment_id'], result['cards'][1]['id'])
+        self.assertEqual(context['preferences'], before['preferences'])
+        self.assertEqual(context['last_search'], before['last_search'])
+        self.assertEqual(context['selected_apartment_ids'], [])
+        _, followup = conversation_evidence('А что известно об отделке?', context)
+        self.assertEqual(followup[0]['id'], cards[0]['id'])
+
+    def test_price_gap_evidence_is_read_only_and_never_uses_stale_price(self):
+        context = normalize_context({})
+        context['preferences'].update(rooms=2, budget=100)
+        before = deepcopy(context)
+        text = 'Если ничего не подходит, насколько нужно увеличить бюджет? Пока условия поиска не меняй'
+        trace, cards = conversation_evidence(text, context)
+        self.assertEqual(trace[0]['result']['increase_rub'], '6.00')
+        self.assertEqual(context, before)
+        self.assertEqual(cards, [])
+        ResidentialComplex.objects.update(catalog_synced_at=timezone.now() - timedelta(days=2))
+        trace, _ = conversation_evidence(text, context)
+        self.assertEqual(trace[0]['result']['status'], 'catalog_unavailable')
+        self.assertNotIn('minimum_price_rub', trace[0]['result'])
+
+    def test_family_range_alias_and_lower_budget_preserve_wishes(self):
+        with patch.object(OllamaAdapter, 'complete', side_effect=[
+                call('search_apartments', {'rooms': 2, 'max_budget': 14000000,
+                                         'preferred': {'min_floor': 6}}), 'Посмотрите варианты.']):
+            result = self.send('Нужна двухкомнатная от 10 до 14 млн. Желательно выше пятого этажа').data
+        self.assertEqual(result['context']['preferences']['budget'], 14000000)
+        self.assertEqual(result['context']['preferences']['min_budget'], 10000000)
+        with patch.object(OllamaAdapter, 'complete') as model:
+            lowered = self.send('Давай снизим бюджет до 12 млн. Остальные пожелания оставим').data
+        model.assert_not_called()
+        self.assertEqual(lowered['context']['preferences']['budget'], 12000000)
+        self.assertEqual(lowered['context']['preferences']['min_budget'], 10000000)
+        self.assertEqual(lowered['context']['preferred']['min_floor'], 6)
+
+    def test_family_freshness_and_handoff_are_known_server_facts(self):
+        with patch.object(OllamaAdapter, 'complete') as model:
+            fresh = self.send('Когда последний раз обновлялись цены и наличие?').data
+            contact = self.send('Хочу обсудить его с человеком. Как оставить заявку?').data
+        model.assert_not_called()
+        self.assertIn('Последнее обновление', fresh['messages'][-1]['content'])
+        self.assertTrue(contact['messages'][-1]['metadata']['contact_form']['requested'])
+        self.assertIsNone(contact.get('lead_id'))
+
+    def test_project_choice_uses_free_reply_without_lookup_and_keeps_preferences(self):
+        conversation = Conversation.objects.get(pk=self.pk)
+        conversation.context['preferences'].update(rooms=2, budget=10000000)
+        conversation.save(update_fields=['context'])
+        for text in ['Интересует ЖК сибиряков', 'Сибиряков', 'Хочу квартиру в Сибирякове',
+                     'Меня интересует ЖК «Сибиряков».']:
+            payload = {'request_id': str(uuid.uuid4()), 'content': text}
+            with self.subTest(text=text), patch.object(OllamaAdapter, 'complete', return_value='Помогу с подбором.') as model:
+                result = self.client.post(self.url, payload, format='json').data
+                self.assertEqual(self.client.post(self.url, payload, format='json').data, result)
+                self.assertEqual(result['context']['preferences'], conversation.context['preferences'])
+                self.assertEqual(result['messages'][-1]['metadata']['tools'], [])
+                self.assertNotIn('tools', model.call_args.kwargs)
+                model.assert_called_once()
+        for text in ['Интересует ЖК Сибиряков, какие школы рядом?',
+                     'Сибиряков: двушка до 10 млн', 'Расскажите о ЖК Сибиряков',
+                     'Когда сдадут ЖК Сибиряков?', 'Сибиряков?', 'Интересует ЖК Другой']:
+            with self.subTest(text=text):
+                self.assertFalse(project_interest(text))
+
+    def test_cash_and_loan_do_not_exclude_cheaper_two_room_apartment(self):
+        Apartment.objects.filter(rooms=2).update(price_rub=7500000)
+        payload = {'request_id': str(uuid.uuid4()), 'content':
+                   'У нас на руках 8 млн и планируем взять ешё 2 млн в ипотеку. Нужно двухкомнатная'}
+        with patch.object(OllamaAdapter, 'complete', side_effect=[
+                call('search_apartments', {'rooms': 2, 'budget': 8000000,
+                                         'required': {'min_budget': 8000000}}), 'Нашёл.']) as model:
+            result = self.client.post(self.url, payload, format='json').data
+            self.assertEqual(result['context']['preferences']['budget'], 10000000)
+            self.assertIsNone(result['context']['preferences']['min_budget'])
+            cards = result['messages'][-1]['metadata']['cards']
+            self.assertTrue(cards)
+            self.assertTrue(all(c['rooms'] == 2 and float(c['price_rub']) == 7500000 for c in cards))
+            self.assertEqual(self.client.post(self.url, payload, format='json').data, result)
+            self.assertEqual(model.call_count, 2)
+
+    def test_long_cash_and_mortgage_request_fits_tools_context(self):
+        text = ('Нам нужна двухкомнатная квартира. У нас в наличии 8 млн и планируем '
+                'взять в ипотеку еще 2 млн. Что можете предложить?')
+        self.assertEqual(cash_plus_mortgage_budget(text), 10000000)
+        Apartment.objects.filter(rooms=2).update(price_rub=12134474)
+        with patch.object(OllamaAdapter, 'complete', side_effect=[
+                call('search_apartments', {'rooms': 2, 'budget': 8000000}), 'Нет вариантов.']) as model:
+            result = self.send(text).data
+        self.assertEqual(model.call_count, 2)
+        self.assertEqual(result['context']['preferences']['budget'], 10000000)
+        self.assertIn('12 134 474', result['messages'][-1]['content'].replace('\u202f', ' '))
+
+    def test_cash_and_loan_replace_saved_price_floor_in_existing_dialog(self):
+        conversation = Conversation.objects.get(pk=self.pk)
+        conversation.context['preferences'].update(rooms=2, min_budget=8000000, budget=10000000)
+        conversation.context['preferred'] = {'budget': None, 'min_budget': None}
+        conversation.save(update_fields=['context'])
+        Apartment.objects.filter(rooms=2).update(price_rub=12134474)
+        payload = {'request_id': str(uuid.uuid4()), 'content':
+                   'У нас на руках 8 млн и планируем взять ешё 2 млн в ипотеку. Нужно двухкомнатная'}
+        with patch.object(OllamaAdapter, 'complete', side_effect=[
+                call('search_apartments', {'rooms': 2, 'budget': 10000000}), 'Нет вариантов.']):
+            result = self.client.post(self.url, payload, format='json').data
+            self.assertEqual(self.client.post(self.url, payload, format='json').data, result)
+        self.assertIsNone(result['context']['preferences']['min_budget'])
+        self.assertEqual(result['context']['preferences']['budget'], 10000000)
+        message = result['messages'][-1]
+        self.assertIn('12 134 474 ₽', message['content'].replace('\u202f', ' '))
+        self.assertNotIn('[номер скрыт]', message['content'])
+        self.assertEqual(message['metadata']['cards'], [])
+
+    def test_six_to_ten_million_range_replay_more_and_handoff(self):
+        Apartment.objects.update(price_rub=11000000)
+        for number, price in [('1', 5999999), ('2', 6000000), ('3', 9999999), ('4', 10000000)]:
+            Apartment.objects.filter(number=number).update(price_rub=price)
+        payload = {'request_id': str(uuid.uuid4()), 'content': 'нужна квартира от 6 млн до 10 млн'}
+        with patch.object(OllamaAdapter, 'complete', side_effect=[
+                call('search_apartments', {'min_budget': 6000000, 'budget': 10000000}), 'Нашёл.']) as model:
+            response = self.client.post(self.url, payload, format='json')
+            self.assertEqual(response.status_code, 200)
+            result = response.data
+            self.assertEqual(result['messages'][-1]['metadata']['type'], 'llm_reply')
+            self.assertEqual([float(c['price_rub']) for c in result['messages'][-1]['metadata']['cards']],
+                             [6000000, 9999999, 10000000])
+            self.assertEqual(self.client.post(self.url, payload, format='json').data, result)
+            self.assertEqual(model.call_count, 2)
+            self.send('Покажи ещё')
+            self.assertEqual(model.call_count, 2)
+        context = Conversation.objects.get(pk=self.pk).context
+        self.assertEqual(context['preferences']['min_budget'], 6000000)
+        self.assertEqual(context['preferences']['budget'], 10000000)
+        self.assertIn('"min_budget": 6000000', build_messages(Conversation.objects.get(pk=self.pk))[1]['content'])
+        url = result['contact_form']['url']
+        preview = self.client.post(url, {'action': 'preview', 'name': 'Тест', 'phone': '89990000001',
+                                       'inquiry_type': 'consultation'})
+        self.assertContains(preview, 'Бюджет от')
+        self.assertContains(preview, 'Бюджет до')
+        draft = Conversation.objects.get(pk=self.pk).context['handoff_draft']
+        self.assertEqual(draft['preferences']['min_budget'], 6000000)
+
+    def test_explicit_price_range_overrides_model_and_reversed_keeps_context(self):
+        with patch.object(OllamaAdapter, 'complete', side_effect=[
+                call('search_apartments', {'required': {'min_budget': 0, 'budget': 1000}}), 'Нашёл.']):
+            result = self.send('Нужна квартира от 101 до 106 рублей').data
+        self.assertEqual(result['context']['preferences']['min_budget'], 101)
+        self.assertEqual(result['context']['preferences']['budget'], 106)
+        before = deepcopy(result['context']['preferences'])
+        with patch.object(OllamaAdapter, 'complete', side_effect=[
+                call('search_apartments', {'min_budget': 6000000, 'budget': 10000000}), 'Нашёл.']):
+            reversed_ = self.send('Квартира от 10 млн до 6 млн').data
+        self.assertIn('Уточните диапазон бюджета', reversed_['messages'][-1]['content'])
+        self.assertEqual(reversed_['messages'][-1]['metadata']['cards'], [])
+        self.assertEqual(reversed_['context']['preferences'], before)
+
+    def test_stale_catalog_explains_reason_and_recovers_after_refresh(self):
+        stale = timezone.now() - timedelta(days=2)
+        ResidentialComplex.objects.update(catalog_synced_at=stale)
+        with patch.object(OllamaAdapter, 'complete', side_effect=[
+                call('search_apartments', {'budget': 6000000}), 'Вот варианты.']):
+            result = self.send('Подскажите какие квартиры у вас в наличии за 6 млн').data
+        message = result['messages'][-1]
+        self.assertEqual(message['metadata']['cards'], [])
+        self.assertIn('давно не обновлялись', message['content'])
+        self.assertIn(timezone.localtime(stale).strftime('%d.%m.%Y в %H:%M'), message['content'])
+        self.assertIn('не значит, что подходящих квартир нет', message['content'])
+        self.assertEqual(result['context']['preferences']['budget'], 6000000)
+        ResidentialComplex.objects.update(catalog_synced_at=timezone.now())
+        with patch.object(OllamaAdapter, 'complete', side_effect=[
+                call('search_apartments', {}), 'Вот варианты.']):
+            refreshed = self.send('Повтори поиск').data
+        self.assertTrue(refreshed['messages'][-1]['metadata']['cards'])
+        self.assertEqual(refreshed['context']['preferences']['budget'], 6000000)
+
+    def test_unrelated_arithmetic_redirects_without_model_and_preserves_search(self):
+        with patch.object(OllamaAdapter, 'complete', side_effect=[
+                call('search_apartments', {'budget': 108, 'rooms': 2}), 'Вот варианты.']):
+            first = self.send('Двушка до 108 рублей').data
+        for text in ['Сколько будет 3+2?', '3 + 2', 'Посчитайте: 9 * 7',
+                     'сколько получится 3 плюс 2?', 'Вычисли 10 разделить на 2']:
+            payload = {'request_id': str(uuid.uuid4()), 'content': text}
+            with self.subTest(text=text), patch.object(OllamaAdapter, 'complete') as adapter:
+                response = self.client.post(self.url, payload, format='json')
+                self.assertEqual(response.status_code, 200)
+                result = response.data
+                message = result['messages'][-1]
+                self.assertIn('ЖК «Сибиряков»', message['content'])
+                self.assertTrue(message['metadata']['topic_redirect'])
+                self.assertEqual(result['context']['preferences'], first['context']['preferences'])
+                self.assertEqual(result['context']['last_search'], first['context']['last_search'])
+                replay = self.client.post(self.url, payload, format='json')
+                self.assertEqual(replay.data, result)
+                adapter.assert_not_called()
+
+    def test_purchase_calculation_and_greeting_reach_model(self):
+        for text in ['Здравствуйте', 'Сколько будет 25% от цены квартиры?',
+                     'У квартиры площадь 30+2 м²?', '3+2, а какие квартиры есть?']:
+            with self.subTest(text=text), patch.object(OllamaAdapter, 'complete', return_value='Помогу с квартирой.') as adapter:
+                response = self.send(text)
+                self.assertEqual(response.status_code, 200)
+                self.assertFalse(response.data['messages'][-1]['metadata'].get('topic_redirect'))
+                adapter.assert_called_once()
 
     def test_cheaper_keeps_filters_and_uses_selected_price(self):
         outputs = [call("search_apartments", {"budget": 108, "rooms": 2, "preferred": {"min_floor": 6}}), "Вот варианты."]
@@ -207,12 +506,15 @@ class ToolDialogTests(TransactionTestCase):
         self.client.post(self.url, {"request_id": str(uuid.uuid4()), "action": "select_apartment",
                                     "apartment_id": cards[-1]["id"]}, format="json")
         cheaper = self.send("А из того, что уже показали, найдётся что-нибудь ещё гуманнее по цене?").data
+        self.assertNotEqual(cheaper['messages'][-1]['content'], first['messages'][-1]['content'])
         self.assertEqual(cheaper["context"]["preferences"], first["context"]["preferences"])
         self.assertEqual(cheaper["context"]["preferred"], first["context"]["preferred"])
         result = cheaper["messages"][-1]["metadata"]["cards"]
         self.assertEqual([card["id"] for card in result], [card["id"] for card in cards[:-1]])
-        details = self.send("А какая площадь?").data["messages"][-1]["metadata"]
+        detail_message = self.send("А какая площадь?").data['messages'][-1]
+        details = detail_message['metadata']
         self.assertEqual(details["cards"][0]["id"], cards[-1]["id"])
+        self.assertIn(str(details['cards'][0]['area_m2']) + ' м²', detail_message['content'])
 
     def test_colloquial_search_followups_keep_required_filters(self):
         outputs = [
@@ -235,11 +537,37 @@ class ToolDialogTests(TransactionTestCase):
 
     @override_settings(SETTINGS_MODULE="config.settings_live", CHAT_SYNTHETIC_DEMO=False)
     @patch("apps.knowledge.retrieval.search_materials", return_value={"status": "no_approved_material", "sources": []})
+    @at_material_date('2026-11-28T12:00:00+08:00')
+    def test_mortgage_remainder_uses_selected_price_without_reasking_deposit(self, _search):
+        apartment = Apartment.objects.first()
+        apartment.price_rub = 12134474
+        apartment.save(update_fields=['price_rub'])
+        self.client.post(self.url, {'request_id': str(uuid.uuid4()), 'action': 'select_apartment',
+                                   'apartment_id': apartment.pk}, format='json')
+        payload = {'request_id': str(uuid.uuid4()), 'content':
+                   'Этот вариант нам подходит. недостающий остаток 4 134 474 мы можем взять через ипотеку?'}
+        with patch.object(OllamaAdapter, 'complete', side_effect=[call('get_purchase_terms', {}), 'Рассмотрим варианты.']):
+            result = self.client.post(self.url, payload, format='json').data
+        message = result['messages'][-1]
+        self.assertNotIn('вымышлен', message['content'])
+        self.assertNotIn('Какую часть стоимости', message['content'])
+        self.assertIn('65,92%', message['content'])
+        self.assertIn('На какой срок', message['content'])
+        self.assertTrue(all(s['test_only'] for s in message['metadata']['sources']))
+        self.assertEqual(result['context']['mortgage_topic']['parameters'], {'loan': 4134474})
+        self.assertEqual(self.client.post(self.url, payload, format='json').data, result)
+        revised = self.send('Кредит 9 млн').data
+        self.assertIn('25,83%', revised['messages'][-1]['content'])
+        self.assertNotIn('65,92%', revised['messages'][-1]['content'])
+
+    @override_settings(SETTINGS_MODULE="config.settings_live", CHAT_SYNTHETIC_DEMO=False)
+    @patch("apps.knowledge.retrieval.search_materials", return_value={"status": "no_approved_material", "sources": []})
+    @at_material_date('2026-11-28T12:00:00+08:00')
     def test_purchase_topic_followups(self, _search):
         outputs = [call("get_purchase_terms", {}), "Вот условия."] * 3
         with patch.object(OllamaAdapter, "complete", side_effect=outputs):
             cash = self.send("Если я сразу внесу всю сумму своими деньгами, цена будет ниже?").data
-            self.assertIn("скидка 3%", cash["messages"][-1]["content"])
+            self.assertIn("скидку 3%", cash["messages"][-1]["content"])
             self.send("Какие ипотечные условия вы можете предложить?")
             ambiguous = self.send("А какой взнос?").data["messages"][-1]["content"]
             self.assertEqual(ambiguous.count("?"), 1)
@@ -248,6 +576,7 @@ class ToolDialogTests(TransactionTestCase):
             self.assertIn("Вы указали взнос 25%", followup)
             self.assertIn("нужен взнос от 30%", followup)
             self.assertIn("Вариант под 15% можно рассмотреть", followup)
+            self.assertNotIn('10% годовых на весь срок', followup)
             self.assertTrue(followup.endswith("На какую сумму кредита рассчитываете?"))
             amount = self.send("7 млн").data["messages"][-1]["content"]
             self.assertIn("от 1 до 6 млн ₽", amount)
@@ -264,6 +593,7 @@ class ToolDialogTests(TransactionTestCase):
 
     @override_settings(SETTINGS_MODULE="config.settings_live", CHAT_SYNTHETIC_DEMO=False)
     @patch("apps.knowledge.retrieval.search_materials")
+    @at_material_date('2026-11-28T12:00:00+08:00')
     def test_mortgage_limits_and_approved_followup(self, retrieve):
         retrieve.return_value = {"status": "no_approved_material", "sources": []}
         with patch.object(OllamaAdapter, "complete", side_effect=[call("get_purchase_terms", {}), "Вот условия."]):
@@ -271,7 +601,8 @@ class ToolDialogTests(TransactionTestCase):
         reply = start["messages"][-1]["content"]
         self.assertIn("Вариант под 10% подходит по указанным параметрам", reply)
         self.assertIn("Вариант под 15% подходит по указанным параметрам", reply)
-        self.assertIn("Это вымышленные условия", reply)
+        self.assertNotIn("вымышлен", reply)
+        self.assertTrue(all(s.get('test_only') for s in start['messages'][-1]['metadata']['sources']))
         self.assertNotIn("?", reply)
         failure = self.send("Кредит 10,01 млн на 26 лет").data["messages"][-1]["content"]
         self.assertIn("сумма кредита должна быть от 1 до 10 млн ₽", failure)
@@ -287,6 +618,7 @@ class ToolDialogTests(TransactionTestCase):
         self.assertNotIn("вымышленные условия", approved["messages"][-1]["content"])
         self.assertNotIn("mortgage_topic", approved["context"])
 
+    @at_material_date('2026-12-26T16:00:00+08:00')
     def test_loop_replay_context_topic_and_recovery(self):
         outputs = [call("search_apartments", {"required": {"rooms": 4, "budget": 106}}), "Нашёл варианты.",
                    call("get_complex_info", {}), "Утверждённого описания пока нет.",
@@ -305,7 +637,11 @@ class ToolDialogTests(TransactionTestCase):
             self.assertEqual(self.client.post(self.url, payload, format="json").data, first.data)
             self.assertEqual(mocked.call_count, 2)
             self.assertTrue(first.data["messages"][-1]["metadata"]["tools"])
-            self.send("Какие сведения о дворе подтверждены?")
+            # Keep exercising a model-initiated lookup. Courtyard facts now
+            # have a separate, server-rendered path.
+            self.send("О каком ЖК речь?")
+            yard = self.send("Какие сведения о дворе подтверждены?").data['messages'][-1]
+            self.assertEqual(yard['metadata']['facts']['yard_plan'], 'present')
             self.send("Бюджет теперь 104")
         context = Conversation.objects.get(pk=self.pk).context
         self.assertEqual(context["preferences"]["rooms"], 4)
@@ -383,16 +719,109 @@ class ToolDialogTests(TransactionTestCase):
             self.assertEqual(result['messages'][-1]['metadata']['tools'][0]['result']['status'], 'invalid_arguments')
             self.assertIsNone(result['context']['preferences']['rooms'])
 
-    def test_explicit_studio_persists_on_followup_and_empty_answer_explains_filters(self):
+    def test_explicit_studio_persists_without_reciting_filters(self):
         with patch.object(OllamaAdapter, "complete", side_effect=[
                 call("search_apartments", {"rooms": 0}), "Нашёл.",
                 call("search_apartments", {"rooms": 0, "min_area": 100}), "Нет."]):
             self.assertTrue(self.send("Нужна студия").data["messages"][-1]["metadata"]["cards"])
             message = self.send("От 100 квадратов").data["messages"][-1]
-        self.assertIn("студия", message["content"])
-        self.assertIn("площадь от 100 м²", message["content"])
-        self.assertEqual(Conversation.objects.get(pk=self.pk).context["preferences"]["rooms"], 0)
+        self.assertNotIn('Сейчас ищу', message['content'])
+        self.assertNotIn('площадь от', message['content'])
+        self.assertNotIn('До ', message['content'])
+        preferences = Conversation.objects.get(pk=self.pk).context['preferences']
+        self.assertEqual(preferences['rooms'], 0)
+        self.assertEqual(preferences['min_area'], 100)
 
+    def test_budget_only_miss_is_conversational_and_does_not_expand_search(self):
+        Apartment.objects.update(price_rub=7000000)
+        payload = {'request_id': str(uuid.uuid4()), 'content': 'Подскажите какие квартиры у вас в наличии за 6 млн'}
+        with patch.object(OllamaAdapter, 'complete', side_effect=[
+                call('search_apartments', {'budget': 6000000}), 'Нет вариантов.']) as adapter:
+            response = self.client.post(self.url, payload, format='json').data
+            self.assertEqual(self.client.post(self.url, payload, format='json').data, response)
+            self.assertEqual(adapter.call_count, 2)
+        message = response['messages'][-1]
+        self.assertIn('До 6 млн ₽ сейчас квартир нет.', message['content'])
+        self.assertIn('дороже?', message['content'])
+        for phrase in ['Сейчас ищу', 'услови', 'фильтр', 'не меняю']:
+            self.assertNotIn(phrase, message['content'])
+        self.assertEqual(message['content'].count('?'), 1)
+        self.assertEqual(message['metadata']['cards'], [])
+        self.assertEqual(response['context']['preferences']['budget'], 6000000)
+        room_reply = empty_search_reply({'preferences': {'budget': 6000000, 'rooms': 2}}).replace('\u202f', ' ')
+        self.assertIn('двухкомнатных до 6 000 000 ₽ нет', room_reply)
+        self.assertIn('Самая доступная двухкомнатная — 7 000 000 ₽', room_reply)
+
+    def test_accepting_nearest_price_returns_real_cheapest_apartment_and_replays(self):
+        Apartment.objects.update(price_rub=9000000)
+        cheapest = Apartment.objects.order_by('pk').first()
+        cheapest.price_rub = 7250000
+        cheapest.save(update_fields=['price_rub'])
+        sold = Apartment.objects.order_by('pk').last()
+        sold.price_rub = 6200000
+        sold.source_status = Apartment.SourceStatus.SOLD
+        sold.save(update_fields=['price_rub', 'source_status'])
+        for text in ['Да, какой ближайший возможный вариант?', 'Да', 'Покажите ближайшую квартиру',
+                     'Покажите ее', 'Покажите её', 'Покажите ее карточку', 'Покажи её карточку']:
+            with self.subTest(text=text):
+                with patch.object(OllamaAdapter, 'complete', side_effect=[
+                        call('search_apartments', {'budget': 6000000}), 'Нет.']):
+                    self.send('Подскажите какие квартиры у вас в наличии за 6 млн')
+                payload = {'request_id': str(uuid.uuid4()), 'content': text}
+                with patch.object(OllamaAdapter, 'complete') as adapter:
+                    response = self.client.post(self.url, payload, format='json').data
+                    self.assertEqual(self.client.post(self.url, payload, format='json').data, response)
+                    adapter.assert_not_called()
+                message = response['messages'][-1]
+                self.assertEqual([card['id'] for card in message['metadata']['cards']], [cheapest.pk])
+                self.assertIn('7 250 000 ₽', message['content'])
+                self.assertNotIn('дороже?', message['content'])
+                self.assertEqual(response['context']['preferences']['budget'], 7250000)
+
+    def test_show_offered_two_room_then_its_card_does_not_repeat_empty_search(self):
+        Apartment.objects.filter(rooms=2).update(price_rub=13000000)
+        cheapest = Apartment.objects.filter(rooms=2).first()
+        cheapest.price_rub = 12134474
+        cheapest.save(update_fields=['price_rub'])
+        with patch.object(OllamaAdapter, 'complete', side_effect=[
+                call('search_apartments', {'rooms': 2, 'budget': 12000000}), 'Нет.']):
+            self.send('Нужна двухкомнатная до 12 млн')
+        with patch.object(OllamaAdapter, 'complete') as model:
+            offered = self.send('Покажите ее').data
+        model.assert_not_called()
+        self.assertEqual(offered['messages'][-1]['metadata']['cards'][0]['id'], cheapest.pk)
+        payload = {'request_id': str(uuid.uuid4()), 'content': 'Покажите ее карточку'}
+        with patch.object(OllamaAdapter, 'complete', return_value='Вот её карточка.') as model:
+            details = self.client.post(self.url, payload, format='json').data
+            self.assertEqual(self.client.post(self.url, payload, format='json').data, details)
+        model.assert_not_called()
+        self.assertEqual(details['messages'][-1]['metadata']['cards'][0]['id'], cheapest.pk)
+        self.assertEqual(details['context']['preferences'], offered['context']['preferences'])
+        self.assertNotIn('дороже?', details['messages'][-1]['content'])
+
+    def test_nearest_price_needs_agreement_and_keeps_other_requirements(self):
+        context = normalize_context({'preferences': {'budget': 1, 'rooms': 2},
+                                     'preferred': {'min_floor': 6}})
+        self.assertIsNone(nearest_price_reply('Да', context))
+        self.assertIsNone(nearest_price_reply('Покажите ее', context))
+        empty_search_reply(context, publish=True)
+        for text in ['Нет', 'Нет, только до 6 млн', '?', 'Да, но не дороже 6 млн',
+                     'Покажите её, но не дороже 6 млн']:
+            reply = nearest_price_reply(text, context)
+            if reply:
+                self.assertFalse(reply[1]['cards'])
+                self.assertEqual(reply[2]['preferences'], context['preferences'])
+        _, metadata, updated = nearest_price_reply('Да', context)
+        self.assertTrue(metadata['cards'])
+        self.assertTrue(all(card['rooms'] == 2 for card in metadata['cards']))
+        self.assertEqual(updated['preferences']['rooms'], 2)
+        self.assertEqual(updated['preferred'], context['preferred'])
+        ResidentialComplex.objects.update(catalog_synced_at=timezone.now() - timedelta(days=2))
+        _, metadata, unchanged = nearest_price_reply('Да', context)
+        self.assertFalse(metadata['cards'])
+        self.assertEqual(unchanged['preferences']['budget'], 1)
+
+    @at_material_date('2026-12-26T16:00:00+08:00')
     def test_material_sources_survive_history_and_replay(self):
         payload = {"request_id": str(uuid.uuid4()), "content": "О каком ЖК речь?"}
         with patch.object(OllamaAdapter, "complete", side_effect=[call("get_complex_info", {}), "ЖК Сибиряков."]) as adapter:
@@ -404,6 +833,7 @@ class ToolDialogTests(TransactionTestCase):
         self.assertIn("Официальный сайт ЖК «Сибиряков»", message["content"])
         self.assertEqual(self.client.get(self.url).data["messages"][-1], message)
 
+    @at_material_date('2026-12-26T16:00:00+08:00')
     def test_general_complex_question_uses_approved_project_profile(self):
         with patch.object(OllamaAdapter, 'complete') as adapter:
             result = self.send('расскажите о вашем жилом комплексе').data

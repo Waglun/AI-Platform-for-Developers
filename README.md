@@ -1,5 +1,14 @@
 # AI Sales Platform
 
+Запуск существующего live-стенда после включения Docker Desktop:
+`.\scripts\start_live.ps1` из корня проекта. Скрипт поднимает сервисы по порядку
+и проверяет HTTPS, не сбрасывая данные. Подробнее — [LIVE_CATALOG](docs/LIVE_CATALOG.md).
+
+Страница https://localhost/demo/ использует утверждённый шалфейный дизайн:
+полупрозрачные карточки реального каталога, планировки и прежняя форма обращения.
+Оформление виджета осталось прежним. Установка и фактические проверки 25.11 —
+в начале [docs/CURRENT_STATE.md](docs/CURRENT_STATE.md), решение D89.
+
 Текущий Docker HTTPS-стенд: реальный каталог Domoplaner в отдельной ai_sales_live,
 обновление каждые 15 минут; обращения пока в локальную тестовую CRM.
 Команды запуска с двумя Compose-файлами — [docs/LIVE_CATALOG.md](docs/LIVE_CATALOG.md).
@@ -196,8 +205,11 @@ topic complex_info/purchase_terms и действующего valid_from/valid_u
 к одному серверу PostgreSQL и не ограничивает сторонние программы, обращающиеся к Ollama.
 На сервере Ollama для профиля испытаний рекомендуется OLLAMA_NUM_PARALLEL=1.
 Не использовать PgBouncer transaction pooling: session lock требует прямого соединения.
-Сеть вне atomic; две короткие транзакции и pending/replay сохранены. До 30 операций
-на диалог и до LLM_MAX_CALLS_PER_CONVERSATION фактических попыток модели, включая ошибки;
+Сеть вне atomic; две короткие транзакции и pending/replay сохранены. До
+LLM_MAX_CALLS_PER_CONVERSATION операций и фактических попыток модели, включая ошибки,
+на диалог за скользящее окно LLM_BUDGET_WINDOW_SECONDS (по умолчанию 30 за 900 секунд).
+Старые обращения не блокируют продолжение навсегда; при превышении нужна пауза,
+история и пожелания сохраняются. Оба ограничения проверяются независимо;
 точный повтор возвращает результат без нового вызова. Read-only tools сохраняются
 autocommit-checkpoint в metadata visitor; итоговые trace/cards и context — при finish.
 

@@ -20,6 +20,19 @@ from apps.chat.models import ChatRequest, Conversation, Message
 @override_settings(LLM_ENABLED=True, LLM_ALLOW_LOOPBACK_HTTP=True, LLM_MODEL="test-model",
                    LLM_ENDPOINT="http://127.0.0.1:11434", LLM_TIMEOUT_SECONDS=2)
 class AdapterTests(SimpleTestCase):
+    def test_response_diagnostic_only_contains_fixed_category(self):
+        for message, reason in [
+                ({'content': ''}, 'empty_text'), ({'content': '  '}, 'empty_text'),
+                ({'thinking': 'private'}, 'thinking'), ({'tool_calls': ['private']}, 'tools_disabled'),
+                ({'content': '<think>private'}, 'thinking_markup')]:
+            with self.subTest(reason=reason), patch('apps.chat.llm.ollama.build_opener') as factory:
+                body = {'done': True, 'done_reason': 'stop', 'message': {'role': 'assistant', **message}}
+                factory.return_value.open.return_value.__enter__.return_value.read.return_value = json.dumps(body).encode()
+                with self.assertRaises(LLMError) as caught:
+                    OllamaAdapter().complete([{'role': 'user', 'content': 'private'}])
+                self.assertEqual(str(caught.exception), 'invalid_response')
+                self.assertEqual(vars(caught.exception), {'code': 'invalid_response', 'reason': reason})
+
     def test_wire_format_and_limits(self):
         response = MagicMock()
         response.__enter__.return_value.read.return_value = json.dumps({
@@ -102,6 +115,43 @@ class LLMChatTests(TransactionTestCase):
 
     def payload(self, text="Ищу квартиру"):
         return {"request_id": str(uuid.uuid4()), "content": text}
+
+    @override_settings(LLM_MAX_CALLS_PER_CONVERSATION=2, LLM_BUDGET_WINDOW_SECONDS=900)
+    def test_old_calls_and_requests_do_not_permanently_block_conversation(self):
+        old = timezone.now() - timedelta(seconds=901)
+        message = Message.objects.create(conversation=self.conversation, role='assistant',
+                                         content='Ранее обсуждали квартиры.',
+                                         metadata={'type': 'llm_reply', 'llm_calls': 30})
+        Message.objects.filter(pk=message.pk).update(created_at=old)
+        for _ in range(3):
+            operation = ChatRequest.objects.create(conversation=self.conversation,
+                request_id=uuid.uuid4(), payload={}, result={'old': True})
+            ChatRequest.objects.filter(pk=operation.pk).update(started_at=old)
+        with patch.object(OllamaAdapter, 'complete', return_value='Расскажу об акциях.') as adapter:
+            response = self.client.post(self.url, self.payload('Расскажите про действующие акции'), format='json')
+        self.assertEqual(response.data['messages'][-1]['metadata']['type'], 'llm_reply')
+        adapter.assert_called_once()
+        self.assertTrue(Message.objects.filter(pk=message.pk).exists())
+
+    @override_settings(LLM_MAX_CALLS_PER_CONVERSATION=2, LLM_BUDGET_WINDOW_SECONDS=900)
+    def test_recent_call_budget_is_enforced_and_recovers_after_window(self):
+        message = Message.objects.create(conversation=self.conversation, role='assistant',
+                                         content='Ранее обсуждали квартиры.',
+                                         metadata={'type': 'llm_reply', 'llm_calls': 2})
+        payload = self.payload('Расскажите про действующие акции')
+        with patch.object(OllamaAdapter, 'complete') as adapter:
+            response = self.client.post(self.url, payload, format='json').data
+            self.assertEqual(response['messages'][-1]['metadata']['code'], 'budget_exhausted')
+            self.assertIn('подождём', response['messages'][-1]['content'])
+            self.assertEqual(self.client.post(self.url, payload, format='json').data, response)
+            adapter.assert_not_called()
+        old = timezone.now() - timedelta(seconds=901)
+        Message.objects.filter(pk=message.pk).update(created_at=old)
+        ChatRequest.objects.filter(conversation=self.conversation).update(started_at=old)
+        with patch.object(OllamaAdapter, 'complete', return_value='Продолжим.') as adapter:
+            response = self.client.post(self.url, self.payload('Продолжим разговор'), format='json')
+        self.assertEqual(response.data['messages'][-1]['metadata']['type'], 'llm_reply')
+        adapter.assert_called_once()
 
     def test_utf8_budget_and_direct_oversize_prevents_network(self):
         for text in ["я" * 5000, "🙂" * 5000, "hello" * 1000]:

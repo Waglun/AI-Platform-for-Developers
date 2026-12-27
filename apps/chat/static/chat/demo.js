@@ -4,6 +4,7 @@
   const el = id => document.getElementById(id);
   const widget = document.getElementById('widget-config');
   const config = widget ? JSON.parse(widget.textContent) : null;
+  const sage = !config && document.body.classList.contains('sage-chat');
   const key = config ? `sales-widget-pending-v1:${config.parent}:${config.catalog}` : 'sales-chat-pending-v1';
   let credential;
   let conversation, pending, busy = false, timer;
@@ -36,17 +37,81 @@
   }
   function node(tag, text, parent, cls) { const n = document.createElement(tag); n.textContent = text; if (cls) n.className = cls; parent.append(n); return n; }
   function button(text, parent, run) { const b = node('button', text, parent); b.type = 'button'; b.onclick = run; return b; }
+  function planUrl(card) {
+    try {
+      const url = new URL(card.plan_url);
+      return ['http:', 'https:'].includes(url.protocol) ? url.href : null;
+    } catch { return null; }
+  }
+  function apartmentName(card) { return card.is_studio ? 'Студия' : `${card.rooms}-комнатная`; }
+  function price(card) { return `${Number(card.price_rub).toLocaleString('ru-RU')} ₽`; }
+  function freshness(card) {
+    const date = new Date(card.catalog_synced_at);
+    return card.catalog_synced_at && !Number.isNaN(date.valueOf()) ?
+      date.toLocaleString('ru-RU', {day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit'}) : 'неизвестна';
+  }
+  function planPreview(card, parent) {
+    const url = planUrl(card);
+    const plan = node(url ? 'a' : 'div', url ? 'Открыть планировку' : 'Планировка не предоставлена', parent, 'sage-plan');
+    if (!url) return;
+    plan.href = url; plan.target = '_blank'; plan.rel = 'noopener noreferrer';
+    // Only the known public media origin is loaded inline; all other plans remain links.
+    if (new URL(url).origin === 'https://storage.yandexcloud.net') {
+      const image = document.createElement('img');
+      image.alt = `Планировка квартиры №${card.number}`;
+      image.loading = 'lazy'; image.referrerPolicy = 'no-referrer';
+      image.onerror = () => { image.remove(); node('span', 'Планировка доступна по ссылке', plan); };
+      image.src = url; plan.replaceChildren(image);
+    }
+  }
+  function chooseApartment(card, parent, selected) {
+    const choose = button(selected ? 'Квартира выбрана' : 'Выбрать квартиру', parent, () => {
+      if (sage && el('sage-details').open) el('sage-details').close();
+      send({action: 'select_apartment', apartment_id: card.id});
+    });
+    choose.dataset.selected = String(selected); choose.disabled = selected || busy || !!pending;
+    choose.setAttribute('aria-pressed', String(selected));
+  }
+  function showApartment(card, selected) {
+    const dialog = el('sage-details'), body = el('sage-details-body');
+    el('sage-details-title').textContent = `${apartmentName(card)} · ${card.area_m2} м²`;
+    body.replaceChildren(); planPreview(card, body);
+    node('p', price(card), body, 'sage-price');
+    node('p', `${card.building_name} · этаж ${card.floor_number} · квартира №${card.number}`, body);
+    node('p', `Синхронизация: ${freshness(card)}. Наличие перепроверим при выборе.`, body);
+    chooseApartment(card, body, selected); dialog.showModal();
+  }
+  function sageCard(card, box, selected) {
+    const main = node('div', '', box, 'sage-card-main'); planPreview(card, main);
+    const info = node('div', '', main, 'sage-card-info');
+    node('p', price(card), info, 'sage-price');
+    node('p', `${apartmentName(card)} · ${card.area_m2} м²`, info, 'sage-spec');
+    node('p', `${card.building_name} · этаж ${card.floor_number}`, info, 'sage-location');
+    const actions = node('div', '', info, 'sage-card-actions');
+    button('Подробнее', actions, () => showApartment(card, selected));
+    chooseApartment(card, actions, selected);
+    const footer = node('div', '', box, 'sage-card-footer');
+    node('p', `Синхронизация: ${freshness(card)}. Наличие перепроверим при выборе.`, footer);
+  }
   function render(data) {
     conversation = data.conversation_id;
     const contact = data.contact_form;
     const contactUrl = contact?.available && contact.url === `/api/chat/${conversation}/contact/` ? contact.url : null;
     const selected = data.context?.selected_apartment_ids || [];
     el('messages').replaceChildren(); el('suggestions').replaceChildren();
+    if (sage) el('messages').append(el('sage-intro').content.cloneNode(true));
     for (const message of data.messages) {
       const m = node('article', '', el('messages'), `message ${message.role}`);
       node('strong', message.role === 'visitor' ? 'Вы' : 'Консультант', m);
-      node('p', message.content, m);
       const metadata = message.metadata || {};
+      const demoTerms = (metadata.sources || []).some(source => source.test_only);
+      if (demoTerms) {
+        const notice = node('p', 'Демонстрационные условия · не предложение банка или застройщика', m, sage ? 'sage-source' : undefined);
+        notice.setAttribute('role', 'note');
+      }
+      // Keep saved history intact; the provenance note also covers earlier replies.
+      const content = demoTerms ? message.content.replaceAll('Это вымышленные условия.', '').trim() : message.content;
+      node('p', content, m);
       if (metadata.contact_form?.requested && contactUrl) {
         const link = node('a', 'Открыть форму обращения', m);
         link.href = contactUrl;
@@ -64,6 +129,7 @@
       // A selection is a confirmation, not a new search result with another select button.
       for (const card of metadata.type === 'apartment_selection' ? [] : metadata.cards || (metadata.card ? [metadata.card] : [])) {
         const box = node('div', '', m, 'card');
+        if (sage) { sageCard(card, box, selected.includes(card.id)); continue; }
         node('strong', `${card.is_studio ? 'Студия' : card.rooms + '-комнатная'} · ${card.area_m2} м²`, box);
         node('p', `${Number(card.price_rub).toLocaleString('ru-RU')} ₽ · ${card.building_name} · этаж ${card.floor_number}`, box);
         node('p', `Синхронизация: ${card.catalog_synced_at || 'неизвестна'}. Наличие перепроверим при выборе.`, box);
@@ -79,7 +145,7 @@
         choose.setAttribute('aria-pressed', String(isSelected));
       }
       for (const source of metadata.sources || []) {
-        if (!source.test_only) node('p', `Источник: ${source.title}`, m);
+        if (!source.test_only) node('p', `Источник: ${source.title}`, m, sage ? 'sage-source' : undefined);
       }
     }
     const first = data.messages[0];
@@ -116,6 +182,20 @@
   }
   el('composer').onsubmit = event => { event.preventDefault(); const content = el('content').value.trim(); if (content) send({content}); };
   el('retry').onclick = () => conversation ? deliver() : start();
+  if (sage) {
+    const input = el('content');
+    input.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+        event.preventDefault(); if (!busy && !pending && conversation) el('composer').requestSubmit();
+      }
+    });
+    input.addEventListener('input', () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight,120) + 'px'; });
+    el('sage-details-close').onclick = () => el('sage-details').close();
+    el('sage-details').addEventListener('click', event => {
+      const d = el('sage-details'), r = d.getBoundingClientRect();
+      if (event.target === d && (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom)) d.close();
+    });
+  }
   async function start() {
     lock(true);
     try {

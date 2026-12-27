@@ -13,7 +13,7 @@ def normalize_context(value):
     context.update(version=1, mode="free")
     context.setdefault("intent", old.get("flow"))
     for key, defaults in {
-        "preferences": dict(rooms=None, budget=None, min_area=None, max_area=None),
+        "preferences": dict(rooms=None, budget=None, min_budget=None, min_area=None, max_area=None),
         "contact": dict(name=None, phone=None, consent=False),
         "last_search": dict(page=1, apartment_ids=[]),
     }.items():

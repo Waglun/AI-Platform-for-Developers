@@ -1,8 +1,9 @@
 {% load static %}<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if handoff_sent %}Обращение создано{% else %}Обращение менеджеру{% endif %} · Сибиряков</title>
-<link rel="stylesheet" href="{% static 'chat/demo.css' %}?v=contact-1"></head>
-<body><main class="contact-shell"><div class="contact-flow">
+<link rel="stylesheet" href="{% static 'chat/demo.css' %}?v=contact-1">
+<link rel="stylesheet" href="{% static 'chat/sage.css' %}?v=sage-1"></head>
+<body class="sage-contact-page"><main class="contact-shell"><div class="contact-flow">
 <a class="contact-back" href="/demo/">← Вернуться к диалогу</a>
 <header class="contact-heading"><p class="contact-eyebrow">ЖК «Сибиряков» · демонстрация</p>
 <h1>{% if handoff_sent %}Спасибо за обращение{% elif draft %}Всё верно?{% else %}Продолжим с менеджером{% endif %}</h1>

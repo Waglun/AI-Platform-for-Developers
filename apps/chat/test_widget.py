@@ -59,6 +59,8 @@ class WidgetTests(TestCase):
         self.assertIn('frame-ancestors http://127.0.0.1:8001', response['Content-Security-Policy'])
         self.assertIn('no-store', response['Cache-Control'])
         self.assertContains(response, 'widget-config')
+        self.assertNotContains(response, 'chat/sage.css')
+        self.assertNotContains(response, 'class="sage-chat"')
         self.assertNotContains(response, settings.SECRET_KEY)
         self.assertNotContains(response, 'DOMOPLANER_FEED_URL')
         self.assertEqual(self.client.get('/widget/?parent=https://evil.example').status_code, 403)

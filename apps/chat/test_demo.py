@@ -34,6 +34,9 @@ class DemoTests(TestCase):
         response = self.client.get('/demo/')
         self.assertNotIn('X-Frame-Options', response)
         self.assertIn('frame-ancestors', response['Content-Security-Policy'])
+        self.assertContains(response, 'class="sage-chat"')
+        self.assertContains(response, 'chat/sage.css')
+        self.assertIn("img-src 'self' https://storage.yandexcloud.net;", response['Content-Security-Policy'])
         self.assertEqual(self.client.post('/api/chat/start/', {}, format='json').status_code, 403)
         self.start()
         self.assertEqual(self.client.post(self.url, {}, format='json').status_code, 403)
@@ -53,7 +56,7 @@ class DemoTests(TestCase):
                 call('search_apartments', {'required': {'budget': 8000000}}), 'Нашёл квартиры']):
             result = self.send('До 8 млн').json()
         self.assertTrue(result['messages'][-1]['metadata']['cards'])
-        self.assertIn('указаны в карточках', result['messages'][-1]['content'])
+        self.assertEqual(result['messages'][-1]['metadata']['type'], 'llm_reply')
         with patch('apps.chat.llm.base.LLMClient.complete', side_effect=LLMError('timeout')):
             failed = self.send('Расскажите подробнее').json()
         payload = ChatRequest.objects.get(request_id=failed['request_id']).payload

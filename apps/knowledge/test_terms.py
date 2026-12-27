@@ -12,6 +12,7 @@ from django.utils.dateparse import parse_datetime
 
 from apps.catalog.models import Apartment, ResidentialComplex
 from .models import Chunk, Document
+from .validity import current
 
 MODEL = 'synthetic-terms-exact-v1'  # Exact identifiers; no fabricated semantic embeddings.
 PREFIX = 'test-purchase:'
@@ -48,6 +49,8 @@ def full_payment_requested(query):
 
 def demo_promotions(query):
     data = registry()
+    if not eligible(data, timezone.now()):
+        return {'status': 'no_approved_material', 'sources': []}
     mortgage = re.search(r'\bипоте[кч]\w*\b', query, re.I)
     offer_ids = {'TEST-PROMO-01', 'TEST-PROMO-02', 'TEST-PROMO-03'}
     if full_payment_requested(query):
@@ -59,11 +62,20 @@ def demo_promotions(query):
             offer_ids = {'TEST-PROMO-03' if rate[1] == '10' else 'TEST-MORTGAGE-BASE'}
     sources = [
         dict(id=PREFIX + offer['id'], offer_id=offer['id'], title=offer['title'],
+             valid_from=data['valid_from'], valid_until=data['valid_until'],
+             project_external_id=data['project_external_id'], version=data['version'],
              chat_text=CHAT_TEXT[offer['id']], test_only=True, demo_preview=True,
              **({'limits': offer['limits']} if 'limits' in offer else {}))
         for offer in data['offers'] if offer['id'] in offer_ids
     ]
+    if len(sources) != len(offer_ids):
+        return {'status': 'no_approved_material', 'sources': []}
     return {'status': 'ok', 'sources': sources, 'server_rendered': True}
+
+
+def eligible(data, now):
+    return (data.get('project_external_id') == settings.CATALOG_COMPLEX_EXTERNAL_ID == '1368'
+            and current(data, now))
 
 
 def registry():
@@ -131,6 +143,8 @@ def search(offer_id='overview', selected_ids=()):
         return empty
     data = registry()
     now = timezone.now()
+    if not eligible(data, now):
+        return empty
     offers = {o['id']: o for o in data['offers']}
     ids = list(offers) if offer_id in {'overview', 'all'} else [offer_id]
     docs = list(Document.objects.filter(complex=complex_, source_id__in=[PREFIX + k for k in ids],
@@ -145,7 +159,9 @@ def search(offer_id='overview', selected_ids=()):
         offer = offers[key]
         expected = contents(data, offer)
         chunks = list(doc.chunks.all())
-        if (doc.checksum != hashlib.sha256(expected.encode()).hexdigest()
+        if (doc.valid_from != parse_datetime(data['valid_from'])
+                or doc.valid_until != parse_datetime(data['valid_until'])
+                or doc.checksum != hashlib.sha256(expected.encode()).hexdigest()
                 or len(chunks) != 1 or chunks[0].content != expected):
             return empty
         content = expected

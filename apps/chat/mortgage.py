@@ -5,7 +5,7 @@ from decimal import Decimal
 
 
 QUESTIONS = {
-    'down_payment': 'Какой первый взнос вы планируете в процентах?',
+    'down_payment': 'Какую часть стоимости планируете внести сразу, в процентах?',
     'loan': 'На какую сумму кредита рассчитываете?',
     'term': 'На какой срок планируете взять кредит?',
 }
@@ -25,7 +25,7 @@ def parameters(text, pending=None):
         if 0 <= percent <= 100:
             values['down_payment'] = float(percent)
 
-    loan = re.search(rf'\b(?:сумма\s+кредита|кредит|(?:нужно|хочу)\s+занять)\s*(?:(?:на|в размере|теперь)\s+)?{AMOUNT}(?![\d.,])', text)
+    loan = re.search(rf'\b(?:сумма\s+кредита|кредит|недостающий\s+остаток|(?:нужно|хочу)\s+занять)\s*(?:(?:на|в размере|теперь)\s+)?{AMOUNT}(?![\d.,])', text)
     if not loan and pending == 'loan':
         loan = re.fullmatch(rf'{AMOUNT}[.!]?', text)
     if loan and not re.match(r'\s*(?:%|лет\b|год)', text[loan.end():]):
@@ -43,7 +43,7 @@ def parameters(text, pending=None):
     return values
 
 
-def recommendation(offers, values):
+def recommendation(offers, values, *, calculated_down_payment=False):
     missing = next((key for key in QUESTIONS if key not in values), None)
     reply = []
     candidates = []
@@ -58,15 +58,21 @@ def recommendation(offers, values):
         if 'term' in values and not limits['term_min'] <= values['term'] <= limits['term_max']:
             failures.append(f"срок должен быть от {limits['term_min']} до {limits['term_max']} лет")
         if failures:
-            reply.append(f"{label} требует других параметров: {', '.join(failures)}.")
+            reply.append(f"{label} пока не подходит: {', '.join(failures)}.")
             continue
         candidates.append(source)
-        reply.append(f"{label} {'подходит по указанным параметрам' if not missing else 'можно рассмотреть'}. "
-                     + source['chat_text'])
+        reply.append(f"{label} {'подходит по указанным параметрам' if not missing else 'можно рассмотреть'}."
+                     + (f" Первый взнос — от {limits['down_payment']}%, кредит — "
+                        f"от {limits['loan_min'] / 1e6:g} до {limits['loan_max'] / 1e6:g} млн ₽, "
+                        f"срок — от {limits['term_min']} до {limits['term_max']} лет." if not values else ''))
 
+    if missing and values and len(candidates) > 1 and len(candidates) == len(offers):
+        rates = ' или '.join(f"{source['limits']['rate']}%" for source in candidates)
+        reply = [f'Можно рассмотреть ипотеку под {rates}.']
     if 'down_payment' in values:
-        reply.insert(0, f"Вы указали взнос {values['down_payment']:g}%.")
-    reply.insert(0, 'Это вымышленные условия.')
+        percent = f"{values['down_payment']:g}".replace('.', ',')
+        reply.insert(0, (f"При таком кредите первоначальный взнос составит около {percent}%."
+                         if calculated_down_payment else f"Вы указали взнос {values['down_payment']:g}%."))
     if candidates and missing:
         reply.append(QUESTIONS[missing])
     elif candidates:
